@@ -320,7 +320,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: flex-end;
-    top: 102%;
+    top: 112%;
     flex-wrap: wrap;
     gap: 10px;
     max-width: calc(100% - 80px);

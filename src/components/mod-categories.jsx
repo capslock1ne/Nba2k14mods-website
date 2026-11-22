@@ -22,7 +22,8 @@ const categories = [
         mods: "1,240 mods",
         link: "/Roster",
     },
-    {
+    
+     {
         icon: <FiEye />,
         title: "Cyberfaces",
         mods: "8,750 mods",
@@ -53,17 +54,18 @@ const categories = [
         link: "/Shoes",
     },
     {
+        icon: <FiEye />,
+        title: "Player Look-up",
+        mods: "8,750 mods",
+        link: "/CyberFace",
+    },
+    {
         icon: <FiBookOpen />,
         title: "Tutorials",
         mods: "215 mods",
         link: "/Tutorials",
     },
-    {
-        icon: <FiGrid />,
-        title: "Other",
-        mods: "340 mods",
-        link: "/Other",
-    },
+  
 ];
 
 const Categories = () => {

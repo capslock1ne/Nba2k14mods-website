@@ -4,62 +4,59 @@ import {
 } from "react-icons/fi";
 
 import './latest-upload-style/latest-upload.css';
+import image1 from './latest-upload-style/images/SGA.png';
+import image2 from './latest-upload-style/images/newJersey.jpg';
+import image3 from './latest-upload-style/images/cityCourt.jpg';
+import image4 from './latest-upload-style/images/lamelo-cf.png';
+import image5 from './latest-upload-style/images/AE.png';
 
 const upload = [
     {
         id: 1,
-        image: "/uploads/1.jpg",
+        image: image1,
         icon: <FiCalendar />,
         title: "SGA NEW CYBERFACE",
         category: "Cyberfaces",
         modder: "by UN2K",
-        date: "March 15, 2024",
+        date: "July 21, 2026",
     },
     {
         id: 2,
-        image: "/uploads/1.jpg",
+        image: image2,
         icon: <FiCalendar />,
-        title: "Latest Uploads",
+        title: "New City edition Jersey's",
         category: "Jerseys",
         modder: "by UN2K",
-        date: "March 15, 2024",
+        date: "July 21, 2026",
     },
     {
         id: 3,
-        image: "/uploads/1.jpg",
+        image: image4,
         icon: <FiCalendar />,
-        title: "Latest Uploads",
-        category: "Courts",
+        title: "New Lamelo ball Cyberface",
+        category: "Cyberface",
         modder: "by UN2K",
-        date: "March 15, 2026",
+        date: "July 21, 2026",
     },
     {
         id: 4,
-        image: "/uploads/1.jpg",
+        image: image5,
         icon: <FiCalendar />,
-        title: "Latest Uploads",
+        title: "NEW AE Cyberface",
         category: "Cyberfaces",
         modder: "by UN2K",
-        date: "March 15, 2026",
+        date: "July 21,2026",
     },
     {
         id: 5,
-        image: "/uploads/1.jpg",
+        image: image3,
         icon: <FiCalendar />,
-        title: "Latest Uploads",
-        category: "Cyberfaces",
+        title: "New Nba City Courts edition",
+        category: "Courts",
         modder: "by UN2K",
-        date: "March 15, 2026",
+        date: "July 21, 2026",
     },
-    {
-        id: 6,
-        image: "/uploads/1.jpg",
-        icon: <FiCalendar />,
-        title: "Latest Uploads",
-        category: "Cyberfaces",
-        modder: "by UN2K",
-        date: "March 15, 2026",
-    },
+   
 ];
 
 function LatestUpload() {

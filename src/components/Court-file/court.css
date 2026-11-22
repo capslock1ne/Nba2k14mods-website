@@ -110,9 +110,9 @@
      display: flex;
     flex-direction: column;
     min-width: 0;
-    width: 340px;
+    width: 300px;
     padding: 0;
-    height: 95%;
+    height: 93%;
     background: rgba(15, 15, 15, 0.65);
     backdrop-filter: blur(12px);
     margin-top: 10%;
@@ -148,8 +148,8 @@
     text-transform: uppercase;
     text-align: center;
 
-    font-size: clamp(16px, 1.7vw, 22px);
-    font-weight: 700;
+    font-size: clamp(0.9rem, 1.7vw, 1rem);
+    font-weight: 400;
     letter-spacing: 1.5px;
 
     overflow-wrap: anywhere;
@@ -208,7 +208,7 @@
     border: 1px solid rgba(255, 65, 65, 0.2);
     border-radius: 8px;
     color: #c2c1c1;
-    font-size: 14px;
+    font-size: 12px;
     line-height: 1.6;
 
     backdrop-filter: blur(5px);
