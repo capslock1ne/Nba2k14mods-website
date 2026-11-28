@@ -201,41 +201,95 @@ const ScoreBoardModal = ({ scoreboard, closeModal }) => {
                         {scoreboard.descriptionModal}
                     </p>
 
-                    <h4 className="installation">
-                        Installation Guide:
-                    </h4>
+                    <div className="inclusion-scoreboard">
 
-                    <ul className="scoreboard-installation-list">
-                        <li>Join Discord community to get the files.</li>
-                        <li>Back up your original game files before installing.</li>
-                        <li>Extract the download into your NBA 2K14 mod folder.</li>
-                        <li>Overwrite files when prompted and launch the game.</li>
-                    </ul>
+                         <h4 >  What's Included? </h4>
 
-                </div>
+                            <ul className="inclusion-list">
+                                <li>Custom NBA scoreboard design</li>
+                                <li>Updated team logos and branding</li>
+                                <li>Custom score and game clock interface</li>
+                                <li>Team foul and timeout indicators</li>
+                                <li>High-quality scoreboard textures</li>
+                                <li>Compatible NBA 2K14 scoreboard files</li>
+                            </ul>
+
+                        </div>
+                        
+                        <div className="requirements">
+                            <h4>
+                                Requirements:
+                            </h4>
+
+                            <ul className="req-list">
+                                <li>
+                                    NBA 2K14 PC installation
+                                </li>
+                                <li>
+                                    Backup of original game files
+                                </li>
+
+                            </ul>
+                        </div>
+
+                        <h4 className="installation">
+                            Installation Guide:
+                        </h4>
+
+                        <ul className="roster-installation-list">
+                            <li>
+                                Download and extract the ZIP file.
+                            </li>
+
+                            <li>
+                                Back up your original roster files.
+                            </li>
+
+                            <li>
+                                Follow the included installation instructions.
+                            </li>
+
+                            <li>
+                                Launch NBA 2K14 and check the roster.
+                            </li>
+                        </ul>
+
+                       
+
+                        <button
+                       className="scoreboard-download-btn-modal"
+                                    onClick={() => {
+                                        scoreboard.downloadUrl?.forEach((file) => {
+                                            window.open(
+                                                file.url,
+                                                "_blank",
+                                                "noopener,noreferrer"
+                                            );
+                                        });
+                                    }}
+                                    disabled={!scoreboard.downloadUrl?.length}
+                                >
+                                    Download 
+                                </button>
+                <hr className="scoreboard-modal-divider-second"  />
+
+                    </div>
 
                 
 
-                {/* CREDITS */}
-                {(scoreboard.credits || scoreboard.creditsTwo) && (
-                    <div className="scoreboard-button-credits">
+        
+                
+                    <div className="additional-info-scoreboard">
 
-                        <p>Credits to:</p>
+                         <p>Version:</p> 
+                         <span>{scoreboard.version}</span>
 
-                        {scoreboard.credits && (
-                            <button type="button">
-                                {scoreboard.credits}
-                            </button>
-                        )}
+                         <p>Category:</p> 
+                         <span>{scoreboard.category}</span>
 
-                        {scoreboard.creditsTwo && (
-                            <button type="button">
-                                {scoreboard.creditsTwo}
-                            </button>
-                        )}
-
+                         <p>File Format:</p> 
+                         <span>{scoreboard.fileFormat}</span>
                     </div>
-                )}
 
             </div>
 

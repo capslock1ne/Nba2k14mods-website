@@ -234,7 +234,7 @@
     margin-top: -20px;
 }
 
-.modal-info .modal-title {
+.modal-info .jersey-modal-title {
     color: #e5e7eb;
     margin-left: 1rem;
     font-size: clamp(19px, 2.5vw, 24px);
@@ -251,10 +251,22 @@
     text-align: center !important;
     align-items: center !important;
     margin: 0 auto !important;
-    width: 650px !important;
+    width: 620px !important;
 
     background: #263044;
     margin: 0 0 20px;
+}
+
+.jersey-modal-divider-second{
+     border: none;
+    height: 1px;
+    text-align: center !important;
+    align-items: center !important;
+    margin: 0 auto !important;
+    width: 650px !important;
+    overflow: visible !important;
+    background: #f7f7f7;
+    margin: 0 0 20px !important;
 }
 
 .modal-info h4 {
@@ -267,7 +279,38 @@
     margin-bottom: 10px;
 }
 
-.modal-description{
+
+
+.additional-info-jersey {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    align-items: center;
+    margin-left: 1rem !important;
+    margin-top: -15rem !important;
+    gap: 12px 15px;
+}
+
+.additional-info-jersey p {
+    margin: 0;
+    color: #d4d4d4;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.additional-info-jersey span {
+    display: inline-block;
+    width: fit-content;
+    max-width: 100%;
+    padding: 9px 15px;
+    background: rgba(129, 1, 1, 0.2);
+    border: 1px solid rgba(255, 65, 65, 0.25);
+    border-radius: 10px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+
+.jersey-modal-description{
     width: 100%;
     max-width: none;
     color: #cbd5e1 !important;
@@ -303,46 +346,7 @@
 
 
 
-/* CREDITS */
 
-.button-credits {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px;
-    width: 100%;
-    margin-top: 25px;
-    padding: 15px 5px 5px;
-    margin-left: 1rem !important;
-
-    border-top: 1px solid #263044;
-}
-
-.button-credits p {
-    color: #e5e7eb;
-    font-size: 14px;
-    font-weight: 500;
-}
-
-.button-credits span {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    margin-top: 10px;
-    max-width: 100%;
-
-    padding: 9px 16px;
-
-    border: 1px solid rgba(255, 65, 65, 0.2);
-    background: rgba(129, 1, 1, 0.2);
-
-    border-radius: 10px;
-
-    color: #cbd5e1;
-
-    font-size: 13px;
-    overflow-wrap: anywhere;
-}
 
 /* FULLSCREEN IMAGE */
 
@@ -487,7 +491,8 @@
     }
 
      .slide-btn.next {
-        margin-right: 0.5rem !important;
+        margin-right: -12rem !important;
+        top: 54% !important;
     }
 
     .slide-indicators {
@@ -499,16 +504,48 @@
         padding: 0 2px;
     }
 
-    .modal-info .modal-title {
+    .modal-info .jersey-modal-title {
         font-size: 19px;
         margin-bottom: 15px;
-        padding-right: 25px;
+        padding-right: -25px;
     }
 
     .modal-info h4 {
         font-size: 14px;
         margin-top: 17px;
     }
+    
+     .additional-info-jersey {
+        display: grid !important;
+        grid-template-columns: 285px minmax(0, 2fr);
+        align-items: center;
+        gap: 12px 10px;
+        width: 100%;
+        margin-left: -11rem !important;
+        transform: translateY(-10%) !important;
+        padding: 0;
+    }
+
+    .additional-info-jersey p {
+        margin-left: 12rem;
+        font-size: 13px;
+        white-space: nowrap;
+    }
+
+    .additional-info-jersey span {
+        display: inline-block;
+        width: fit-content;
+        max-width: 100%;
+        padding: 9px 12px !important;
+        background: rgba(129, 1, 1, 0.2);
+        border: 1px solid rgba(255, 65, 65, 0.25);
+        border-radius: 10px;
+        font-size: 13px;
+        white-space: normal;
+        overflow-wrap: break-word;
+        word-break: normal;
+    }
+
 
     .modal-description,
     .modal-info p {
@@ -525,23 +562,10 @@
         margin-bottom: 8px;
     }
 
+
     .watch-btn {
         width: 100%;
         min-height: 46px;
-    }
-
-    .button-credits {
-        gap: 8px;
-        padding-top: 15px;
-    }
-
-    .button-credits p {
-        width: 100%;
-    }
-
-    .button-credits span {
-        font-size: 12px;
-        padding: 8px 12px;
     }
 
     .fullscreen-jersey {

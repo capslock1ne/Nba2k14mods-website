@@ -1,8 +1,6 @@
 import React from "react";
 
 import { useState, useEffect } from "react";
-
-import {tutorials} from '../TutorialPage/data/tutorial';	
 import '../TutorialPage/modal-style/modal.css';
 import { createPortal } from "react-dom";
 
@@ -206,6 +204,23 @@ import { createPortal } from "react-dom";
                          <p className="tutorial-modal-description">
                              {tutorial.description}
                          </p>
+
+                         <div className="inclusion-tutorial">
+
+                         <h4 >  What's Included? </h4>
+
+                            <ul className="inclusion-list-tutorial">
+                                {tutorial.inclusion.map((data, index) => (
+                                        
+                                        <li key={index}>
+                                            {data}
+                                        </li>
+                                         
+
+                                ))}
+                            </ul>
+
+                        </div>
      
                          <h4 className="installation">
                              Installation Guide:
@@ -221,17 +236,40 @@ import { createPortal } from "react-dom";
                      </div>
 
 
-                     <div className="watch-btn-modal">
-                         <a
-                        href="https://www.youtube.com/watch?v=WmUxdoqK4vM&t=1s"
-                        className="watch-tutorial-btn-modal"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        Watch Tutorial
-                     </a>
+                   <div className="watch-btn-modal">
 
-                     </div>
+                            {tutorial.buttonType === "watch" ? (
+
+                                <a
+                                    href={tutorial.youtube}
+                                    className="watch-tutorial-btn-modal"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    <i className="bi bi-youtube"></i>
+                                    {tutorial.buttonLabel || "Watch Video"}
+                                </a>
+
+                            ) : (
+
+                                <button
+                                    type="button"
+                                    className="watch-tutorial-btn-modal"
+                                    onClick={() => {
+                                        window.open(
+                                            tutorial.downloadUrl,
+                                            "_blank",
+                                            "noopener,noreferrer"
+                                        );
+                                    }}
+                                >
+                                    <i className="bi bi-download"></i>
+                                    {tutorial.buttonLabel || "Download"}
+                                </button>
+
+                            )}
+
+                        </div>
 
                     
      

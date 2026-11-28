@@ -105,6 +105,18 @@ body {
    HERO DESCRIPTION
 ========================= */
 
+.home-ad-container {
+  width: 100%;
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 0 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100px;
+}
+
+
 .home-container p {
     width: 100%;
     max-width: 680px;

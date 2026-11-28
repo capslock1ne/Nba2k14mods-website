@@ -1,11 +1,16 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap');
 
-    *{
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Ubuntu', sans-serif;
-     }
+/* =========================
+   GLOBAL RESET
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Ubuntu', sans-serif;
+}
 
 body {
     min-height: 100vh;
@@ -13,27 +18,35 @@ body {
     isolation: isolate;
     background: transparent;
     color: white;
+    overflow-x: hidden;
 }
 
+/* =========================
+   TUTORIAL SECTION
+========================= */
 
-
-
-.tutorial{
-
-    padding: 200px 200px;
+.tutorial {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
     height: auto;
-    
-}
 
+    padding: clamp(100px, 12vw, 180px) clamp(16px, 5vw, 80px);
+
+    overflow: hidden;
+}
 
 .tutorial::before {
-     content: "";
+    content: "";
     position: absolute;
     inset: 0;
+
     z-index: -1;
+
     background-repeat: no-repeat;
     background-position: center;
     background-size: cover;
+
     opacity: 0.10;
 
     mask-image: linear-gradient(
@@ -53,266 +66,598 @@ body {
     );
 }
 
+/* =========================
+   MAIN CONTAINER
+========================= */
 
-.tutorial-container{
-    width: auto !important;
-    object-fit: cover !important;
-    max-width:1300px;
+.tutorial-container {
+    width: 100% !important;
+    max-width: 1300px;
+
     margin: 0 auto;
-   
+
+    min-width: 0;
 }
 
-.header-title{
-    color:#ff3b3b;
+/* =========================
+   HEADER / HERO
+========================= */
+
+.header-title {
+    color: #ff3b3b;
     font-size: 18px;
-    
+    font-weight: 700;
+    margin-bottom: 5px;
 }
+
+.tutorial-subtitle {
+    color: white;
+    text-transform: uppercase;
+
+    font-size: clamp(25px, 4vw, 36px);
+    letter-spacing: 2px;
+    font-weight: 700;
+
+    line-height: 1.2;
+}
+
+.tutorial-heading {
+    color: white;
+
+    font-size: clamp(32px, 5vw, 48px);
+    line-height: 1.2;
+
+    margin: 10px 0 35px;
+    overflow-wrap: anywhere;
+}
+
+.tutorial-title {
+    color: #e2e2e2;
+
+    font-size: 18px !important;
+    line-height: 1.5;
+
+    margin-bottom: 20px;
+    margin-left: 0;
+
+    width: 100%;
+    max-width: 500px;
+}
+
+/* =========================
+   DIVIDER
+========================= */
 
 .divider {
-  border: none;
-  height: 1px;
-  background: #1f2937;
-  width: 1500px;
-  margin: 20px 0;
-  z-index: 1;
+    border: none;
+
+    height: 1px;
+    background: #1f2937;
+
+    width: 100%;
+    max-width: 100%;
+
+    margin: 20px 0;
+
+    z-index: 1;
 }
 
-.tutorial-subtitle{
-    color:white;
-    text-transform:uppercase;
-    font-size: 2rem;
-    letter-spacing:2px;
-    font-weight:700;
+/* =========================
+   TUTORIAL GRID
+========================= */
+
+.tutorial-grid {
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: clamp(16px, 2vw, 28px);
+
+    width: 100%;
+
+    margin-top: 40px;
+    align-items: stretch;
 }
 
-.tutorial-title{
-    color:#e7e7e7 !important;
-    font-size: 18px !important;
-    margin-bottom: 20px;
-    margin-left: -10px;
-    width: 350px;
+/* =========================
+   TUTORIAL CARD
+========================= */
+
+.tutorial-card {
+    display: flex !important;
+    flex-direction: column !important;
+
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 90%;
+
+    height: 100% !important;
+
+    padding: 0 !important;
+
+    margin-top: 0 !important;
+
+    background: rgba(15, 15, 15, 0.65) !important;
+
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35) !important;
+
+    border-radius: 15px !important;
+    border: 1px solid #2a2e36 !important;
+
+    overflow: hidden !important;
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease !important;
 }
 
-.tutorial-heading{
-    color:white;
-    font-size:48px;
-    margin:10px 0 50px;
+.tutorial-card:hover {
+    transform: translateY(-8px);
+    border-color: #ff3b3b !important;
 }
 
-.tutorial-grid{
+/* =========================
+   CARD IMAGE
+========================= */
 
-    display:grid;
-    margin-top: 60px;
-    gap: 50px;
-    grid-template-columns:repeat(4,1fr);
-    
+.tutorial-card img {
+    display: block;
 
+    width: 100% !important;
+    max-width: 100%;
+
+    height: auto !important;
+    aspect-ratio: 16 / 10 !important;
+
+    object-fit: cover !important;
 }
 
-.tutorial-card{
+/* =========================
+   CARD INFORMATION
+========================= */
+
+.tutorial-info {
     display: flex;
     flex-direction: column;
+
+    flex: 1;
+
+    width: 100%;
     min-width: 0;
-    width: 360px;
-    padding: 0 !important;
-    height: 90%;
-    background: rgba(15, 15, 15, 0.65);
-    backdrop-filter: blur(12px);
-    margin-top: 10%;
-    -webkit-backdrop-filter: blur(12px);
-     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
-    border-radius: 15px;
-    border: 1px solid #2a2e36;
-    overflow: hidden;
-    transition: transform 0.3s ease, border-color 0.3s ease;
 
+    padding: clamp(14px, 2vw, 22px);
 }
 
-.tutorial-date{
-    color:  #ff3b3b !important;
-}
-.tutorial-card:hover{
+.tutorial-grid h2 {
+    color: #ff3b3b;
 
-    transform:translateY(-8px);
-    border-color:#ff3b3b;
+    font-size: clamp(16px, 1.5vw, 20px);
+    line-height: 1.4;
 
-}
-
-.view-btn-footer{
-     display: flex;
-    justify-content: center;
-    padding: 0 16px 20px;
-    gap: 12px;
-    margin-top: auto;
+    overflow-wrap: anywhere;
 }
 
-.watch-tutorial-btn {
-    padding: 11px 20px;
-    border: none;
-    text-decoration: none !important;
-    background-color: #ff3b3b;
-    border-radius: 10px;
-    color: #fff;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    font-size: 12px;
-    font-weight: 700;
-}
-
-.watch-tutorial-btn:hover {
-    background: #5f0000;
-}
-
-.view-btn{
-    width: 100% !important;
-    max-width: 120px !important;
-    padding: 5px 20px;
-    border: 2px solid #ff3b3b;
-    background-color: transparent;
-    height: 35px;
-    border-radius: 10px;
-    color: #fff;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    font-size: 11px;
-    font-weight: 700;
-}
-
-
-
-.view-btn:hover{
-    color: rgb(100, 2, 2);
-    font-weight: bold;
-}
-
-
-
-.tutorial-card:hover .view-btn{
-    opacity: 1;
-    visibility: visible !important;
-}
-
-
-.tutorial-card img{
-
-    display: flex !important;
-    width: 100%!important;
-    aspect-ratio: 16 / 5;
-    height: 200px !important;
-    object-fit: cover !important;
-
-}
-
-
-.tutorial-grid h2{
-     color: #ff3b3b;
-     font-size: 20px;
-}
-
-.tutorial-grid h5{
+.tutorial-grid h5 {
     color: whitesmoke;
-    margin-top: 20px;
+
+    margin-top: 15px;
+
     font-weight: 600;
     font-size: 13px;
 }
 
-.tutorial-grid  p {
+.tutorial-grid p {
     color: whitesmoke;
-    font-size: 10px;
+
+    font-size: 11px;
     margin-top: 5px;
-    font-weight: lighter;
-}
-.tutorial-info{
 
-    padding:25px;
-
+    font-weight: 300;
+    line-height: 1.5;
 }
 
-.tutorial-tag{
+.tutorial-date {
+    color: #ff3b3b !important;
+}
 
-    display:inline-block;
-    background:#ff3b3b;
-    color:white;
-    padding:6px 14px;
-    border-radius:30px;
-    font-size:13px;
-    font-weight:600;
-    margin-bottom:18px;
+/* =========================
+   TUTORIAL TAG
+========================= */
+
+.tutorial-tag {
+    display: inline-block;
+    align-self: flex-start;
+
+    background: #ff3b3b;
+    color: white;
+
+    padding: 6px 14px;
+
+    border-radius: 30px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    margin-bottom: 15px;
+}
+
+/* =========================
+   CARD TITLE
+========================= */
+
+.tutorial-info h3 {
+    color: white;
+
+    line-height: 1.5;
+    font-size: clamp(16px, 1.8vw, 22px);
+
+    margin-bottom: 15px;
+
+    overflow-wrap: anywhere;
+}
+
+/* =========================
+   CARD META
+========================= */
+
+.tutorial-meta {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin-top: auto;
+    padding-top: 15px;
+}
+
+.tutorial-meta span {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    color: #7f91b3;
+    font-size: 14px;
+}
+
+.tutorial-meta button {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    background: transparent;
+    border: none;
+
+    color: #ff3b3b;
+
+    cursor: pointer;
+    font-weight: 600;
+
+    transition: 0.3s;
+}
+
+.tutorial-meta button:hover {
+    gap: 12px;
+}
+
+/* =========================
+   CARD BUTTONS
+========================= */
+
+.view-btn-footer {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    padding: 0 14px 18px;
+    gap: 10px;
+
+    margin-top: auto;
+}
+
+.watch-tutorial-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 11px 16px;
+
+    border: none;
+    text-decoration: none !important;
+
+    background-color: #b30606;
+
+    border-radius: 10px;
+
+    color: #fff;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    text-align: center;
+}
+
+.watch-tutorial-btn:hover {
+    background: #5f0000;
+    color: white;
+}
+
+.view-btn {
+    width: 100% !important;
+    max-width: 120px !important;
+
+    min-height: 35px;
+    padding: 5px 15px;
+
+    border: 2px solid #ff3b3b;
+
+    background-color: transparent;
+
+    border-radius: 10px;
+
+    color: #fff;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.view-btn:hover {
+    color: #ff5555;
+    font-weight: bold;
+}
+
+.tutorial-card:hover .view-btn {
+    opacity: 1;
+    visibility: visible !important;
+}
+
+/* =========================
+   LARGE DESKTOP
+========================= */
+
+@media (min-width: 1400px) {
+
+    .tutorial-container {
+        max-width: 1350px;
+    }
+
+    .tutorial-grid {
+        gap: 30px;
+    }
 
 }
 
-.tutorial-info h3{
+/* =========================
+   LAPTOP
+========================= */
 
-    color:white;
-    line-height:1.5;
-    font-size:22px;
-    margin-bottom:20px;
+@media (max-width: 1200px) {
 
-}
+    .tutorial {
+        padding-left: 45px;
+        padding-right: 45px;
+    }
 
-.tutorial-meta{
-
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-
-}
-
-.tutorial-meta span{
-
-    display:flex;
-    align-items:center;
-    gap:8px;
-
-    color:#7f91b3;
-    font-size:15px;
+    .tutorial-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 22px;
+    }
 
 }
 
-.tutorial-meta button{
+/* =========================
+   TABLET
+========================= */
 
-    background:transparent;
-    border:none;
-    color:#ff3b3b;
+@media (max-width: 992px) {
 
-    display:flex;
-    align-items:center;
-    gap:8px;
+    .tutorial {
+        padding: 130px 30px 80px;
+    }
 
-    cursor:pointer;
-    font-weight:600;
-    transition:.3s;
+    .tutorial-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+    }
 
-}
+    .tutorial-heading {
+        font-size: 38px;
+    }
 
-.tutorial-meta button:hover{
-
-    gap:12px;
-
-}
-
-@media(max-width:992px){
-
-.tutorial-grid{
-
-grid-template-columns:1fr 1fr;
+    .tutorial-info {
+        padding: 18px;
+    }
 
 }
 
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+    .tutorial {
+        padding: 110px 16px 60px;
+        min-height: 100vh;
+    }
+
+    .tutorial-container {
+        width: 100% !important;
+    }
+
+    .header-title {
+        font-size: 16px;
+    }
+
+    .tutorial-subtitle {
+        font-size: clamp(24px, 7vw, 32px);
+        letter-spacing: 1px;
+    }
+
+    .tutorial-heading {
+        font-size: 32px;
+        margin-bottom: 25px;
+    }
+
+    .tutorial-title {
+        font-size: 15px !important;
+        max-width: 100%;
+    }
+
+    .divider {
+        width: 100%;
+        margin: 16px 0;
+    }
+
+    .tutorial-grid {
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 22px;
+
+        width: 100%;
+        margin-top: 25px;
+    }
+
+    .tutorial-card {
+        width: 100% !important;
+        max-width: 100% !important;
+
+        margin: 0 !important;
+
+        border-radius: 12px !important;
+    }
+
+    .tutorial-card img {
+        width: 100% !important;
+        aspect-ratio: 16 / 9 !important;
+        height: auto !important;
+    }
+
+    .tutorial-info {
+        padding: 16px;
+    }
+
+    .tutorial-grid h2 {
+        font-size: 18px;
+    }
+
+    .tutorial-grid h5 {
+        font-size: 13px;
+        margin-top: 12px;
+    }
+
+    .tutorial-grid p {
+        font-size: 11px;
+    }
+
+    .tutorial-info h3 {
+        font-size: 18px;
+    }
+
+    .tutorial-meta {
+        gap: 10px;
+    }
+
+    .view-btn-footer {
+        padding: 0 12px 15px;
+        gap: 8px;
+    }
+
+    .watch-tutorial-btn {
+        font-size: 12px;
+        padding: 10px 14px;
+    }
+
+    .view-btn {
+        max-width: 110px !important;
+    }
+
 }
 
-@media(max-width:700px){
+/* =========================
+   SMALL MOBILE
+========================= */
 
-.tutorial-grid{
+@media (max-width: 380px) {
 
-grid-template-columns:1fr;
+    .tutorial {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .tutorial-heading {
+        font-size: 27px;
+    }
+
+    .tutorial-subtitle {
+        font-size: 23px;
+    }
+
+    .tutorial-grid {
+        gap: 18px;
+    }
+
+    .tutorial-info {
+        padding: 13px;
+    }
+
+    .tutorial-grid h2 {
+        font-size: 16px;
+    }
+
+    .tutorial-info h3 {
+        font-size: 16px;
+    }
+
+    .view-btn-footer {
+        gap: 6px;
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
+    .watch-tutorial-btn {
+        padding: 9px 10px;
+        font-size: 11px;
+    }
+
+    .view-btn {
+        max-width: 100px !important;
+        font-size: 10px;
+    }
 
 }
 
-.tutorial-heading{
+/* =========================
+   TOUCH DEVICES
+========================= */
 
-font-size:38px;
+@media (hover: none) {
 
-}
+    .tutorial-card:hover {
+        transform: none;
+    }
+
+    .tutorial-meta button:hover {
+        gap: 8px;
+    }
 
 }

@@ -7,7 +7,7 @@ import Credits from "../components/credits/credit";
 
 
 
-function Cyberface() {
+function cyberfaceLookup() {
     const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 
     const [search, setSearch] = useState("");
@@ -190,4 +190,4 @@ function Cyberface() {
     );
 }
 
-export default Cyberface;
+export default  cyberfaceLookup;

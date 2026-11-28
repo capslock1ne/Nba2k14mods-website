@@ -39,7 +39,10 @@ const Home = () => {
 
       <Download2K14 />
 
-      <Advertisement />
+      <div className="home-ad-container">
+        <Advertisement />
+      </div>
+
 
       <Categories />
 

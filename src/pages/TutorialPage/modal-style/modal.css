@@ -1,5 +1,8 @@
-@import url('https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap');
 
+/* =========================
+   RESET
+========================= */
 
 * {
     margin: 0;
@@ -8,533 +11,708 @@
     font-family: 'Ubuntu', sans-serif;
 }
 
-
-
+/* =========================
+   MODAL BACKDROP
+========================= */
 
 .tutorial-modal {
     position: fixed;
     inset: 0;
     width: 100%;
     height: 100%;
-    min-height: 100vh;
-    min-height: 100dvh;
+    height: 100dvh;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
-    padding: 20px;
-    background: rgba(0, 0, 0, 0.80);
+    padding: 16px;
+
+    background: rgba(0, 0, 0, 0.85);
     backdrop-filter: blur(6px);
     -webkit-backdrop-filter: blur(6px);
 
     z-index: 9999;
     overflow: hidden;
-    
 }
 
-
-
+/* =========================
+   MODAL CONTAINER
+========================= */
 
 .modal-container-tutorial {
     position: relative;
-    z-index: 1;
+
     display: flex;
     flex-direction: column;
-    width: 100%;
-    max-width: 700px;
-    height: auto;
-    max-height: calc(100dvh - 48px);
+
+    width: min(100%, 700px);
+    max-height: calc(100dvh - 32px);
+
+    min-width: 0;
     min-height: 0;
-    padding: 20px;
+
+    padding: clamp(12px, 3vw, 22px);
+
     background: #131313;
     border: 1px solid #2a2e36;
-    border-radius: 20px;
+    border-radius: 18px;
+
     overflow-x: hidden;
     overflow-y: auto;
+
     overscroll-behavior: contain;
+
     scrollbar-width: thin;
     scrollbar-color: #4b5563 transparent;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
 
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
 }
 
-
-
+/* =========================
+   CLOSE BUTTON
+========================= */
 
 .close-btn {
     position: absolute;
-    top: 18px;
-    right: 18px;
+    top: 12px;
+    right: 12px;
+
     width: 40px;
     height: 40px;
+
     border: none;
     border-radius: 50%;
+
     background: #20293c;
-    color: rgb(228, 228, 228);
+    color: #e4e4e4;
+
     cursor: pointer;
     font-size: 18px;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     z-index: 20;
+
     transition: 0.2s ease;
 }
-
 
 .close-btn:hover {
     background: #ff3b3b;
     transform: scale(1.08);
 }
 
+/* =========================
+   IMAGE GALLERY
+========================= */
 
+.tutorial-gallery {
+    width: 100%;
+    min-width: 0;
+}
 
+/* Supports both slider class names */
 
+.slider,
 .slider-tutorial {
-
     position: relative;
-    width: 750px;
-    height: 380px;
+
+    width: 100%;
+    max-width: 100%;
+
+    aspect-ratio: 16 / 9;
+    height: auto;
+    min-height: 0;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     overflow: hidden;
+
     border-radius: 12px;
     background: #080808;
-
 }
 
-
-
-
-.modal-image {
-
-    width: 100%;
-    height:  100%;
-    object-fit: contain;
-    pointer-events: none;
-
-}
-
-
-.tutorial-installation-list{
-    list-style-type: disc;
-    padding-left: 20px;
-    margin-left: 20px;
-}
-
-.tutorial-installation-list li{
-    margin-bottom: 8px;
-    color: #cbd5e1;
-}
-
-
-.slide-btn {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 50px;
-    height: 50px;
-    border: none;
-    border-radius: 50%;
-    background: rgba(0, 0, 0, 0.75);
-    color: white;
-    font-size: 25px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 1;
-    transition:
-        background 0.2s ease,
-        transform 0.2s ease;
-
-}
-
-.modal-divider{
-    border: none;
-    height: 1px;
-    background: #1f2937;
-    width: 700px;
-    margin-top: -10px;
-}
-
-
-
-.slide-btn.prev {
-    left: 18px;
-
-}
-
-
-
-
-.slide-btn.next {
-    right: 18px;
-
-}
-
-
-
-
-.slide-btn:hover {
-    background: rgba(255, 59, 59, 0.95);
-    transform:
-        translateY(-50%)
-        scale(1.08);
-
-}
-
-
-
-
-.slide-indicators-tutorial {
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 8px;
-    margin: 0 auto;
-    margin-top: 10px;
-    margin-bottom: 25px;
-    z-index: 1;
-
-}
-
-
-
-
-.indicator {
-
-    width: 9px;
-    height: 9px;
-    padding: 0;
-    border: none;
-    border-radius: 50%;
-    background: #777;
-    cursor: pointer;
-    margin-top: -50px;
-    transition: 0.2s ease;
-
-}
-
-
-.indicator:hover {
-    background: #bbb;
-
-}
-
-
-.indicator.active {
-    background: white;
-    transform: scale(1.3);
-
-}
-
-
-
-
-.tutorial-modal-info {
-
-    width: 100%;
-
-}
-
-
-.tutorial-modal-info .tutorial-modal-title {
-
-    color: rgb(206, 203, 203);
-    font-size: 20px;
-    margin-bottom: 25px;
-    margin-left: 1rem !important;
-
-}
-
-
-.tutorial-modal-info  h4 {
-    color: #ff3b3b !important;
-    font-size: 15px;
-    margin-top: 22px;
-    margin-bottom: 8px;
-    margin-left: 1rem !important;
-
-}
-
-
-.tutorial-modal-description {
-
-    width: 100%;
-    max-width: 650px;
-    color: #cbd5e1;
-    margin-left: 20px;
-    font-size: 15px;
-    line-height: 1.7;
-
-}
-
-
-
-
-.modal-info p {
-
-    color: #cbd5e1;
-    font-size: 15px;
-    line-height: 1.7;
-
-}
-
-
-
-
-.tutorial-modal-divider{
-    border: none;
-    border-top: 1px solid #263044;
-    margin-top: 10px;
-    width: 630px !important;
-    margin-left: 1rem;
-
-}
-
-
-
-
-.watch-btn {
-
-    margin-top: 25px;
-    width: 175px;
-    height: 50px;
-    border: none;
-    border-radius: 30px;
-    background: #ff3b3b;
-    color: rgb(212, 212, 212);
-    font-size: 15px;
-    font-weight: 600;
-    margin-left: 20px;
-    cursor: pointer;
-    transition: 0.2s ease;
-
-}
-
-.watch-btn-modal{
-    margin-top: 2rem;
-    margin-left: 1rem;
-}
-
-.watch-tutorial-btn-modal{
-    display: block;
-    width: 120%;
-    max-width: 140px;
-    height: 40px;
-    padding: 10px 25px;
-    border: 2px solid #ff3b3b;
-    background-color: #ff3b3b;
-    border-radius: 10px;
-    color: #fff;
-    cursor: pointer;
-    text-decoration: none;
-    transition: all 0.3s ease;
-    font-size: 12px;
-    font-weight: 700;
-}
-
-.watch-tutorial-btn-modal:hover{
-    
-    background: #ff5555;
-    transform: translateY(-2px);
-}
-
-
-.watch-btn:hover {
-
-    background: #ff5555;
-    transform: translateY(-2px);
-    
-
-}
-
-.scoreboard-button-credits{
-    display: flex;
-    position: relative;
-    right: 100%;
-    left: 50%;
-    top: 60%;
-    gap: 10px;
-}
-
-.scoreboard-button-credits p{
-    width: 100px;
-    margin-top: 5px;
-    font-weight: 500;
-    font-size: 15px;
-    margin-right: -20px;
-}
-
-
-.scoreboard-button-credits button {
-    padding: 10px 20px;
-    border: 2px solid rgba(255, 65, 65, 0.2);
-    background: rgba(129, 1, 1, 0.2);
-    border-radius: 12px;
-    color: #cbd5e1;
-    
-}
-
-@media (max-width: 700px) {
-
-    .roster-modal {
-
-        padding: 15px;
-
-    }
-
-
-    .modal-container {
-
-        max-height: 92vh;
-
-        padding: 18px;
-
-        border-radius: 15px;
-
-    }
-
-
-    .slider {
-
-        height: 280px;
-
-    }
-
-
-    .slide-btn {
-
-        width: 42px;
-        height: 42px;
-
-        font-size: 20px;
-
-    }
-
-
-    .slide-btn.prev {
-
-        left: 10px;
-
-    }
-
-
-    .slide-btn.next {
-
-        right: 10px;
-
-    }
-
-
-    .modal-info h2 {
-
-        font-size: 21px;
-
-    }
-
-
-    .modal-description,
-    .modal-info p {
-
-        font-size: 14px;
-
-    }
-
-}
-
-
-
-
-.fullscreen-tutorial {
-    position: fixed;
-    inset: 0;
-    width: 100vw;
-    height: 100vh;
-    background: rgba(0, 0, 0, 0.96);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 30px;
-    z-index: 99999999;
-    cursor: zoom-out;
-}
-
-
-.fullscreen-tutorial-image {
-    display: block;
-    max-width: 95vw;
-    max-height: 92vh;
-    width: auto;
-    height: auto;
-    object-fit: contain;
-    border-radius: 8px;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
-    cursor: default;
-}
-
-
-
-.fullscreen-close {
-    position: absolute;
-    top: 25px;
-    right: 30px;
-    width: 45px;
-    height: 45px;
-    border: 1px solid #263044;
-    border-radius: 50%;
-    background: #111827;
-    color: #ffffff;
-    font-size: 20px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    cursor: pointer;
-    z-index: 10;
-    transition: 0.2s ease;
-}
-
-
-.fullscreen-close:hover {
-    background: #ff3b3b;
-    border-color: #ff3b3b;
-    transform: scale(1.05);
-}
-
-
+/* Clickable image */
 
 .tutorial-image-clickable {
     position: relative;
+
     width: 100%;
     height: 100%;
+
     display: flex;
     align-items: center;
     justify-content: center;
-    z-index: 1; 
+
     cursor: zoom-in;
 }
 
+/* Image */
 
-
-
-/* IMAGE */
-
-.modal-image-tutorial {
+.modal-image-tutorial,
+.modal-image {
     display: block;
+
     width: 100%;
     height: 100%;
-    max-height: 380px;
+
+    max-width: 100%;
+    max-height: 100%;
+
     object-fit: contain;
+
     cursor: zoom-in;
+    transition: transform 0.2s ease;
 }
-
-
-/* Small visual indication */
 
 .tutorial-image-clickable:hover .modal-image-tutorial {
     transform: scale(1.01);
 }
 
+/* =========================
+   SLIDER BUTTONS
+========================= */
+
+.slide-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 44px;
+    height: 44px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: rgba(0, 0, 0, 0.75);
+    color: white;
+
+    font-size: 22px;
+
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    z-index: 5;
+
+    transition: 0.2s ease;
+}
+
+.slide-btn.prev {
+    left: 12px;
+}
+
+.slide-btn.next {
+    right: 12px;
+}
+
+.slide-btn:hover {
+    background: rgba(255, 59, 59, 0.95);
+    transform: translateY(-50%) scale(1.08);
+}
+
+/* =========================
+   SLIDER INDICATORS
+========================= */
+
+.slide-indicators-tutorial {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    flex-wrap: wrap;
+    gap: 8px;
+
+    margin: 12px auto 20px;
+}
+
+.indicator {
+    width: 9px;
+    height: 9px;
+
+    padding: 0;
+    margin: 0;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #777;
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.indicator:hover {
+    background: #bbb;
+}
+
+.indicator.active {
+    background: white;
+    transform: scale(1.3);
+}
+
+/* =========================
+   MODAL INFORMATION
+========================= */
+
+.tutorial-modal-info {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+/* Title */
+
+.tutorial-modal-info .tutorial-modal-title {
+    color: #cecbcb;
+
+    font-size: clamp(17px, 2.5vw, 22px);
+    line-height: 1.4;
+
+    margin: 12px 0 18px !important;
+    padding: 0;
+
+    overflow-wrap: anywhere;
+}
+
+/* Headings */
+
+.tutorial-modal-info h4 {
+    color: #ff3b3b !important;
+
+    font-size: 15px;
+    line-height: 1.4;
+
+    margin: 20px 0 8px !important;
+}
+
+/* Dividers */
+
+.modal-divider,
+.tutorial-modal-divider {
+    width: 100% !important;
+    max-width: 100%;
+
+    height: 1px;
+
+    border: none;
+    background: #263044;
+
+    margin: 12px 0;
+}
+
+/* Description */
+
+.tutorial-modal-description {
+    width: 100%;
+    max-width: 100%;
+
+    margin: 0 !important;
+
+    color: #cbd5e1;
+
+    font-size: 15px;
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+}
+
+/* =========================
+   INCLUSION LIST
+========================= */
+
+.inclusion-tutorial {
+    width: 100%;
+
+    font-size: 15px;
+
+    margin: 12px 0 0 !important;
+    padding: 0;
+}
+
+.inclusion-tutorial h4 {
+    margin-left: 0 !important;
+}
+
+.inclusion-list-tutorial {
+    margin: 10px 0 0;
+    padding-left: 22px;
+}
+
+.inclusion-list-tutorial li {
+    margin-bottom: 8px;
+    padding-left: 3px;
+
+    color: #e5e7eb;
+
+    font-size: 14px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+/* =========================
+   INSTALLATION LIST
+========================= */
+
+.installation {
+    margin-top: 22px !important;
+}
+
+.tutorial-installation-list {
+    list-style: disc;
+
+    padding-left: 22px;
+    margin: 10px 0 0;
+}
+
+.tutorial-installation-list li {
+    margin-bottom: 8px;
+
+    color: #cbd5e1;
+
+    font-size: 14px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+/* =========================
+   WATCH / DOWNLOAD BUTTON
+========================= */
+
+.watch-btn-modal {
+    width: 100%;
+    margin: 24px 0 0;
+    padding: 0;
+}
+
+.watch-tutorial-btn-modal {
+    display: flex !important;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    width: 100% !important;
+    max-width: 100% !important;
+
+    min-height: 44px;
+    height: auto !important;
+
+    padding: 12px 16px !important;
+    margin: 0 !important;
+
+    border: 2px solid #ff3b3b !important;
+    border-radius: 10px !important;
+
+    background: #ff3b3b !important;
+    color: #fff !important;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    text-align: center;
+    text-decoration: none !important;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+.watch-tutorial-btn-modal:hover {
+    background: #ff5555 !important;
+    border-color: #ff5555 !important;
+
+    color: white !important;
+
+    transform: translateY(-2px);
+}
+
+.watch-tutorial-btn-modal i {
+    font-size: 17px;
+}
+
+/* =========================
+   FULLSCREEN IMAGE
+========================= */
+
+.fullscreen-tutorial {
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100dvh;
+
+    background: rgba(0, 0, 0, 0.96);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    z-index: 99999999;
+
+    cursor: zoom-out;
+}
+
+.fullscreen-tutorial-image {
+    display: block;
+
+    width: auto;
+    height: auto;
+
+    max-width: 95vw;
+    max-height: 92dvh;
+
+    object-fit: contain;
+
+    border-radius: 8px;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+
+    cursor: default;
+}
+
+.fullscreen-close {
+    position: absolute;
+
+    top: 20px;
+    right: 20px;
+
+    width: 45px;
+    height: 45px;
+
+    border: 1px solid #263044;
+    border-radius: 50%;
+
+    background: #111827;
+    color: white;
+
+    font-size: 20px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    cursor: pointer;
+    z-index: 10;
+
+    transition: 0.2s ease;
+}
+
+.fullscreen-close:hover {
+    background: #ff3b3b;
+    border-color: #ff3b3b;
+
+    transform: scale(1.05);
+}
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 768px) {
+
+    .tutorial-modal {
+        padding: 12px;
+    }
+
+    .modal-container-tutorial {
+        width: 100%;
+        max-width: 650px;
+
+        max-height: calc(100dvh - 24px);
+
+        padding: 16px;
+        border-radius: 15px;
+    }
+
+    .tutorial-modal-info .tutorial-modal-title {
+        margin-top: 10px !important;
+    }
+
+    .slide-btn {
+        width: 38px;
+        height: 38px;
+
+        font-size: 19px;
+    }
+
+    .slide-btn.prev {
+        left: 8px;
+    }
+
+    .slide-btn.next {
+        right: 8px;
+    }
+
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 480px) {
+
+    .tutorial-modal {
+        padding: 8px;
+        align-items: center;
+    }
+
+    .modal-container-tutorial {
+        width: 100%;
+        max-width: 100%;
+
+        max-height: calc(100dvh - 16px);
+
+        padding: 12px;
+
+        border-radius: 12px;
+    }
+
+    .close-btn {
+        top: 8px;
+        right: 8px;
+
+        width: 34px;
+        height: 34px;
+
+        font-size: 16px;
+    }
+
+    .slider,
+    .slider-tutorial {
+        width: 100%;
+
+        aspect-ratio: 16 / 9;
+        height: auto;
+
+        border-radius: 8px;
+    }
+
+    .modal-image-tutorial,
+    .modal-image {
+        width: 100%;
+        height: 100%;
+
+        object-fit: contain;
+    }
+
+    .slide-btn {
+        width: 32px;
+        height: 32px;
+
+        font-size: 16px;
+    }
+
+    .slide-btn.prev {
+        left: 5px;
+    }
+
+    .slide-btn.next {
+        right: 5px;
+    }
+
+    .slide-indicators-tutorial {
+        gap: 7px;
+        margin: 10px auto 15px;
+    }
+
+    .indicator {
+        width: 7px;
+        height: 7px;
+    }
+
+    .tutorial-modal-info .tutorial-modal-title {
+        font-size: 17px;
+        line-height: 1.4;
+
+        margin: 10px 0 14px !important;
+    }
+
+    .tutorial-modal-info h4 {
+        font-size: 14px;
+
+        margin: 16px 0 7px !important;
+    }
+
+    .tutorial-modal-description {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .inclusion-list-tutorial li,
+    .tutorial-installation-list li {
+        font-size: 13px;
+        line-height: 1.6;
+
+        margin-bottom: 6px;
+    }
+
+    .watch-btn-modal {
+        margin-top: 20px;
+    }
+
+    .watch-tutorial-btn-modal {
+        min-height: 42px;
+        padding: 10px 12px !important;
+
+        font-size: 13px;
+    }
+
+    .fullscreen-tutorial {
+        padding: 10px;
+    }
+
+    .fullscreen-tutorial-image {
+        max-width: 100%;
+        max-height: 90dvh;
+    }
+
+    .fullscreen-close {
+        top: 12px;
+        right: 12px;
+
+        width: 38px;
+        height: 38px;
+    }
+}
+
+/* =========================
+   EXTRA SMALL MOBILE
+========================= */
+
+@media (max-width: 360px) {
+
+    .modal-container-tutorial {
+        padding: 10px;
+    }
+
+    .tutorial-modal-info .tutorial-modal-title {
+        font-size: 16px;
+    }
+
+    .tutorial-modal-description {
+        font-size: 13px;
+    }
+
+    .slide-btn {
+        width: 28px;
+        height: 28px;
+
+        font-size: 14px;
+    }
+
+    .watch-tutorial-btn-modal {
+        font-size: 12px;
+    }
+}   

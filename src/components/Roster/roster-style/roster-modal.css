@@ -120,7 +120,7 @@
     justify-content: center;
 
     width: 100%;
-    height: clamp(220px, 42vw, 400px);
+    height: clamp(220px, 42vw, 300px);
 
     overflow: hidden;
     border-radius: 12px;
@@ -132,17 +132,17 @@
     align-items: center;
     justify-content: center;
 
-    width: 100%;
+    width: auto;
     height: 100%;
 
     cursor: zoom-in;
 }
 
 .modal-image-roster {
-    display: block;
-    width: 100%;
+    display: flex;
+    width: auto;
     height: 100%;
-    object-fit: contain;
+    object-fit: cover;
     cursor: zoom-in;
     transition: transform 0.2s ease;
 }
@@ -150,6 +150,8 @@
 .roster-image-clickable:hover .modal-image-roster {
     transform: scale(1.01);
 }
+
+
 
 /* =========================
    SLIDER NAVIGATION
@@ -266,7 +268,7 @@
 .modal-info .modal-description {
     width: 100%;
     max-width: none;
-    color: #ff3b3b;
+    color: #ff3b3b !important;
     font-size: 15px;
     line-height: 1.6;
 }
@@ -276,6 +278,44 @@
     font-size: 15px;
     line-height: 1.7;
     margin-left: 1rem;
+    overflow-wrap: anywhere;
+}
+
+.requirements{
+    margin-top: 10px;
+    font-size: 15px;
+}
+
+.requirements .req-list{
+    margin: 15px 0 0 !important;
+    padding-left: 5px;
+}
+
+.requirements .req-list  li{
+     margin-bottom: 10px;
+    margin-left: 15px;
+    color: #e5e7eb;
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.inclusion{
+    font-size: 15px;
+    margin-top: 10px;
+}
+
+.inclusion .inclusion-list{
+    margin: 15px 0 0;
+    padding-left: 22px;
+}
+
+.inclusion .inclusion-list li{
+    margin-bottom: 10px;
+    padding-left: 3px;
+    color: #e5e7eb;
+    font-size: 14px;
+    line-height: 1.6;
     overflow-wrap: anywhere;
 }
 
@@ -304,49 +344,59 @@
 
 
 
-/* =========================
-   CREDITS
-========================= */
-
-.button-credits {
-    position: relative;
-    display: flex;
-    flex-shrink: 0;
-    flex-wrap: wrap;
+.additional-info {
+    display: grid;
+    grid-template-columns: 80px 1fr;
     align-items: center;
-    gap: 10px;
-    width: 100%;
-    margin-top: 28px;
-    margin-left: -380px !important;
-    border-top: 1px solid #2a2e36;
+    margin-left: 1rem !important;
+    margin-top: -15rem !important;
+    gap: 12px 15px;
 }
 
-.button-credits p {
-    width: 100%;
+.additional-info p {
     margin: 0;
-
     color: #d4d4d4;
     font-size: 14px;
     font-weight: 500;
 }
 
-.button-credits span {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
+.additional-info span {
+    display: inline-block;
+    width: fit-content;
     max-width: 100%;
     padding: 9px 15px;
-
+    background: rgba(129, 1, 1, 0.2);
     border: 1px solid rgba(255, 65, 65, 0.25);
     border-radius: 10px;
-
-    background: rgba(129, 1, 1, 0.2);
-    color: #cbd5e1;
-
     font-size: 13px;
     overflow-wrap: anywhere;
 }
+
+
+.roster-download-btn-modal{
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: 40px;
+    padding: 8px 12px;
+    margin-top: 15rem;
+    border: 2px solid #ff3b3b;
+    background-color: #ff3b3b;
+    border-radius: 10px;
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.roster-download-btn-modal:hover{
+    background: #5f0000;
+    color: whitesmoke;
+}
+
+
 
 /* =========================
    FULLSCREEN IMAGE
@@ -545,13 +595,19 @@
 
     .button-credits {
         gap: 8px;
-        margin-top: -30rem !important;
+        margin-top: 2rem !important;
         flex-direction: row;
         margin-left: -12rem !   important;
     }
 
     .button-credits span {
         font-size: 12px;
+    }
+
+    .additional-info{
+        flex-direction: row !important;
+        margin-left: 1.8rem !   important;
+        margin-top: 1rem !important;
     }
 
     .fullscreen-roster {

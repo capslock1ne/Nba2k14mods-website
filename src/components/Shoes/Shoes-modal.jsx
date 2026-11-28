@@ -148,7 +148,7 @@ const modalShoes = ({ shoes, closeModal }) => {
                            {shoes.title}
                        </h2>
    
-                       <hr className="court-modal-divider" />
+                       <hr className="shoes-modal-divider" />
    
                        <h4 className="description">
                            Description
@@ -157,51 +157,98 @@ const modalShoes = ({ shoes, closeModal }) => {
                        <p className="shoes-modal-description">
                            {shoes.descriptionModal}
                        </p>
+
+                        <div className="inclusion-shoes">
+
+                         <h4 >  What's Included? </h4>
+
+                            <ul className="inclusion-list-shoes">
+                                <li> Kobe 4 protro 'Mambacita' </li>
+                                <li>Nike KD 19 Blood</li>
+                                <li>Nike Zoom Gt hustle 2</li>
+                                <li>Nike KD 19 Candy Apple.</li>
+                            </ul>
+
+                        </div>
+                        
+                        <div className="requirements-shoes">
+                            <h4>
+                                Requirements:
+                            </h4>
+
+                            <ul className="req-list-shoes">
+                                <li>
+                                    NBA 2K14 PC installation
+                                </li>
+                                <li>
+                                    Backup of original game files
+                                </li>
+
+                            </ul>
+                        </div>
    
-                       <h4 className="installation">
+                       <h4 className="installation-shoes">
                            Installation Guide:
                        </h4>
    
-                       <ul className="court-installation-list">
+                       <ul className="shoes-installation-list">
                            <li>
-                               Join Discord community to get the files.
-                           </li>
-   
-                           <li>
-                               Back up your original game files before installing.
-                           </li>
-   
-                           <li>
-                               Extract the download into your NBA 2K14 mod folder.
-                           </li>
-   
-                           <li>
-                               Overwrite files when prompted and launch the game.
-                           </li>
+                                Download and extract the ZIP file.
+                            </li>
+
+                            <li>
+                                Back up your original roster files.
+                            </li>
+
+                            <li>
+                                Follow the included installation instructions.
+                            </li>
+
+                            <li>
+                                Launch NBA 2K14 and check the roster.
+                            </li>
                        </ul>
 
-                       
+                       <button
+                          className="shoes-download-btn-modal"
+                                    onClick={() => {
+                                        shoes.downloadUrl?.forEach((file) => {
+                                            window.open(
+                                                file.url,
+                                                "_blank",
+                                                "noopener,noreferrer"
+                                            );
+                                        });
+                                    }}
+                                    disabled={!shoes.downloadUrl?.length}
+                                >
+                                    Download 
+                                </button>
+  
+                        
+                         <hr className="shoes-modal-divider-second" />
    
                        
                    </div>
    
-                   {/* CREDITS */}
-                   <div className="shoes-button-credits">
-                       <p>Credits to:</p>
-   
-                       {shoes.credits && (
-                           <button type="button">
-                               {shoes.credits}
-                           </button>
-                       )}
-   
-                       {shoes.creditsTwo && (
-                           <button type="button">
-                               {shoes.creditsTwo}
-                           </button>
-                       )}
-                   </div>
+                   
+
+                     <div className="additional-info-shoes">
+
+                         <p>Version:</p> 
+                         <span>{shoes.version}</span>
+
+                         <p>Category:</p> 
+                         <span>{shoes.category}</span>
+
+                         <p>File Format:</p> 
+                         <span>{shoes.fileFormat}</span>
+                    </div>
                </div>
+
+
+
+              
    
                {/* FULLSCREEN IMAGE */}
                {fullscreenImage &&

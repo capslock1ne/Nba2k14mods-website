@@ -194,38 +194,95 @@ const Courtmodal = ({ court, closeModal }) => {
                         {court.descriptionModal}
                     </p>
 
+                    <div className="inclusion-court">
+
+                         <h4>  What's Included? </h4>
+
+                            <ul className="inclusion-list-court">
+                                <li> Updated all team courts </li>
+                                <li>{court.inclusion}</li>                             
+                                
+                            </ul>
+
+
+
+                        </div>
+                        
+                        <div className="requirements-court">
+                            <h4>
+                                Requirements:
+                            </h4>
+
+                            <ul className="req-list-court">
+                                <li>
+                                    NBA 2K14 PC installation
+                                </li>
+                                <li>
+                                    Backup of original game files
+                                </li>
+
+                            </ul>
+                        </div>
+
                     <h4 className="installation">
                         Installation Guide:
                     </h4>
 
                     <ul className="court-installation-list">
-                        <li>Join Discord community to get the files.</li>
-                        <li>Back up your original game files before installing.</li>
-                        <li>Extract the download into your NBA 2K14 mod folder.</li>
-                        <li>Overwrite files when prompted and launch the game.</li>
+                         <li>
+                                Download and extract the ZIP file.
+                            </li>
+
+                            <li>
+                                Back up your original roster files.
+                            </li>
+
+                            <li>
+                                Follow the included installation instructions.
+                            </li>
+
+                            <li>
+                                Launch NBA 2K14 and check the roster.
+                            </li>
                     </ul>
+                    
 
                     
                 </div>
+                
+                <button
+                          className="court-download-btn-modal"
+                                    onClick={() => {
+                                        court.downloadUrl?.forEach((file) => {
+                                            window.open(
+                                                file.url,
+                                                "_blank",
+                                                "noopener,noreferrer"
+                                            );
+                                        });
+                                    }}
+                                    disabled={!court.downloadUrl?.length}
+                                >
+                                    Download 
+                                </button>
 
-                {/* CREDITS */}
-                <div className="court-button-credits">
+                
 
-                    <p>Credits to:</p>
+                <hr className="court-modal-divider-second" />
 
-                    {court.credits && (
-                        <button type="button">
-                            {court.credits}
-                        </button>
-                    )}
+               
 
-                    {court.creditsTwo && (
-                        <button type="button">
-                            {court.creditsTwo}
-                        </button>
-                    )}
+                 <div className="additional-info-court">
 
-                </div>
+                         <p>Version:</p> 
+                         <span>{court.version}</span>
+
+                         <p>Category:</p> 
+                         <span>{court.category}</span>
+
+                         <p>File Format:</p> 
+                         <span>{court.fileFormat}</span>
+                    </div>
 
             </div>
 

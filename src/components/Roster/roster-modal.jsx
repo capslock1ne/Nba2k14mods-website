@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import "./roster-style/roster-modal.css";
+import { Link } from "react-router-dom";
 
 const RosterModal = ({ roster, closeModal }) => {
     const [currentSlide, setCurrentSlide] = useState(0);
@@ -195,6 +196,7 @@ const RosterModal = ({ roster, closeModal }) => {
                             {roster.title}
                         </h2>
 
+
                         <hr className="modal-divider-roster" />
 
                         <h4 className="modal-description">
@@ -205,25 +207,54 @@ const RosterModal = ({ roster, closeModal }) => {
                             {roster.descriptionModal}
                         </p>
 
+                        <div className="inclusion">
+
+                         <h4 >  What's Included? </h4>
+
+                            <ul className="inclusion-list">
+                                <li> Exhibition roster </li>
+                                <li>MyCAREER roster</li>
+                                <li>Association roster</li>
+                                <li>Draft classes</li>
+                            </ul>
+
+                        </div>
+                        
+                        <div className="requirements">
+                            <h4>
+                                Requirements:
+                            </h4>
+
+                            <ul className="req-list">
+                                <li>
+                                    NBA 2K14 PC installation
+                                </li>
+                                <li>
+                                    Backup of original game files
+                                </li>
+
+                            </ul>
+                        </div>
+
                         <h4 className="installation">
                             Installation Guide:
                         </h4>
 
                         <ul className="roster-installation-list">
                             <li>
-                                Join Discord community to get the files.
+                                Download and extract the ZIP file.
                             </li>
 
                             <li>
-                                Back up your original game files before installing.
+                                Back up your original roster files.
                             </li>
 
                             <li>
-                                Extract the download into your NBA 2K14 mod folder.
+                                Follow the included installation instructions.
                             </li>
 
                             <li>
-                                Overwrite files when prompted and launch the game.
+                                Launch NBA 2K14 and check the roster.
                             </li>
                         </ul>
 
@@ -231,23 +262,40 @@ const RosterModal = ({ roster, closeModal }) => {
 
                     </div>
 
-                    {/* CREDITS */}
+                    <button
+                        className="roster-download-btn-modal"
+                                onClick={() => {
+                                    roster.downloadUrl?.forEach((file) => {
+                                        window.open(
+                                            file.url,
+                                            "_blank",
+                                            "noopener,noreferrer"
+                                        );
+                                    });
+                                }}
+                                disabled={!roster.downloadUrl?.length}
+                            >
+                                Download 
+                     </button>
 
-                    {(roster.credits || roster.creditsTwo) && (
-                        <div className="button-credits">
+                   
+                            
 
-                            <p>Credits to:</p>
+                    
 
-                            {roster.credits && (
-                                <span>{roster.credits}</span>
-                            )}
+                    <div className="additional-info">
 
-                            {roster.creditsTwo && (
-                                <span>{roster.creditsTwo}</span>
-                            )}
+                         <p>Version:</p> 
+                         <span>{roster.version}</span>
 
-                        </div>
-                    )}
+                         <p>Category:</p> 
+                         <span>{roster.category}</span>
+
+                         <p>File Format:</p> 
+                         <span>{roster.fileFormat}</span>
+                    </div>
+
+
 
                 </div>
 

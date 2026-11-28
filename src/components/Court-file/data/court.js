@@ -28,7 +28,7 @@ import hero27 from '../images/spurs.jpg';
 import hero28 from '../images/suns.jpg';
 import hero29 from '../images/warriors.jpg';
 import hero30 from '../images/wizards.jpg';
-import imgCard1 from '../images/court-card-img.jpg';
+import imgCard1 from '../images/courtCard.jpg';
 import cityImg1 from '../City-images/1.jpg';
 import cityImg2 from '../City-images/2.jpg';
 import cityImg3 from '../City-images/3.jpg';
@@ -71,6 +71,10 @@ const CourtData = [
          description: "Core court package for NBA 2K14, featuring all the main courts of the NBA teams.",
          descriptionModal: "The Core Court package is a collection of basketball court modifications for NBA 2K14, featuring the home courts of NBA teams. It is designed for players who want to enhance the visual presentation of their game with updated court designs and details. This package brings together the main NBA team courts in one collection, making it easier for players to customize their NBA 2K14 experience without searching for individual court modifications.",
          date: "July 2026",
+          version: "Ver 1.0",
+         category: "Roster",
+         fileFormat: "ZIP",
+         inclusion: "Core Nba Courts",
          credits: "Kamatis2K",
          creditsTwo: "Mackubex",
          author: "Lockcaps",
@@ -129,9 +133,14 @@ const CourtData = [
                 url: "https://www.mediafire.com/file/xe8qsbxbaxw7l34/NBA_CITY_COURT_2025_BY_AJF2K.zip/file",
             }
         ],
+         
          description: "City court package for NBA 2K14, featuring all the main courts of the NBA teams.",
          descriptionModal: "The NBA City Court 2025 package is a collection of basketball court modifications for NBA 2K14, featuring the home courts of NBA teams. It is designed for players who want to enhance the visual presentation of their game with updated court designs and details. This package brings together the main NBA team courts in one collection, making it easier for players to customize their NBA 2K14 experience without searching for individual court modifications.",
          date: "July 2026",
+         inclusion: "Nba City Courts",
+         version: "Ver 1.0",
+         category: "Roster",
+         fileFormat: "ZIP",
          credits: "Kamatis2K",
          creditsTwo: "Mackubex",
          author: "Lockcaps",

@@ -161,9 +161,9 @@ img {
 
     margin-top: clamp(30px, 5vw, 60px);
 
-    gap: clamp(15px, 2vw, 30px);
+    gap: clamp(175px, 2vw, 40px) !important;
 
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
 
     align-items: stretch;
 }
@@ -345,7 +345,7 @@ img {
 
     .jersey-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 22px;
+        gap: 40px !important;
     }
 
     .jersey-info img {
@@ -378,8 +378,9 @@ img {
     }
 
     .jersey-card {
-        max-width: 480px;
+        max-width: 480px !important;
         margin: 0 auto;
+        
         padding: 15px;
     }
 
@@ -409,53 +410,34 @@ img {
 
 @media (max-width: 480px) {
 
-    .jersey {
-        padding: 90px 15px 50px;
-    }
-
-    .jersey-container .jersey-subtitle {
-        font-size: 1.5rem;
-        letter-spacing: 1.5px;
-    }
-
-    .jersey-container p {
-        font-size: 14px;
-    }
-
     .jersey-grid {
-        gap: 15px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) !important;
+        grid-auto-flow: row;
+        gap: 20px;
+        width: 100%;
         margin-top: 25px;
     }
 
-    .slide-btn.next{
-        margin-left: 10rem !important;
-    }
-
     .jersey-card {
-        padding: 12px;
-        border-radius: 12px;
-    }
-
-    .jersey-info .jersey-title {
-        font-size: 1.05rem;
-    }
-
-    .jersey-info img {
-        aspect-ratio: 16 / 9;
-    }
-
-    .jersey-container .description {
-        font-size: 0.8rem;
-        padding: 10px;
-    }
-
-    .view-btn-jersey {
-        min-height: 42px;
-        font-size: 13px;
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        width: 340px;
+        padding: 40px 0 0 0;
+        height: 95%;
+        background: rgba(15, 15, 15, 0.65);
+        backdrop-filter: blur(12px);
+        margin-top: 10%;
+        -webkit-backdrop-filter: blur(12px);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+        border-radius: 15px;
+        border: 1px solid #2a2e36;
+        overflow: hidden;
+        transition: transform 0.3s ease, border-color 0.3s ease;
     }
 
 }
-
 
 /* =================================
    EXTRA SMALL MOBILE
@@ -600,6 +582,10 @@ img {
         min-height: 160px;
         max-height: 260px;
         border-radius: 10px;
+    }
+
+    .jersey-card{
+        height: auto !important;
     }
 
     .slide-btn {

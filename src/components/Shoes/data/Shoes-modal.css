@@ -129,12 +129,12 @@
 }
 
 
-.installation-list{
+.shoes-installation-list{
     list-style-type: disc;
     padding-left: 20px;
 }
 
-.installation-list li{
+.shoes-installation-list li{
     margin-bottom: 8px;
     color: #cbd5e1;
 }
@@ -283,8 +283,114 @@
 
 }
 
+.requirements-shoes{
+    margin-top: 10px;
+    font-size: 15px;
+}
+
+.requirements-shoes .req-list-shoes{
+    margin: 15px 0 0 !important;
+    padding-left: 5px;
+}
+
+.requirements-shoes .req-list-shoes  li{
+     margin-bottom: 10px;
+    margin-left: 15px;
+    color: #e5e7eb;
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.inclusion-shoes{
+    font-size: 15px;
+    margin-top: 10px;
+}
+
+.inclusion-shoes .inclusion-list-shoes{
+    margin: 15px 0 0;
+    padding-left: 22px;
+}
+
+.inclusion-shoes .inclusion-list-shoes li{
+    margin-bottom: 10px;
+    padding-left: 3px;
+    color: #e5e7eb;
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.additional-info-shoes {
+       display: grid !important;
+        grid-template-columns: 85px minmax(0, 1fr);
+        align-items: center;
+        gap: 12px 10px;
+        width: 100%;
+        margin: -18rem 0 0 1rem !important;
+        padding: 0;
+}
+
+.additional-info-shoes p {
+    margin: 0;
+    color: #d4d4d4;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.additional-info-shoes span {
+    display: inline-block;
+    width: fit-content;
+    max-width: 100%;
+    padding: 9px 35px;
+    background: rgba(129, 1, 1, 0.2);
+    border: 1px solid rgba(255, 65, 65, 0.25);
+    border-radius: 10px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
 
 
+
+.shoes-modal-divider{
+    width: 100%;
+    height: 1px;
+    margin: 15px 0 20px;
+    border: none;
+    background: #2a2e36;
+}
+
+.shoes-modal-divider-second{
+    width: 100%;
+    height: 1px;
+    margin: 1rem 0 20px;
+    border: none;
+    background: #2a2e36;
+}
+
+.shoes-download-btn-modal{
+   display: block !important;
+    width: 100% !important;
+    max-width: none !important; 
+    height: 40px !important;
+    padding: 8px 12px !important;
+    margin-top: 15rem !important;
+    border: 2px solid #ff3b3b !important;
+    background-color: #ff3b3b !important;
+    border-radius: 10px !important; 
+    color: #fff !important;
+    cursor: pointer !important;
+    transition: all 0.3s ease !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    text-align: center !important;
+}
+
+
+.shoes-download-btn-modal:hover{
+    background: #5f0000;
+    color: whitesmoke;
+}
 
 .modal-info p {
 
@@ -338,9 +444,9 @@
 
 
 
-.shoes-download-btn {
+.shoes-download-btn-modal {
 
-    margin-top: 25px;
+    margin-top: 35px;
     width: 175px;
     height: 50px;
     border: none;
@@ -363,32 +469,6 @@
 
 }
 
-.shoes-button-credits{
-    display: flex;
-    position: relative;
-    margin-top: 40px;
-    margin-left: -40%;
-    gap: 10px;
-}
-
-.shoes-button-credits  p{
-    width: 100px;
-    margin-top: 10px;
-    font-weight: 500;
-    font-size: 15px;
-    color: rgb(212, 212, 212);
-    margin-right: -20px;
-}
-
-
-.shoes-button-credits button {
-    padding: 10px 20px;
-    border: 2px solid rgba(255, 65, 65, 0.2);
-    background: rgba(129, 1, 1, 0.2);
-    border-radius: 12px;
-    color: #cbd5e1;
-    
-}
 
 .important-notes{
     font-size: 18px !important;
@@ -408,15 +488,50 @@
 
     }
 
+    .installation-shoes{
+        margin-left: -2rem !important;
+    }
+
+    .shoes-installation-list{
+        margin-left: -2rem !important;
+    }
+
+    .shoes-button-credits{
+        margin-left: 2rem !important;
+    }
+
 
     .modal-container {
 
         max-height: 92vh;
-
         padding: 18px;
 
         border-radius: 15px;
 
+    }
+
+    .modal-title{
+        margin-left: -2rem !important;
+    }
+
+    .shoes-modal-divider{
+        width: 120% !important;
+        align-items: center !important;
+        transform: translateX(-10%) !important;
+        margin: 0 auto !important;
+    }
+
+    .modal-info .description{
+        margin-left: -2rem !important;
+    }
+
+    .shoes-modal-description{
+        width: 300px !important;
+        transform: translateX(-15%) !important;
+    }
+
+    .inclusion-shoes h4, .inclusion-list-shoes , .requirements-shoes, .req-list-shoes {
+        margin-left: -2rem !important;
     }
 
 
@@ -464,6 +579,29 @@
         font-size: 14px;
 
     }
+
+}
+
+
+/* == MOBILE  == */
+
+@media screen and (max-width: 768px) {
+
+    .shoes-download-btn-modal{
+        width: 320px  !important;
+        text-align: center !important;
+        margin-left: -3rem !important;
+    }
+    
+    .shoes-modal-divider-second{
+        width: 320px !important;
+        margin-left: -3rem !important;
+    }
+
+    .additional-info-shoes{
+        margin-left: -2rem !important;
+    }
+
 
 }
 

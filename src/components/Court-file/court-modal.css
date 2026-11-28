@@ -242,6 +242,37 @@
     transform: scale(1.3);
 }
 
+
+.additional-info-court {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    align-items: center;
+    margin-left: -25rem !important;
+    margin-top: -12rem !important;
+    gap: 12px 15px;
+}
+
+.additional-info-court p {
+    margin: 0;
+    color: #d4d4d4;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.additional-info-court span {
+    display: inline-block;
+    width: fit-content;
+    max-width: 100%;
+    padding: 9px 15px;
+    background: rgba(129, 1, 1, 0.2);
+    border: 1px solid rgba(255, 65, 65, 0.25);
+    border-radius: 10px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+
+
 /* =========================
    COURT INFORMATION
 ========================= */
@@ -249,7 +280,6 @@
 .court-modal-info {
     width: 100%;
     padding: 25px 55px 105px;
-
     display: flex;
     flex-direction: column;
 }
@@ -264,6 +294,14 @@
 
 .court-modal-divider {
     width: 100%;
+    border: none;
+    border-top: 1px solid #263044;
+    margin-bottom: 25px;
+}
+
+.court-modal-divider-second{
+    width: 85%;
+    margin-top: -10rem;
     border: none;
     border-top: 1px solid #263044;
     margin-bottom: 25px;
@@ -307,6 +345,75 @@
 
 
 
+.requirements-court{
+    margin-top: 10px;
+    font-size: 15px;
+}
+
+.requirements-court .req-list-court{
+    margin: 15px 0 0 !important;
+    padding-left: 5px;
+}
+
+.requirements-court .req-list-court  li{
+     margin-bottom: 10px;
+    margin-left: 15px;
+    color: #e5e7eb;
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.inclusion-court{
+    font-size: 15px;
+    margin-top: 10px;
+}
+
+.inclusion-court h4, .requirements-court h4 {
+    margin-top: 1rem;
+    color: #ff3b3b;
+}
+
+.inclusion-court .inclusion-list-court{
+    margin: 15px 0 0;
+    padding-left: 22px;
+}
+
+.inclusion-court .inclusion-list-court li{
+    margin-bottom: 10px;
+    padding-left: 3px;
+    color: #e5e7eb;
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+
+.court-download-btn-modal{
+    display: block;
+    width: 90%;
+    max-width: none;
+    height: 40px;
+    padding: 8px 12px;
+    margin-top: 15rem;
+    transform: translateY(-200%);
+    border: 2px solid #ff3b3b;
+    background-color: #ff3b3b;
+    border-radius: 10px;
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: center;
+}
+
+
+.court-download-btn-modal:hover{
+    background: #5f0000;
+    color: whitesmoke;
+}
+
 /* =========================
    CREDITS
 ========================= */
@@ -320,7 +427,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: flex-end;
-    top: 112%;
+    top: 140%;
     flex-wrap: wrap;
     gap: 10px;
     max-width: calc(100% - 80px);
@@ -467,6 +574,53 @@
         
     }
 
+    .court-download-btn-modal{
+        transform: translateY(20%) !important;
+        margin-left: 1rem !important;
+    }
+
+    .court-modal-divider-second{
+        width: 90% !important;
+        margin-top: -5rem !important;
+        
+
+    }
+
+     .additional-info-court {
+        display: grid !important;
+        grid-template-columns: 285px minmax(0, 1fr);
+        align-items: center;
+        gap: 12px 10px;
+        width: 100%;
+        margin: -12rem 22rem 0 0 !important;
+        padding: 0;
+    }
+
+    .additional-info-court p {
+        margin-left: 12rem;
+        font-size: 13px;
+        white-space: nowrap;
+    }
+
+    .additional-info-court span {
+        display: inline-block;
+        width: fit-content;
+        max-width: 100%;
+
+        padding: 9px 12px !important;
+
+        background: rgba(129, 1, 1, 0.2);
+        border: 1px solid rgba(255, 65, 65, 0.25);
+        border-radius: 10px;
+
+        font-size: 13px;
+        white-space: normal;
+        overflow-wrap: break-word;
+        word-break: normal;
+    }
+
+
+
     .close-btn {
         top: 10px;
         right: 10px;
@@ -493,13 +647,14 @@
 
 
     .slide-btn.next{
-        right: 8px !important;
-        
+        left: 30% !important;
+        top: 50%  !important;
       
     }
  
     .slide-btn.prev {
-        left: 8px !important;
+        left: -6% !important;
+
         
     }
 

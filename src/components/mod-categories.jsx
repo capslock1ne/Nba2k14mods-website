@@ -27,7 +27,7 @@ const categories = [
         icon: <FiEye />,
         title: "Cyberfaces",
         mods: "8,750 mods",
-        link: "/CyberFace",
+        link: "/Cyberface",
     },
     {
         icon: <FiGlobe />,
@@ -57,7 +57,7 @@ const categories = [
         icon: <FiEye />,
         title: "Player Look-up",
         mods: "8,750 mods",
-        link: "/CyberFace",
+        link: "/cyberfaceLookup",
     },
     {
         icon: <FiBookOpen />,

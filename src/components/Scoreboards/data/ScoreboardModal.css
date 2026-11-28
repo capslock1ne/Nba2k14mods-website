@@ -263,19 +263,45 @@
    MODAL DIVIDER
 ========================= */
 
-.scoreboard-modal-divider {
-    width: 100%;
+.scoreboard-modal-divider,
+.scoreboard-modal-divider-second {
+    display: block;
+    width: 100% !important;
     height: 1px;
-
-    border: none;
-    background: #1f2937;
-
+    margin-top: 1rem !important;
+    min-height: 1px;
+    border: 0;
+    background-color: #1f2937;
     margin: 5px 0 20px;
+    flex-shrink: 0;
 }
 
 /* =========================
    MODAL INFORMATION
 ========================= */
+
+.scoreboard-download-btn-modal{
+   display: block;
+    width: 100%;
+    max-width: none;
+    height: 40px;
+    padding: 8px 12px;
+    margin-top: 15rem;
+    border: 2px solid #ff3b3b;
+    background-color: #ff3b3b;
+    border-radius: 10px;
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.scoreboard-download-btn-modal:hover{
+     background: #5f0000;
+    color: whitesmoke;
+}
 
 .scoreboard-modal-info {
     width: 100%;
@@ -341,16 +367,58 @@
 
 .scoreboard-installation-list li {
     margin-bottom: 8px;
-
     color: #cbd5e1;
-
     font-size: 14px;
     line-height: 1.7;
-
     overflow-wrap: anywhere;
 }
 
+.additional-info-scoreboard {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    align-items: center;
+    margin-left: 3rem !important;
+    margin-top: -20rem !important;
+    gap: 12px 15px;
+}
 
+.additional-info-scoreboard p {
+    margin: 0;
+    color: #d4d4d4;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.additional-info-scoreboard span {
+    display: inline-block;
+    width: fit-content;
+    max-width: 100%;
+    padding: 9px 15px;
+    background: rgba(129, 1, 1, 0.2);
+    border: 1px solid rgba(255, 65, 65, 0.25);
+    border-radius: 10px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.inclusion-scoreboard{
+    font-size: 15px;
+    margin-top: 10px;
+}
+
+.inclusion-scoreboard .inclusion-list{
+    margin: 15px 0 0;
+    padding-left: 22px;
+}
+
+.inclusion-scoreboard .inclusion-list li{
+    margin-bottom: 10px;
+    padding-left: 3px;
+    color: #e5e7eb;
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
 
 
 /* =========================
@@ -364,7 +432,7 @@
     position: relative;
     gap: 10px;
     width: 100%;
-    margin-top: 20px;
+    margin-top: -1rem !important;
     margin-left: -18rem;
 
   
@@ -373,26 +441,19 @@
 .scoreboard-button-credits p {
     width: auto;
     margin: 0;
-
     color: #cbd5e1;
-
     font-weight: 500;
     font-size: 14px;
 }
 
 .scoreboard-button-credits button {
     padding: 10px 20px;
-
     border: 1px solid rgba(255, 65, 65, 0.3);
-
     background: rgba(129, 1, 1, 0.2);
     border-radius: 12px;
-
     color: #cbd5e1;
-
     font-size: 13px;
     cursor: pointer;
-
     transition: all 0.3s ease;
 }
 

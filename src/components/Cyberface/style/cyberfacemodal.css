@@ -1,0 +1,679 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap');
+
+/* =========================
+   MODAL OVERLAY
+========================= */
+
+.cyberface-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    font-family: 'Ubuntu', sans-serif;
+}
+
+.modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.82);
+    backdrop-filter: blur(5px);
+}
+
+/* =========================
+   MODAL CONTAINER
+========================= */
+
+.modal-container {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    max-width: 720px;
+
+    height: auto;
+    max-height: calc(100dvh - 48px);
+    min-height: 0;
+
+    padding: 30px;
+
+    background: #131313;
+    border: 1px solid #2a2e36;
+    border-radius: 20px;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    scrollbar-width: thin;
+    scrollbar-color: #4b5563 transparent;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.modal-container::-webkit-scrollbar {
+    width: 6px;
+}
+
+.modal-container::-webkit-scrollbar-track {
+    background: transparent;
+    margin: 15px 0;
+}
+
+.modal-container::-webkit-scrollbar-thumb {
+    background: #374151;
+    border-radius: 20px;
+}
+
+.modal-container::-webkit-scrollbar-thumb:hover {
+    background: #6b7280;
+}
+
+/* =========================
+   CLOSE BUTTON
+========================= */
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    z-index: 20;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+
+    border: 1px solid #30394a;
+    border-radius: 50%;
+
+    background: #20293c;
+    color: #e4e4e4;
+
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.close-btn:hover {
+    background: #ff3b3b;
+    border-color: #ff3b3b;
+    transform: scale(1.08);
+}
+
+/* =========================
+   IMAGE SLIDER
+========================= */
+
+.slider-cyberface {
+    position: relative;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: clamp(220px, 42vw, 300px);
+
+    overflow: hidden;
+    border-radius: 12px;
+    background: #080808;
+}
+
+.cyberface-image-clickable {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: auto;
+    height: 100%;
+
+    cursor: zoom-in;
+}
+
+.modal-image-cyberface {
+    display: flex;
+    width: auto;
+    height: 100%;
+    object-fit: cover;
+    cursor: zoom-in;
+    transition: transform 0.2s ease;
+}
+
+.cyberface-image-clickable:hover .modal-image-cyberface {
+    transform: scale(1.01);
+}
+
+
+
+/* =========================
+   SLIDER NAVIGATION
+========================= */
+
+.slide-btn {
+    position: absolute;
+    top: 50%;
+    z-index: 5;
+    margin-left: 4rem !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 46px;
+    height: 46px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: rgba(0, 0, 0, 0.75);
+    color: white;
+
+    font-size: 22px;
+    cursor: pointer;
+
+    transform: translateY(-50%);
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.slide-btn.prev {
+    left: 15px;
+
+}
+
+.slide-btn.next {
+    right: 15px;
+   
+    
+}
+
+
+.slide-btn:hover {
+    background: rgba(255, 59, 59, 0.95);
+    transform: translateY(-50%) scale(1.08);
+}
+
+
+
+.slide-indicators {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+
+    margin: 18px auto 25px;
+}
+
+.indicator {
+    flex: 0 0 auto;
+    width: 9px;
+    height: 9px;
+    padding: 0;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #777;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.indicator:hover {
+    background: #bbb;
+}
+
+.indicator.active {
+    background: #ff3b3b;
+    transform: scale(1.3);
+}
+
+/* =========================
+   MODAL INFORMATION
+========================= */
+
+.modal-info {
+    width: 100%;
+    margin-top: 5px;
+}
+
+.modal-info .cyberface-modal-title {
+    margin-left: 10px !important;
+    color: #cecbcb;
+    font-size: clamp(18px, 2.5vw, 23px);
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.modal-divider-cyberface {
+    width: 100%;
+    height: 1px;
+    margin: 15px 0 20px;
+    border: none;
+    background: #2a2e36;
+}
+
+.modal-info h4 {
+    margin: 20px 0 8px;
+    color: #ff3b3b;
+    font-size: clamp(14px, 1.8vw, 16px);
+}
+
+.modal-info .modal-description {
+    width: 100%;
+    max-width: none;
+    color: #ff3b3b !important;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.modal-info p {
+    color: #cbd5e1;
+    font-size: 15px;
+    line-height: 1.7;
+    margin-left: 1rem;
+    overflow-wrap: anywhere;
+}
+
+.requirements-cyberface{
+    margin-top: 10px;
+    font-size: 15px;
+}
+
+.requirements-cyberface .req-list-cyberface{
+    margin: 15px 0 0 !important;
+    padding-left: 5px;
+}
+
+.requirements-cyberface .req-list-cyberface  li{
+     margin-bottom: 10px;
+    margin-left: 15px;
+    color: #e5e7eb;
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.inclusion-cyberface{
+    font-size: 15px;
+    margin-top: 10px;
+}
+
+.inclusion-cyberface .inclusion-list-cyberface{
+    margin: 15px 0 0;
+    padding-left: 22px;
+}
+
+.inclusion-cyberface .inclusion-list-cyberface li{
+    margin-bottom: 10px;
+    padding-left: 3px;
+    color: #e5e7eb;
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* =========================
+   INSTALLATION GUIDE
+========================= */
+
+.modal-info .installation-cyberface {
+    margin-top: 25px;
+    font-size: 15px;
+}
+
+.cyberface-installation-list {
+    margin: 15px 0 0;
+    padding-left: 22px;
+}
+
+.installation-list-cyberface li {
+    margin-bottom: 10px;
+    padding-left: 3px;
+    color: #e5e7eb;
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+
+
+.additional-info-cyberface {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    align-items: center;
+    margin-left: 1rem !important;
+    margin-top: -15rem !important;
+    gap: 12px 15px;
+}
+
+.additional-info-cyberface p {
+    margin: 0;
+    color: #d4d4d4;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.additional-info-cyberface span {
+    display: inline-block;
+    width: fit-content;
+    max-width: 100%;
+    padding: 9px 15px;
+    background: rgba(129, 1, 1, 0.2);
+    border: 1px solid rgba(255, 65, 65, 0.25);
+    border-radius: 10px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+
+.cyberface-download-btn-modal {
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: 40px;
+    padding: 8px 12px;
+    margin-top: 15rem;
+    border: 2px solid #ff3b3b;
+    background-color: #ff3b3b;
+    border-radius: 10px;
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.cyberface-download-btn-modal:hover {
+    background: #5f0000;
+    color: whitesmoke;
+}
+
+/* =========================
+   FULLSCREEN IMAGE
+========================= */
+
+.fullscreen-roster {
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    padding: 30px;
+
+    background: rgba(0, 0, 0, 0.97);
+    cursor: zoom-out;
+}
+
+.fullscreen-roster-image {
+    display: block;
+
+    max-width: 95vw;
+    max-height: 92vh;
+
+    width: auto;
+    height: auto;
+
+    object-fit: contain;
+    border-radius: 8px;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+    cursor: default;
+}
+
+.fullscreen-close {
+    position: absolute;
+    top: 22px;
+    right: 25px;
+    z-index: 10;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 45px;
+    height: 45px;
+
+    border: 1px solid #263044;
+    border-radius: 50%;
+
+    background: #111827;
+    color: #fff;
+
+    font-size: 20px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.fullscreen-close:hover {
+    background: #ff3b3b;
+    border-color: #ff3b3b;
+    transform: scale(1.05);
+}
+
+/* =========================
+   TABLETS
+========================= */
+
+@media screen and (max-width: 768px) {
+    .roster-modal {
+        padding: 16px;
+    }
+
+    .modal-container {
+        max-width: 650px;
+        max-height: calc(100dvh - 32px);
+        padding: 22px;
+        border-radius: 16px;
+    }
+
+    .slider-roster {
+        height: clamp(210px, 45vw, 320px);
+    }
+
+    .slide-btn {
+        width: 42px;
+        height: 42px;
+        font-size: 19px;
+    }
+
+    .modal-info p {
+        font-size: 14px;
+    }
+
+    .roster-installation-list li {
+        font-size: 13px;
+    }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media screen and (max-width: 550px) {
+    .roster-modal {
+        padding: 10px;
+        height: 100dvh;
+    }
+
+    .modal-container {
+        height: 1200px !important;
+        padding: 18px 15px;
+        border-radius: 14px;
+    }
+
+    .close-btn {
+        top: 10px;
+        right: 10px;
+        width: 35px;
+        height: 35px;
+        font-size: 16px;
+    }
+
+    .slider-roster {
+        height: clamp(190px, 58vw, 270px);
+        margin-top: 30px;
+        border-radius: 9px;
+    }
+
+    .slide-btn {
+        width: 36px;
+        height: 36px;
+        font-size: 16px;
+    }
+
+    .slide-btn.prev {
+        left: 8px;
+    }
+
+    .slide-btn.next {
+        right: 8px;
+    }
+
+    .slide-indicators {
+        gap: 8px;
+        margin: 15px auto 20px;
+    }
+
+    .indicator {
+        width: 8px;
+        height: 8px;
+    }
+
+    .modal-info .modal-title {
+        font-size: 19px;
+    }
+
+    .modal-divider-roster {
+        margin: 12px 0 15px;
+    }
+
+    .modal-info h4 {
+        margin-top: 18px;
+        font-size: 14px;
+    }
+
+    .modal-info p {
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+    .modal-info .installation {
+        font-size: 16px;
+    }
+
+    .roster-installation-list {
+        padding-left: 19px;
+    }
+
+    .roster-installation-list li {
+        font-size: 12px;
+        margin-bottom: 9px;
+    }
+
+    .court-watch-btn {
+        width: 100%;
+        min-height: 44px;
+        margin-right: -25rem !important;
+        
+    }
+
+    .button-credits {
+        gap: 8px;
+        margin-top: 2rem !important;
+        flex-direction: row;
+        margin-left: -12rem !   important;
+    }
+
+    .button-credits span {
+        font-size: 12px;
+    }
+
+    .additional-info{
+        flex-direction: row !important;
+        margin-left: 1.8rem !   important;
+        margin-top: 1rem !important;
+    }
+
+    .fullscreen-roster {
+        padding: 15px;
+    }
+
+    .fullscreen-roster-image {
+        max-width: 100%;
+        max-height: 85dvh;
+    }
+
+    .fullscreen-close {
+        top: 12px;
+        right: 12px;
+        width: 38px;
+        height: 38px;
+        font-size: 17px;
+    }
+}
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media screen and (max-width: 360px) {
+    .roster-modal {
+        padding: 6px;
+    }
+
+    .modal-container {
+        max-height: calc(100dvh - 12px);
+        padding: 14px 11px;
+    }
+
+    .slider-roster {
+        height: 190px;
+    }
+
+    .modal-info .modal-title {
+        font-size: 17px;
+    }
+
+    .modal-info p,
+    .roster-installation-list li {
+        font-size: 12px;
+    }
+
+    .slide-btn {
+        width: 32px;
+        height: 32px;
+        font-size: 14px;
+    }
+
+    .court-watch-btn {
+        font-size: 13px;
+    }
+}
+
+/* =========================
+   SHORT VIEWPORTS
+========================= */
+
+@media screen and (max-height: 600px) {
+    .modal-container {
+        max-height: calc(100dvh - 24px);
+    }
+
+    .slider-roster {
+        height: 200px;
+    }
+}

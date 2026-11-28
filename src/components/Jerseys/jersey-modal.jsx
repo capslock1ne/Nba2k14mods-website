@@ -225,7 +225,7 @@ const ModalJersey = ({ jersey, closeModal }) => {
                     <div className="modal-info">
 
                         <h2
-                            className="modal-title"
+                            className="jersey-modal-title"
                             id="jersey-modal-title"
                         >
                             {jersey.title}
@@ -237,9 +237,39 @@ const ModalJersey = ({ jersey, closeModal }) => {
                             Description
                         </h4>
 
-                        <p className="modal-description">
+                        <p className="jersey-modal-description">
                             {jersey.descriptionModal}
                         </p>
+
+                        <div className="inclusion">
+
+                         <h4>  What's Included? </h4>
+
+                            <ul className="inclusion-list">
+                                {jersey.inclusion.map((item, index) => (
+                                    <li key={index}>
+                                        {item}
+                                    </li>
+                                ))}
+                            </ul>
+
+                        </div>
+                        
+                        <div className="requirements">
+                            <h4>
+                                Requirements:
+                            </h4>
+
+                            <ul className="req-list">
+                                <li>
+                                    NBA 2K14 PC installation
+                                </li>
+                                <li>
+                                    Backup of original game files
+                                </li>
+
+                            </ul>
+                        </div>
 
                         <h4>
                             Installation Guide:
@@ -265,25 +295,41 @@ const ModalJersey = ({ jersey, closeModal }) => {
                     </div>
 
 
-                    {/* CREDITS */}
+                      
 
-                    {(jersey.credits || jersey.creditsTwo) && (
+                        <button
+                            className="roster-download-btn-modal"
+                                    onClick={() => {
+                                        jersey.downloadUrl?.forEach((file) => {
+                                            window.open(
+                                                file.url,
+                                                "_blank",
+                                                "noopener,noreferrer"
+                                            );
+                                        });
+                                    }}
+                                    disabled={!jersey.downloadUrl?.length}
+                                >
+                                    Download 
+                        </button>
 
-                        <div className="button-credits">
+                
+                
 
-                            <p>Credits to:</p>
+                  
 
-                            {jersey.credits && (
-                                <span>{jersey.credits}</span>
-                            )}
 
-                            {jersey.creditsTwo && (
-                                <span>{jersey.creditsTwo}</span>
-                            )}
+                    <div className="additional-info-jersey">
 
-                        </div>
+                         <p>Version:</p> 
+                         <span>{jersey.version}</span>
 
-                    )}
+                         <p>Category:</p> 
+                         <span>{jersey.category}</span>
+
+                         <p>File Format:</p> 
+                         <span>{jersey.fileFormat}</span>
+                    </div>
 
                 </div>
 

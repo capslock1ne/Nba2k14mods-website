@@ -3,7 +3,8 @@ import Home from "./pages/home";
 import About from "./pages/About/about";
 import Nba2k14 from "./pages/NBA2K14";
 import { Routes, Route } from "react-router-dom";
-import Cyberface from "./cyberface-lookup/cyberface-look-up";
+import CyberfaceLookUp from "./cyberface-lookup/cyberface-look-up";
+import Cyberface from "./components/Cyberface/Cyberface";
 import Roster from "./components/Roster/Roster";
 import Categories from "./components/mod-categories";
 import Court from "./components/Court-file/Court";
@@ -34,7 +35,8 @@ function App() {
              <Route path="/Shoes" element={<Shoes />} />
             <Route path="/ScoreBoard" element={<ScoreBoard />} />
             <Route path="/categories" element={<Categories />} />
-            <Route path="/Cyberface" element={<Cyberface />} />
+            <Route path="/cyberfaceLookup" element={<CyberfaceLookUp />} />
+            <Route path="/cyberface" element={<Cyberface />} />
             <Route path="/community" element={<Community/>} />
             <Route path="/about" element={<About />} />
             
