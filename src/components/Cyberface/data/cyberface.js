@@ -18,7 +18,7 @@ const cyberfaceData = [
         downloadUrl: [
             {
                 name: "Full Cyberface Pack",
-                url: "https://www.mediafire.com/file/b959074r9k357cy/Full_pack_Roster_v1.zip/file",
+                url: "https://www.mediafire.com/file/kei9v8cuuxdruu4/cf.rar/file",
             }
         ],
         description: "Explore an extensive cyberface collection featuring incredibly detailed player models for a more authentic, lifelike NBA experience.",
@@ -54,11 +54,11 @@ const cyberfaceData = [
      {
 
         id: 2,
-        title: "Full Cyberface Pack",
+        title: "26-27 Rookies Pack 1",
         downloadUrl: [
             {
                 name: "Full Cyberface Pack",
-                url: "https://www.mediafire.com/file/b959074r9k357cy/Full_pack_Roster_v1.zip/file",
+                url: "https://www.mediafire.com/file/cf0etbyouh18bv5/26-27_ROOKIES_CF_PACK_1.zip/file",
             }
         ],
         description: "Explore an extensive cyberface collection featuring incredibly detailed player models for a more authentic, lifelike NBA experience.",
@@ -95,11 +95,11 @@ const cyberfaceData = [
      {
 
         id: 3,
-        title: "Full Cyberface Pack",
+        title: "26-27 Rookies Pack 2",
         downloadUrl: [
             {
                 name: "Full Cyberface Pack",
-                url: "https://www.mediafire.com/file/b959074r9k357cy/Full_pack_Roster_v1.zip/file",
+                url: "http://www.mediafire.com/folder/cf0etbyouh18bv5,3cy3m22z2opxevq/shared",
             }
         ],
         description: "Explore an extensive cyberface collection featuring incredibly detailed player models for a more authentic, lifelike NBA experience.",
@@ -136,11 +136,11 @@ const cyberfaceData = [
      {
 
         id: 4,
-        title: "Full Cyberface Pack",
+        title: "26-27 Rookies Pack 3",
         downloadUrl: [
             {
                 name: "Full Cyberface Pack",
-                url: "https://www.mediafire.com/file/b959074r9k357cy/Full_pack_Roster_v1.zip/file",
+                url: "https://www.mediafire.com/file/x5i99803bj8c7qo/26-27_ROOKIES_CF_PACK_3.zip/file",
             }
         ],
         description: "Explore an extensive cyberface collection featuring incredibly detailed player models for a more authentic, lifelike NBA experience.",
