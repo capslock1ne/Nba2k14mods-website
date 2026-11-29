@@ -6,7 +6,7 @@ import {
 
 import { useState, useEffect } from "react";
 import './tutorial-style/tutorial.css';
-import TutorialCard from "./tutorial-card";
+import TutorialCard from "../TutorialPage/tutorial-card";
 
 
 
