@@ -2,7 +2,7 @@ import React from "react";
 import { tutorials } from "./data/tutorial.js";
 import { useState } from "react";
 import ViewModal from "../TutorialPage/modal.jsx";
-import Credits from "/capture-vid/C-files/Nba2k14Mods/nba2k14mods/src/components/credits/credit.jsx";
+import Credits from "../../components/credits/credit.jsx";
 
 
 
