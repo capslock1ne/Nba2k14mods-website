@@ -162,7 +162,7 @@ export  const tutorials = [
 
 {
     id: 5,
-    title: "Have you ever felt like your career just crashed or completely fell apart?",
+    title: "How to fixed MyCareer Crah",
     image: thumbnailFive,
 
     mod: "MyCareer Fixed",
