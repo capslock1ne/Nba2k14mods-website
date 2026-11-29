@@ -246,6 +246,7 @@
 .modal-info .cyberface-modal-title {
     margin-left: 10px !important;
     color: #cecbcb;
+    margin-top: 2rem !important;
     font-size: clamp(18px, 2.5vw, 23px);
     line-height: 1.4;
     overflow-wrap: anywhere;

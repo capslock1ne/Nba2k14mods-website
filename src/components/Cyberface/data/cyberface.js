@@ -75,13 +75,7 @@ const cyberfaceData = [
             credits: "Community Contributors",
             image: imageCard1,
             slides: [
-                hero1,
-                hero2,
-                hero3,
-                hero4,
-                hero5,
-                hero6,
-                hero7,
+              imageCard1
                 
                 
                 ],
@@ -116,13 +110,7 @@ const cyberfaceData = [
             credits: "Community Contributors",
             image: imageCard1,
             slides: [
-                hero1,
-                hero2,
-                hero3,
-                hero4,
-                hero5,
-                hero6,
-                hero7,
+                imageCard1
                 
                 
                 ],
@@ -157,13 +145,7 @@ const cyberfaceData = [
             credits: "Community Contributors",
             image: imageCard1,
             slides: [
-                hero1,
-                hero2,
-                hero3,
-                hero4,
-                hero5,
-                hero6,
-                hero7,
+                imageCard1
                 
                 
                 ],
