@@ -2,8 +2,25 @@
 @import url('https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap');
 
 /* =========================
-   GLOBAL
+   BASE
 ========================= */
+
+.court {
+    --red: #ff3b3b;
+    --red-dark: #b30606;
+    --border: #2a2e36;
+    --muted: #92929b;
+
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+    min-height: 100vh;
+    padding: clamp(110px, 12vw, 165px) clamp(18px, 5vw, 80px) 60px;
+
+    color: white;
+    overflow: hidden;
+}
 
 .court,
 .court * {
@@ -11,27 +28,26 @@
     font-family: 'Ubuntu', sans-serif;
 }
 
-.court {
-    padding: 200px 200px;
-    height: auto;
-}
-
-/* Background image */
+/* =========================
+   BACKGROUND
+========================= */
 
 .court::before {
     content: "";
     position: absolute;
     inset: 0;
     z-index: -1;
+
     background-repeat: no-repeat;
     background-position: center;
     background-size: cover;
-    opacity: 0.10;
+
+    opacity: 0.1;
 
     mask-image: linear-gradient(
         to bottom,
         transparent 0%,
-        black 55%,
+        black 35%,
         black 75%,
         transparent 100%
     );
@@ -39,14 +55,16 @@
     -webkit-mask-image: linear-gradient(
         to bottom,
         transparent 0%,
-        black 55%,
+        black 35%,
         black 75%,
         transparent 100%
     );
+
+    pointer-events: none;
 }
 
 /* =========================
-   MAIN CONTAINER
+   CONTAINER
 ========================= */
 
 .court-container {
@@ -54,277 +72,696 @@
     z-index: 1;
 
     width: 100%;
-    max-width: 1300px;
+    max-width: 1350px;
+    min-width: 0;
+
     margin: 0 auto;
 }
 
 /* =========================
-   HEADER
+   HERO
 ========================= */
 
-.court-header {
-    width: 100%;
+.court-hero {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    min-height: 380px;
+    padding: clamp(25px, 5vw, 55px);
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 85% 25%,
+            rgba(255, 40, 50, 0.16),
+            transparent 35%
+        ),
+        linear-gradient(130deg, #171719, #0e0e10);
+
+    border: 1px solid var(--border);
+    border-radius: 16px;
 }
 
-.court-eyebrow {
-    margin-bottom: 10px;
-    color: #ff3b3b;
-    font-size: clamp(14px, 1.5vw, 20px);
-    font-weight: 500;
+.court-hero::before {
+    content: "";
+    position: absolute;
+
+    width: 350px;
+    height: 350px;
+
+    top: -180px;
+    right: 8%;
+
+    border: 1px solid rgba(255, 59, 59, 0.18);
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 0 35px rgba(255, 59, 59, 0.025),
+        0 0 0 70px rgba(255, 59, 59, 0.02);
+
+    pointer-events: none;
 }
 
-.court-container .court-subtitle {
-    margin: 0;
-    color: #d8d8d8;
-    font-size: clamp(20px, 4vw, 42px);
+.court-hero-content {
+    position: relative;
+    z-index: 1;
+
+    max-width: 750px;
+}
+
+.court-label {
+    display: inline-block;
+
+    margin-bottom: 16px;
+
+    color: var(--red);
+
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: 2px;
 }
 
-.divider {
-    width: 100%;
-    max-width: 100%;
-    height: 0;
-    margin: 18px 0 0;
+.court-hero h1 {
+    max-width: 750px;
 
-    border: none;
-    border-top: 5px solid #d9dadb;
+    margin-bottom: 18px;
+
+    color: white;
+
+    font-size: clamp(34px, 5vw, 57px);
+    line-height: 1.15;
+    font-weight: 700;
+
+    overflow-wrap: anywhere;
+}
+
+.court-hero h1 span {
+    color: var(--red);
+}
+
+.court-hero-content p {
+    max-width: 620px;
+
+    color: #a5a5ad;
+
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.court-explore-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    margin-top: 27px;
+    padding: 13px 21px;
+
+    color: white;
+    background: var(--red-dark);
+
+    border: 1px solid var(--red-dark);
+    border-radius: 7px;
+
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+
+    transition: 0.3s ease;
+}
+
+.court-explore-btn i {
+    font-size: 19px;
+}
+
+.court-explore-btn:hover {
+    background: #e32636;
+    border-color: #e32636;
+    transform: translateY(-3px);
 }
 
 /* =========================
-   COURT GRID
+   HERO STATISTICS
+========================= */
+
+.court-hero-bottom {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 35px;
+
+    margin-top: 45px;
+    padding-top: 25px;
+
+    border-top: 1px solid #303036;
+}
+
+.court-hero-stat {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.court-hero-stat > i {
+    color: var(--red);
+    font-size: 30px;
+}
+
+.court-hero-stat h3 {
+    color: white;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.court-hero-stat span {
+    display: block;
+    margin-top: 5px;
+
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* =========================
+   LIBRARY
+========================= */
+
+.court-library {
+    padding-top: 70px;
+}
+
+.court-section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+
+    margin-bottom: 30px;
+}
+
+.court-section-header h2 {
+    margin-bottom: 10px;
+
+    color: white;
+
+    font-size: clamp(26px, 3vw, 35px);
+    font-weight: 700;
+}
+
+.court-section-header p {
+    max-width: 650px;
+
+    color: var(--muted);
+
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.court-results {
+    flex-shrink: 0;
+
+    color: #92929b;
+    font-size: 12px;
+}
+
+/* =========================
+   SEARCH
+========================= */
+
+.court-search-wrapper {
+    margin-bottom: 22px;
+}
+
+.court-search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    max-width: 550px;
+
+    padding: 0 15px;
+
+    background: rgba(20, 20, 23, 0.9);
+
+    border: 1px solid #303036;
+    border-radius: 7px;
+
+    transition: 0.3s ease;
+}
+
+.court-search:focus-within {
+    border-color: var(--red);
+}
+
+.court-search > i {
+    color: #999;
+    font-size: 20px;
+}
+
+.court-search input {
+    flex: 1;
+    min-width: 0;
+
+    padding: 14px 0;
+
+    color: white;
+    background: transparent;
+
+    border: none;
+    outline: none;
+
+    font-size: 12px;
+}
+
+.court-search input::placeholder {
+    color: #777;
+}
+
+.court-search button {
+    display: grid;
+    place-items: center;
+
+    color: #aaa;
+    background: transparent;
+    border: none;
+
+    cursor: pointer;
+    font-size: 20px;
+}
+
+/* =========================
+   CATEGORY FILTERS
+========================= */
+
+.court-categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    margin-bottom: 30px;
+}
+
+.court-categories button {
+    padding: 9px 17px;
+
+    color: #aaa;
+    background: #171719;
+
+    border: 1px solid #303036;
+    border-radius: 6px;
+
+    cursor: pointer;
+
+    font-size: 11px;
+    font-weight: 500;
+
+    transition: 0.25s ease;
+}
+
+.court-categories button:hover,
+.court-categories button.active {
+    color: white;
+    background: #a90f1c;
+    border-color: #e52d3c;
+}
+
+/* =========================
+   GRID
 ========================= */
 
 .court-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 120px;
-    margin-top: 45px;
+
+    gap: 22px;
+
+    width: 100%;
+    margin-top: 30px;
+
+    align-items: stretch;
 }
 
 /* =========================
-   COURT CARD
+   CARD
 ========================= */
 
 .court-card {
     display: flex;
     flex-direction: column;
+
+    width: 100%;
     min-width: 0;
-    width: 300px;
-    padding: 0;
-    height: 93%;
-    background: rgba(15, 15, 15, 0.65);
-    backdrop-filter: blur(12px);
-    margin-top: 10%;
-    -webkit-backdrop-filter: blur(12px);
-     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
-    border-radius: 15px;
-    border: 1px solid #2a2e36;
+    height: 100%;
+
     overflow: hidden;
-    transition: transform 0.3s ease, border-color 0.3s ease;
+
+    background: rgba(17, 17, 20, 0.85);
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
 }
 
 .court-card:hover {
-    transform: translateY(-5px);
-    border-color: rgba(255, 59, 59, 0.5);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+    transform: translateY(-6px);
+
+    border-color: rgba(255, 59, 59, 0.65);
+
+    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.35);
 }
 
 /* =========================
-   COURT INFORMATION
+   IMAGE
+========================= */
+
+.court-image-wrapper {
+    position: relative;
+
+    width: 100%;
+    aspect-ratio: 16 / 9;
+
+    overflow: hidden;
+    background: #202024;
+}
+
+.court-image-wrapper img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.45s ease;
+}
+
+.court-card:hover .court-image-wrapper img {
+    transform: scale(1.06);
+}
+
+.court-image-label {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 6px 9px;
+
+    color: white;
+    background: rgba(0, 0, 0, 0.78);
+
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 5px;
+
+    font-size: 10px;
+}
+
+.court-image-label i {
+    color: var(--red);
+    font-size: 14px;
+}
+
+/* =========================
+   CARD INFORMATION
 ========================= */
 
 .court-info {
     display: flex;
     flex-direction: column;
     flex: 1;
+
     min-width: 0;
+    padding: 17px;
 }
 
-.court-info .court-title {
-    margin: 5px 0 15px;
-
-    color: #d8d8d8;
-    text-transform: uppercase;
-    text-align: center;
-
-    font-size: clamp(0.9rem, 1.7vw, 1rem);
-    font-weight: 400;
-    letter-spacing: 1.5px;
-
-    overflow-wrap: anywhere;
-}
-
-/* =========================
-   COURT IMAGE
-========================= */
-
-.court-image-wrapper {
+.court-card-tags {
     display: flex;
     align-items: center;
-    justify-content: center;
-    object-fit: cover;
-    width: 100%;
-    aspect-ratio: 16 / 10;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
 
-    background: #0b0f19;
-    border-radius: 10px;
+    margin-bottom: 13px;
+}
+
+.court-tag {
+    display: inline-block;
+
+    padding: 6px 10px;
+
+    color: #ff646e;
+    background: rgba(255, 59, 59, 0.10);
+
+    border: 1px solid rgba(255, 59, 59, 0.2);
+    border-radius: 5px;
+
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.court-title {
+    display: -webkit-box;
+
+    min-height: 46px;
+    margin-bottom: 10px;
+
     overflow: hidden;
+
+    color: #f2f2f2;
+
+    font-size: 16px;
+    line-height: 1.45;
+
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
 }
 
-.court-image-wrapper img {
-   display: block;
-    width: 100%;
-    aspect-ratio: 16 / 10;
-    height: 100%;
-    object-fit: cover;
-}
+.court-description {
+    display: -webkit-box;
 
-.court-card:hover .court-image-wrapper img {
-    transform: scale(1.03);
-}
+    min-height: 57px;
+    margin-bottom: 18px;
 
-/* =========================
-   DATE
-========================= */
+    overflow: hidden;
 
-.court-info .date {
-    margin-left: 15px;
-    margin-top: 20px;
-    color: #c2c1c1;
-    font-size: 13px;
-    font-weight: 500;
-}
+    color: #96969f;
 
-/* =========================
-   DESCRIPTION
-========================= */
+    font-size: 11px;
+    line-height: 1.7;
 
-.description-court {
-    width: 90%;
-    margin: 12px 0 15px 10px;
-    padding: 12px;
-    background: rgba(129, 1, 1, 0.2);
-    border: 1px solid rgba(255, 65, 65, 0.2);
-    border-radius: 8px;
-    color: #c2c1c1;
-    font-size: 12px;
-    line-height: 1.6;
-
-    backdrop-filter: blur(5px);
-    -webkit-backdrop-filter: blur(5px);
-
-    box-shadow:
-        0 8px 32px rgba(0, 0, 0, 0.3),
-        inset 0 1px 1px rgba(255, 255, 255, 0.15);
-
-    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
 }
 
 /* =========================
-   VIEW DETAILS BUTTON
+   META
 ========================= */
 
+.court-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+
+    margin-top: auto;
+    padding-top: 14px;
+
+    border-top: 1px solid #303036;
+}
+
+.court-meta span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    color: #85858e;
+    font-size: 10px;
+}
+
+.court-meta i {
+    color: var(--red);
+    font-size: 15px;
+}
+
+/* =========================
+   CARD FOOTER
+========================= */
 
 .court-card-footer {
     display: flex;
-    justify-content: center;
-    padding: 0 16px 20px;
-    gap: 12px;
+    align-items: stretch;
+    gap: 9px;
+
+    padding: 0 17px 17px;
     margin-top: auto;
 }
 
-.court-download-btn{
-    padding: 10px 20px;
-    border: none;
-    background-color: #ff3b3b;
-    border-radius: 10px;
-    color: #fff;
+.court-download-btn,
+.view-btn-court {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    min-width: 0;
+    min-height: 38px;
+
+    padding: 9px 10px;
+
+    border-radius: 6px;
+
     cursor: pointer;
-    transition: all 0.3s ease;
-    font-size: 12px;
+
+    font-size: 10px;
     font-weight: 700;
+    text-align: center;
+
+    transition: 0.25s ease;
 }
 
+.court-download-btn {
+    flex: 1;
 
-.court-download-btn:hover{
-    background: #5f0000;
-    color: whitesmoke;
+    color: white;
+    background: var(--red-dark);
+
+    border: 1px solid var(--red-dark);
+}
+
+.court-download-btn:hover:not(:disabled) {
+    background: #e32636;
+    border-color: #e32636;
+}
+
+.court-download-btn:disabled {
+    color: #888;
+    background: #292929;
+    border-color: #383838;
+    cursor: not-allowed;
+}
+
+.court-download-btn i,
+.view-btn-court i {
+    font-size: 16px;
 }
 
 .view-btn-court {
-    width: 100% !important;
-    max-width: 120px !important;
-    padding: 5px 20px;
-    border: 2px solid #ff3b3b;
-    background-color: transparent;
-    height: 40px;
-    border-radius: 10px;
-    color: #fff;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    font-size: 11px;
-    font-weight: 700;
+    flex: 0 0 auto;
+
+    color: #ddd;
+    background: transparent;
+
+    border: 1px solid #444;
 }
 
 .view-btn-court:hover {
-     background: #5f0000;
-    color: whitesmoke;
-}
-
-.view-btn-court:focus-visible {
-    outline: 2px solid #fff;
-    outline-offset: 3px;
+    color: white;
+    background: #272727;
+    border-color: var(--red);
 }
 
 /* =========================
-   LARGE TABLETS / SMALL LAPTOPS
+   EMPTY STATE
 ========================= */
 
-@media screen and (max-width: 1100px) {
+.court-empty {
+    padding: 65px 20px;
+
+    text-align: center;
+
+    background: rgba(20, 20, 23, 0.8);
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.court-empty > i {
+    color: var(--red);
+    font-size: 45px;
+}
+
+.court-empty h3 {
+    margin: 15px 0 8px;
+    color: white;
+}
+
+.court-empty p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.court-empty button {
+    margin-top: 18px;
+    padding: 10px 18px;
+
+    color: white;
+    background: var(--red-dark);
+
+    border: none;
+    border-radius: 5px;
+
+    cursor: pointer;
+}
+
+/* =========================
+   LARGE DESKTOP
+========================= */
+
+@media (min-width: 1500px) {
+    .court-container {
+        max-width: 1450px;
+    }
+
+    .court-grid {
+        gap: 25px;
+    }
+}
+
+/* =========================
+   LAPTOP
+========================= */
+
+@media (max-width: 1200px) {
+    .court-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 900px) {
     .court {
-        padding: 120px 35px 80px;
+        padding: 125px 30px 60px;
     }
 
     .court-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 25px;
-    }
-
-    .court-container {
-        max-width: 900px;
-    }
-
-    .court-info .court-title {
-        font-size: 20px;
-    }
-}
-
-/* =========================
-   TABLETS
-========================= */
-
-@media screen and (max-width: 768px) {
-    .court {
-        padding: 110px 25px 70px;
-    }
-
-    .court-grid {
         gap: 20px;
-        margin-top: 35px;
     }
 
-    .court-card {
-        padding: 15px;
-    }
-
-    .court-image-wrapper {
-        aspect-ratio: 16 / 10;
-    }
-
-    .description-court {
-        font-size: 13px;
-        padding: 10px;
+    .court-hero {
+        min-height: 350px;
     }
 }
 
@@ -332,52 +769,59 @@
    MOBILE
 ========================= */
 
-@media screen and (max-width: 550px) {
+@media (max-width: 600px) {
     .court {
-        padding: 100px 16px 60px;
+        padding: 110px 16px 45px;
     }
 
-    .court-container {
-        width: 100%;
+    .court-hero {
+        min-height: auto;
+        padding: 28px 22px;
+    }
+
+    .court-hero h1 {
+        font-size: clamp(32px, 8vw, 42px);
+    }
+
+    .court-hero-content p {
+        font-size: 12px;
+    }
+
+    .court-hero-bottom {
+        gap: 20px;
+        margin-top: 35px;
+        padding-top: 20px;
+    }
+
+    .court-hero-stat {
+        flex: 1 1 40%;
+    }
+
+    .court-hero-stat > i {
+        font-size: 25px;
+    }
+
+    .court-library {
+        padding-top: 50px;
+    }
+
+    .court-section-header {
+        align-items: flex-start;
+        flex-direction: column;
     }
 
     .court-grid {
         grid-template-columns: 1fr;
-        gap: 22px;
-        margin-top: 30px;
+        gap: 20px;
     }
 
-    .court-card {
-        max-width: 450px;
-        width: 100%;
-        height: 100% !important;
-        margin: 0 auto;
-        padding: 16px;
+    .court-info {
+        padding: 17px;
     }
 
-   
-      
-
-    .court-info .court-title {
-        font-size: 19px;
-        letter-spacing: 1px;
-    }
-
-    .court-image-wrapper {
-        aspect-ratio: 16 / 9;
-    }
-
-    .court-info .date {
-        font-size: 12px;
-    }
-
-    .description-court {
-        font-size: 13px;
-        line-height: 1.5;
-    }
-
-    .view-btn-court {
-        min-height: 46px;
+    .court-title,
+    .court-description {
+        min-height: auto;
     }
 }
 
@@ -385,34 +829,62 @@
    SMALL MOBILE
 ========================= */
 
-@media screen and (max-width: 360px) {
+@media (max-width: 380px) {
     .court {
-        padding: 90px 12px 50px;
+        padding-right: 12px;
+        padding-left: 12px;
     }
 
-    .court-grid {
-        gap: 18px;
+    .court-hero {
+        padding: 24px 17px;
     }
 
-    .court-card {
-        padding: 12px;
-        border-radius: 12px;
+    .court-hero h1 {
+        font-size: 30px;
     }
 
-    .court-container .court-subtitle {
-        font-size: 27px;
+    .court-hero-bottom {
+        gap: 17px;
     }
 
-    .court-info .court-title {
-        font-size: 16px;
+    .court-card-tags {
+        align-items: flex-start;
     }
 
-    .description-court {
-        padding: 9px;
-        font-size: 12px;
+    .court-card-footer {
+        padding-right: 12px;
+        padding-left: 12px;
     }
 
+    .court-download-btn,
     .view-btn-court {
-        font-size: 13px;
+        font-size: 9px;
+    }
+}
+
+/* =========================
+   TOUCH DEVICES
+========================= */
+
+@media (hover: none) {
+    .court-card:hover {
+        transform: none;
+    }
+
+    .court-card:hover .court-image-wrapper img {
+        transform: none;
+    }
+}
+
+/* =========================
+   ACCESSIBILITY
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .court *,
+    .court *::before,
+    .court *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
     }
 }

@@ -16,7 +16,7 @@ const cyberfaceModal = ({ cyberface, closeModal }) => {
         setFullscreenImage(null);
     }, [cyberface]);
 
-    // Prevent background scrolling while modal is open
+    
     useEffect(() => {
         if (!cyberface) return;
 
@@ -325,7 +325,7 @@ const cyberfaceModal = ({ cyberface, closeModal }) => {
 
                     <img
                         src={fullscreenImage}
-                        alt={`${roster.title} fullscreen`}
+                        alt={`${cyberface.title} fullscreen`}
                         className="fullscreen-roster-image"
                         onClick={(event) => event.stopPropagation()}
                     />

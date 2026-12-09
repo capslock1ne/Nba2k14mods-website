@@ -69,7 +69,7 @@ const cyberfaceData = [
             "High detail Cyberface",
             "Updated Nba player Cyberface"
         ],
-        category: "Roster",
+        category: "Cyberface",
         fileFormat: "ZIP",
             date: "July 2026",
             credits: "Community Contributors",
@@ -104,7 +104,7 @@ const cyberfaceData = [
             "High detail Cyberface",
             "Updated Nba player Cyberface"
         ],
-        category: "Roster",
+        category: "Cyberface",
         fileFormat: "ZIP",
             date: "July 2026",
             credits: "Community Contributors",
@@ -139,7 +139,7 @@ const cyberfaceData = [
             "High detail Cyberface",
             "Updated Nba player Cyberface"
         ],
-        category: "Roster",
+        category: "Cyberface",
         fileFormat: "ZIP",
             date: "July 2026",
             credits: "Community Contributors",

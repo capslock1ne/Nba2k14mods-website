@@ -9,6 +9,47 @@
    
 }
 
+
+
+.not-found-page {
+  min-height: 65vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.not-found-content {
+  max-width: 550px;
+}
+
+.not-found-content h1 {
+  font-size: clamp(5rem, 12vw, 9rem);
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 15px;
+}
+
+.not-found-content h2 {
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+  margin-bottom: 15px;
+}
+
+.not-found-content p {
+  line-height: 1.8;
+  opacity: 0.75;
+  margin-bottom: 25px;
+}
+
+.not-found-home {
+  display: inline-block;
+  padding: 12px 24px;
+  text-decoration: none;
+  border-radius: 8px;
+}
+
+
 html {
     scroll-behavior: smooth;
      

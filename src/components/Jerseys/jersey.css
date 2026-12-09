@@ -1,152 +1,379 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap');
-
+@import url('https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;600;700&display=swap');
 
 /* =================================
-   GLOBAL RESET
+   JERSEY PAGE
 ================================= */
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+.jersey-page {
+    --jersey-red: #ff3b3b;
+    --jersey-red-dark: #a90000;
+    --jersey-text: #e8e8e8;
+    --jersey-muted: #999;
+    --jersey-border: rgba(255, 255, 255, 0.09);
+
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    min-height: 100vh;
+    padding: 130px 6% 160px;
+    overflow: hidden;
+
+    color: var(--jersey-text);
     font-family: 'Ubuntu', sans-serif;
+
+    background:
+        linear-gradient(120deg, rgba(25, 25, 25, 0.95), rgba(12, 12, 12, 0.88)),
+        url("/assets/images/jersey-bg.jpg") center/cover no-repeat;
 }
 
-html {
-    scroll-behavior: smooth;
+
+
+.jersey-page *,
+.jersey-page *::before,
+.jersey-page *::after {
+    box-sizing: border-box;
 }
 
-body {
-    overflow-x: hidden;
+.jersey-page button,
+.jersey-page input {
+    font-family: inherit;
 }
 
-img {
-    display: block;
-    max-width: 100%;
-}
+
 
 
 /* =================================
-   JERSEY SECTION
+   HERO CONTAINER
 ================================= */
 
-.jersey {
-    padding: 200px 200px;
-    height: auto;
+.jersey-page .jersey-hero {
+    position: relative;
+    max-width: 1300px;
+    margin: 0 auto 90px;
+    padding: 65px 55px 20px;
+
+    border: 1px solid var(--jersey-border);
+    border-radius: 22px;
+
+    background: linear-gradient(
+        120deg,
+        rgba(25, 25, 25, 0.95),
+        rgba(12, 12, 12, 0.88)
+    );
+
+    overflow: hidden;
 }
 
+/* Decorative red circles */
 
-
-
-.jersey::before {
-   content: "";
+.jersey-page .jersey-hero::after {
+    content: "";
     position: absolute;
-    inset: 0;
-    z-index: -1;
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: cover;
-    opacity: 0.10;
 
-    mask-image: linear-gradient(
-        to bottom,
-        transparent 0%,
-        black 55%,
-        black 75%,
-        transparent 100%
-    );
+    width: 380px;
+    height: 380px;
 
-    -webkit-mask-image: linear-gradient(
-        to bottom,
-        transparent 0%,
-        black 55%,
-        black 75%,
-        transparent 100%
-    );
+    right: -100px;
+    top: -170px;
+
+    border: 1px solid rgba(255, 59, 59, 0.18);
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 0 35px rgba(255, 59, 59, 0.025),
+        0 0 0 70px rgba(255, 59, 59, 0.02);
+
+    pointer-events: none;
 }
 
+/* Keep hero content above decoration */
 
-/* =================================
-   MAIN CONTAINER
-================================= */
-
-.jersey-container {
+.jersey-page .jersey-hero-content {
     position: relative;
     z-index: 1;
-
-    width: 100%;
-    max-width: 1300px;
-
-    margin: 0 auto;
+    max-width: 850px;
 }
 
-.jersey-container p {
-    color: #ff3b3b;
-    font-size: clamp(14px, 1.3vw, 18px);
-    line-height: 1.6;
+/* =================================
+   RESPONSIVE HERO
+================================= */
+
+@media (max-width: 900px) {
+    .jersey-page .jersey-hero {
+        padding: 50px 35px 30px;
+        margin-bottom: 70px;
+    }
+}
+
+@media (max-width: 600px) {
+    .jersey-page .jersey-hero {
+        padding: 40px 22px 30px;
+        border-radius: 15px;
+        margin-bottom: 55px;
+    }
+
+    .jersey-page .jersey-hero::after {
+        width: 250px;
+        height: 250px;
+        right: -120px;
+        top: -100px;
+    }
+}
+
+.jersey-hero-content {
+    max-width: 850px;
+}
+
+.jersey-hero-label {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: var(--jersey-red);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.jersey-hero h1 {
+    max-width: 750px;
+    margin: 0 0 22px;
+    color: #fff;
+    font-size: clamp(1.3rem, 5vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1.15;
     overflow-wrap: break-word;
 }
 
-.jersey-container .date {
-    display: block;
-
-    font-size: 0.9rem;
-    margin: 8px 16px 0;
+.jersey-hero h1 span {
+    color: var(--jersey-red);
 }
 
-.jersey-container .description {
-    width: auto;
+.jersey-hero-content > p {
+    max-width: 650px;
+    margin-bottom: 30px;
+    color: var(--jersey-muted);
+    font-size: 15px;
+    line-height: 1.8;
+}
 
-    margin: 12px 16px 18px;
-    padding: 12px;
+.jersey-explore-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
 
-    background: rgba(129, 1, 1, 0.2);
+    min-height: 48px;
+    padding: 0 23px;
 
-    font-size: 0.85rem;
-    line-height: 1.6;
+    color: #fff;
+    background: var(--jersey-red);
+    border: 1px solid var(--jersey-red);
+    border-radius: 6px;
 
-    color: rgb(194, 193, 193);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
 
-    backdrop-filter: blur(5px);
-    -webkit-backdrop-filter: blur(5px);
+    transition: 0.3s ease;
+}
 
-    border: 1px solid rgba(255, 65, 65, 0.2);
-    border-radius: 5px;
+.jersey-explore-btn i {
+    font-size: 19px;
+}
 
-    box-shadow:
-        0 8px 32px rgba(0, 0, 0, 0.3),
-        inset 0 1px 1px rgba(255, 255, 255, 0.15);
-
-    overflow-wrap: anywhere;
+.jersey-explore-btn:hover {
+    color: #fff;
+    background: var(--jersey-red-dark);
+    border-color: var(--jersey-red-dark);
+    transform: translateY(-3px);
 }
 
 
 /* =================================
-   SECTION TITLE
+   HERO STATISTICS
 ================================= */
 
-.jersey-container .jersey-subtitle {
-    color: rgb(216, 216, 216);
+.jersey-hero-stats {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    margin-top: 55px;
+}
 
-    text-transform: uppercase;
+.jersey-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
 
-    font-size: clamp(1.5rem, 3vw, 2rem);
-    letter-spacing: 2px;
-
-    margin-top: 10px;
-
+.jersey-stat h3 {
+    margin: 0;
+    color: #fff;
+    font-size: 27px;
     font-weight: 700;
 }
 
+.jersey-stat span {
+    color: var(--jersey-muted);
+    font-size: 12px;
+}
+
+.jersey-stat-divider {
+    width: 1px;
+    height: 38px;
+    background: rgba(255, 255, 255, 0.15);
+}
+
 
 /* =================================
-   MODAL DESCRIPTION
+   JERSEY LIBRARY
 ================================= */
 
-.modal-description {
+.jersey-library {
     width: 100%;
-    max-width: 500px;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding-top: 35px;
+    scroll-margin-top: 90px;
+}
+
+.jersey-library-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    margin-bottom: 30px;
+}
+
+.jersey-library-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+}
+
+.jersey-section-label {
+    display: inline-block;
+    margin-bottom: 10px;
+    color: var(--jersey-red);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+}
+
+.jersey-library-header h2 {
+    margin: 0 0 10px;
+    color: #fff;
+    font-size: clamp(2rem, 4vw, 2.6rem);
+    font-weight: 700;
+}
+
+.jersey-library-header p {
+    max-width: 600px;
+    margin: 0 0 22px;
+    color: var(--jersey-muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+/* =================================
+   SEARCH BAR
+================================= */
+
+.jersey-search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    max-width: 350px;
+    height: 46px;
+
+    padding: 0 15px;
+
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--jersey-border);
+    border-radius: 7px;
+
+    transition: border-color 0.3s ease;
+}
+
+.jersey-search:focus-within {
+    border-color: var(--jersey-red);
+}
+
+.jersey-search i {
+    flex-shrink: 0;
+    color: var(--jersey-red);
+    font-size: 20px;
+}
+
+.jersey-search input {
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+
+    color: #fff;
+    background: transparent;
+    border: none;
+    outline: none;
+
+    font-size: 13px;
+}
+
+.jersey-search input::placeholder {
+    color: #777;
+}
+
+
+/* =================================
+   CATEGORY FILTERS
+================================= */
+
+.jersey-filters {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 30px 0 25px;
+}
+
+.jersey-filter-btn {
+    min-height: 36px;
+    padding: 8px 17px;
+
+    color: #aaa;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid var(--jersey-border);
+    border-radius: 5px;
+
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+
+    transition: 0.25s ease;
+}
+
+.jersey-filter-btn:hover,
+.jersey-filter-btn.active {
+    color: #fff;
+    background: var(--jersey-red);
+    border-color: var(--jersey-red);
+}
+
+
+/* =================================
+   RESULTS INFORMATION
+================================= */
+
+.jersey-results-info {
+    margin-bottom: 20px;
+    color: var(--jersey-muted);
+    font-size: 12px;
+}
+
+.jersey-results-info strong {
+    color: #fff;
 }
 
 
@@ -156,16 +383,11 @@ img {
 
 .jersey-grid {
     display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 25px;
 
     width: 100%;
-
-    margin-top: clamp(30px, 5vw, 60px);
-
-    gap: clamp(175px, 2vw, 40px) !important;
-
-    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-
-    align-items: stretch;
 }
 
 
@@ -174,123 +396,290 @@ img {
 ================================= */
 
 .jersey-card {
-     display: flex;
+    display: flex;
     flex-direction: column;
     min-width: 0;
-    width: 340px;
-    padding: 40px 0 0 0;
-    height: 95%;
-    background: rgba(15, 15, 15, 0.65);
-    backdrop-filter: blur(12px);
-    margin-top: 10%;
-    -webkit-backdrop-filter: blur(12px);
-     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
-    border-radius: 15px;
-    border: 1px solid #2a2e36;
     overflow: hidden;
-    transition: transform 0.3s ease, border-color 0.3s ease;
+
+    background: rgba(17, 17, 17, 0.85);
+    border: 1px solid #292929;
+    border-radius: 10px;
+
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
 }
 
-
-.jersey-card-footer{
-    display: flex;
-    justify-content: center;
-    padding: 0 68px 20px;
-    margin-right: 10px;
-    margin-left: 20px;
-    gap: 10px;
-    margin-top: auto;
-}
-
-
-/* =================================
-   JERSEY CARD TITLE
-================================= */
-
-.jersey-info {
-    width: 100%;
-    min-width: 0;
-}
-
-.jersey-info .jersey-title {
-    font-size: clamp(1rem, 1.5vw, 1.2rem);
-    margin-top: -30px;
-    color: rgb(216, 216, 216);
-
-    text-align: center;
-
-    line-height: 1.4;
-
-    overflow-wrap: break-word;
+.jersey-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(255, 59, 59, 0.55);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
 }
 
 
 /* =================================
-   JERSEY IMAGE
+   CARD IMAGE
 ================================= */
 
-.jersey-info img {
+.jersey-card-image {
+    position: relative;
     width: 100%;
+    height: 210px;
+    overflow: hidden;
+    background: #151515;
+}
 
-    height: 180px;
-
-    aspect-ratio: 16 / 10;
-
+.jersey-card-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
     object-fit: cover;
     object-position: center;
 
-    cursor: pointer;
+    transition: transform 0.45s ease;
+}
 
-    border-radius: 3px;
+.jersey-card:hover .jersey-card-image img {
+    transform: scale(1.06);
+}
 
-    transition: transform 0.3s ease;
+.jersey-card-label {
+    position: absolute;
+    left: 12px;
+    top: 12px;
+
+    padding: 6px 9px;
+
+    color: #fff;
+    background: rgba(160, 0, 0, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 4px;
+
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
 }
 
 
 /* =================================
-   VIEW DETAILS BUTTON
+   CARD CONTENT
 ================================= */
 
-.jersey-download-btn{
-    display: block;
-    width: 100%;
-    max-width: 110px;
-    height: 40px !important;
-    padding: 8px 15px;
-    margin: 15px auto 0;
-    border: 2px solid #ff3b3b;
-    background-color: #ff3b3b;
-    border-radius: 10px;
-    color: #fff;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    font-size: 13px;
-    font-weight: 700;
-}
-
-.jersey-download-btn:hover{
-    background: #5f0000;
-    color: whitesmoke;
-}
-
-.view-btn-jersey {
+.jersey-card-content {
     display: flex;
-    height: 40px;
-    padding: 5px 45px !important;
-    border: 2px solid #ff3b3b;
-    background-color: transparent;
-    border-radius: 10px;
-    color: #fff;
-    margin-top: 15px;
-    margin-right: 10px;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    font-size: 11px;
+    flex-direction: column;
+    flex: 1;
+    padding: 17px;
+}
+
+.jersey-card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 12px;
+}
+
+.jersey-category,
+.jersey-edition {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 5px 9px;
+
+    color: #ff7777;
+    background: rgba(255, 59, 59, 0.1);
+    border: 1px solid rgba(255, 59, 59, 0.2);
+    border-radius: 4px;
+
+    font-size: 10px;
     font-weight: 600;
 }
 
-.view-btn-jersey:hover {
-    color: rgb(255, 7, 7);
+.jersey-edition {
+    color: #bbb;
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.jersey-card-content h3 {
+    margin: 0 0 10px;
+    color: #eee;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.jersey-card-description {
+    display: -webkit-box;
+    overflow: hidden;
+
+    margin: 0 0 17px;
+
+    color: #999;
+    font-size: 12px;
+    line-height: 1.7;
+
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+}
+
+
+/* =================================
+   CARD METADATA
+================================= */
+
+.jersey-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    margin-top: auto;
+    padding-top: 13px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.jersey-card-meta span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    color: #888;
+    font-size: 10px;
+}
+
+.jersey-card-meta i {
+    color: var(--jersey-red);
+    font-size: 15px;
+}
+
+
+/* =================================
+   CARD FOOTER
+================================= */
+
+.jersey-card-footer {
+    display: flex;
+    gap: 9px;
+    padding: 0 17px 17px;
+}
+
+.jersey-download-btn,
+.jersey-view-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    min-width: 0;
+    min-height: 39px;
+    padding: 8px 12px;
+
+    border-radius: 5px;
+
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+
+    transition: 0.25s ease;
+}
+
+.jersey-download-btn {
+    flex: 1;
+    color: #fff;
+    background: var(--jersey-red);
+    border: 1px solid var(--jersey-red);
+}
+
+.jersey-download-btn:hover {
+    background: var(--jersey-red-dark);
+    border-color: var(--jersey-red-dark);
+}
+
+.jersey-download-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.jersey-view-btn {
+    flex: 1;
+    color: #ddd;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.jersey-view-btn:hover {
+    color: #fff;
+    border-color: var(--jersey-red);
+    background: rgba(255, 59, 59, 0.08);
+}
+
+.jersey-download-btn i,
+.jersey-view-btn i {
+    font-size: 15px;
+}
+
+
+/* =================================
+   EMPTY STATE
+================================= */
+
+.jersey-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 300px;
+    padding: 35px 20px;
+
+    text-align: center;
+
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px dashed rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+}
+
+.jersey-empty-state > i {
+    margin-bottom: 15px;
+    color: var(--jersey-red);
+    font-size: 45px;
+}
+
+.jersey-empty-state h3 {
+    margin-bottom: 10px;
+    color: #fff;
+    font-size: 20px;
+}
+
+.jersey-empty-state p {
+    max-width: 400px;
+    margin-bottom: 20px;
+    color: var(--jersey-muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.jersey-empty-state button {
+    padding: 10px 18px;
+    color: #fff;
+    background: var(--jersey-red);
+    border: none;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.jersey-empty-state button:hover {
+    background: var(--jersey-red-dark);
 }
 
 
@@ -298,20 +687,15 @@ img {
    LARGE DESKTOP
 ================================= */
 
-@media (min-width: 1440px) {
-
-    .jersey-container {
-        max-width: 1400px;
+@media (min-width: 1600px) {
+    .jersey-page {
+        padding-left: 8%;
+        padding-right: 8%;
     }
 
     .jersey-grid {
-        gap: 35px;
+        gap: 30px;
     }
-
-    .jersey-info img {
-        aspect-ratio: 16 / 10;
-    }
-
 }
 
 
@@ -320,16 +704,14 @@ img {
 ================================= */
 
 @media (max-width: 1200px) {
-
-    .jersey {
-        padding: 120px 50px;
-    }
-
     .jersey-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 20px;
     }
 
+    .jersey-page {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
 }
 
 
@@ -338,69 +720,18 @@ img {
 ================================= */
 
 @media (max-width: 900px) {
-
-    .jersey {
-        padding: 110px 35px;
-    }
-
     .jersey-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 40px !important;
+        gap: 20px;
     }
 
-    .jersey-info img {
-        aspect-ratio: 16 / 10;
+    .jersey-hero {
+        padding-top: 45px;
     }
 
-}
-
-
-/* =================================
-   SMALL TABLET / LARGE MOBILE
-================================= */
-
-@media (max-width: 600px) {
-
-    .jersey {
-        padding: 100px 20px 60px;
+    .jersey-hero-stats {
+        margin-top: 40px;
     }
-
-    .jersey-container {
-        width: 100%;
-    }
-
-    .jersey-grid {
-        grid-template-columns: repeat(1, minmax(0, 1fr));
-
-        gap: 18px;
-
-        margin-top: 30px;
-    }
-
-    .jersey-card {
-        max-width: 480px !important;
-        margin: 0 auto;
-        
-        padding: 15px;
-    }
-
-    .jersey-info img {
-        aspect-ratio: 16 / 9;
-    }
-
-    .jersey-container .description {
-        margin-left: 0;
-        margin-right: 0;
-    }
-
-    .jersey-container .date {
-        margin-left: 0;
-    }
-
-    .view-btn-jersey {
-        max-width: 100%;
-    }
-
 }
 
 
@@ -408,64 +739,99 @@ img {
    MOBILE
 ================================= */
 
-@media (max-width: 480px) {
+@media (max-width: 600px) {
+    .jersey-page {
+        padding: 100px 20px 50px;
+    }
+
+    .jersey-hero {
+        padding: 35px 0 45px;
+    }
+
+    .jersey-hero h1 {
+        font-size: clamp(2rem, 9vw, 3rem);
+    }
+
+    .jersey-hero-content > p {
+        font-size: 13px;
+    }
+
+    .jersey-hero-stats {
+        gap: 17px;
+        flex-wrap: wrap;
+    }
+
+    .jersey-stat h3 {
+        font-size: 23px;
+    }
+
+    .jersey-stat span {
+        font-size: 10px;
+    }
+
+    .jersey-library {
+        padding-top: 20px;
+    }
+
+    .jersey-search {
+        max-width: 100%;
+    }
+
+    .jersey-filters {
+        gap: 8px;
+    }
+
+    .jersey-filter-btn {
+        padding: 8px 12px;
+        font-size: 11px;
+    }
 
     .jersey-grid {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) !important;
-        grid-auto-flow: row;
+        grid-template-columns: minmax(0, 1fr);
         gap: 20px;
-        width: 100%;
-        margin-top: 25px;
     }
 
     .jersey-card {
-        display: flex;
-        flex-direction: column;
-        min-width: 0;
-        width: 340px;
-        padding: 40px 0 0 0;
-        height: 95%;
-        background: rgba(15, 15, 15, 0.65);
-        backdrop-filter: blur(12px);
-        margin-top: 10%;
-        -webkit-backdrop-filter: blur(12px);
-        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
-        border-radius: 15px;
-        border: 1px solid #2a2e36;
-        overflow: hidden;
-        transition: transform 0.3s ease, border-color 0.3s ease;
+        width: 100%;
+        max-width: 480px;
+        margin: 0 auto;
     }
 
+    .jersey-card-image {
+        height: 230px;
+    }
 }
+
 
 /* =================================
    EXTRA SMALL MOBILE
 ================================= */
 
-@media (max-width: 350px) {
-
-    .jersey {
-        padding: 80px 10px 40px;
+@media (max-width: 380px) {
+    .jersey-page {
+        padding-left: 13px;
+        padding-right: 13px;
     }
 
-    .jersey-container .jersey-subtitle {
-        font-size: 1.3rem;
+    .jersey-hero-stats {
+        gap: 11px;
     }
 
-    .jersey-card {
-        padding: 10px;
+    .jersey-stat h3 {
+        font-size: 20px;
     }
 
-    .jersey-info .jersey-title {
-        font-size: 0.95rem;
+    .jersey-card-footer {
+        padding-left: 12px;
+        padding-right: 12px;
+        gap: 7px;
     }
 
-    .jersey-container .description {
-        padding: 8px;
-        font-size: 0.75rem;
+    .jersey-download-btn,
+    .jersey-view-btn {
+        padding: 8px 7px;
+        font-size: 10px;
     }
-
 }
 
 
@@ -474,222 +840,11 @@ img {
 ================================= */
 
 @media (prefers-reduced-motion: reduce) {
-
-    *,
-    *::before,
-    *::after {
+    .jersey-page *,
+    .jersey-page *::before,
+    .jersey-page *::after {
         scroll-behavior: auto !important;
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
     }
-
-}
-
-
-/* =================================
-   JERSEY MODAL RESPONSIVENESS
-================================= */
-
-.jersey-modal {
-    padding: clamp(8px, 3vw, 25px);
-}
-
-.modal-container-jersey {
-    width: min(100%, 750px);
-    max-height: 94dvh;
-    overflow-y: auto;
-}
-
-.slider-jersey {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    max-height: 450px;
-}
-
-.modal-info {
-    min-width: 0;
-}
-
-.modal-description {
-    width: 100%;
-    max-width: 100%;
-    overflow-wrap: anywhere;
-}
-
-.fullscreen-jersey {
-    padding: clamp(10px, 3vw, 30px);
-}
-
-.fullscreen-jersey-image {
-    max-width: 100%;
-    max-height: 90dvh;
-    object-fit: contain;
-}
-
-
-/* TABLET MODAL */
-
-@media (max-width: 768px) {
-
-    .jersey-modal {
-        padding: 15px;
-    }
-
-    .modal-container-jersey {
-        width: 100%;
-        max-height: 94dvh;
-        border-radius: 16px;
-    }
-
-    .slider-jersey {
-        aspect-ratio: 4 / 3;
-        max-height: 340px;
-    }
-
-    .button-credits {
-        margin-top: 22px;
-    }
-
-}
-
-
-/* MOBILE MODAL */
-
-@media (max-width: 480px) {
-
-    .jersey-modal {
-        padding: 8px;
-        align-items: center;
-    }
-
-    .modal-container-jersey {
-        width: 100%;
-        max-height: 96dvh;
-        padding: 15px;
-        border-radius: 13px;
-    }
-
-    .close-btn {
-        top: 10px;
-        right: 10px;
-        width: 34px;
-        height: 34px;
-        font-size: 15px;
-    }
-
-    .slider-jersey {
-        aspect-ratio: 4 / 3;
-        min-height: 160px;
-        max-height: 260px;
-        border-radius: 10px;
-    }
-
-    .jersey-card{
-        height: auto !important;
-    }
-
-    .slide-btn {
-        width: 35px;
-        height: 35px;
-        font-size: 16px;
-    }
-
-    .slide-btn.prev {
-        left: 8px;
-    }
-
-    .slide-btn.next {
-        right: 8px;
-    }
-
-    .slide-indicators {
-        margin-top: 15px;
-        margin-bottom: 18px;
-    }
-
-    .modal-info {
-        padding: 0 2px;
-    }
-
-    .modal-info .modal-title {
-        font-size: 19px;
-        margin-bottom: 15px;
-        padding-right: 25px;
-    }
-
-    .modal-info h4 {
-        font-size: 14px;
-        margin-top: 17px;
-    }
-
-    .modal-description,
-    .modal-info p {
-        font-size: 13px;
-        line-height: 1.7;
-    }
-
-    .installation-list {
-        padding-left: 19px;
-    }
-
-    .installation-list li {
-        font-size: 13px;
-        margin-bottom: 8px;
-    }
-
-    .watch-btn {
-        width: 100%;
-        min-height: 46px;
-    }
-
-    .button-credits {
-        gap: 8px;
-        padding-top: 15px;
-    }
-
-    .button-credits p {
-        width: 100%;
-    }
-
-    .button-credits span {
-        font-size: 12px;
-        padding: 8px 12px;
-    }
-
-    .fullscreen-jersey {
-        padding: 10px;
-    }
-
-    .fullscreen-close {
-        top: 12px;
-        right: 12px;
-        width: 38px;
-        height: 38px;
-    }
-
-}
-
-
-/* EXTRA SMALL MODAL */
-
-@media (max-width: 350px) {
-
-    .modal-container-jersey {
-        padding: 11px;
-    }
-
-    .slider-jersey {
-        min-height: 140px;
-    }
-
-    .slide-btn {
-        width: 30px;
-        height: 30px;
-        font-size: 13px;
-    }
-
-    .modal-info .modal-title {
-        font-size: 17px;
-    }
-
 }

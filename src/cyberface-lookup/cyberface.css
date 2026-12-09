@@ -10,7 +10,155 @@
     padding: 0;
     box-sizing: border-box;
     font-family: 'Ubuntu', sans-serif;
+    
 }
+
+.cyberface{
+     background:
+        linear-gradient(120deg, rgba(25, 25, 25, 0.95), rgba(12, 12, 12, 0.88)),
+        url("/assets/images/jersey-bg.jpg") center/cover no-repeat !important;
+}
+
+/* CYBERFACE DATABASE INFORMATION */
+
+.cyberface-info {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 30px 0;
+}
+
+.cyberface-info-card {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.cyberface-info-card .info-number {
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.cyberface-info-card .info-label {
+    font-size: 0.75rem;
+    color: #e63946;
+    letter-spacing: 1px;
+    opacity: 0.65;
+}
+
+/* RESET FILTER */
+
+.reset-all-filters {
+    margin-top: 15px;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: inherit;
+    transition: 0.2s ease;
+}
+
+.reset-all-filters:hover {
+    border-color: #e63946;
+}
+
+/* CYBERFACE GUIDE */
+
+.cyberface-guide {
+    margin-top: 65px;
+    padding-bottom: 40px;
+}
+
+.cyberface-guide-heading {
+    margin-bottom: 30px;
+}
+
+.cyberface-guide-heading h2 {
+    font-size: clamp(1.3rem, 3vw, 1.8rem);
+    color: #e63946 !important;
+    margin-bottom: 15px;
+}
+
+.cyberface-guide-heading p {
+    max-width: 850px;
+    line-height: 1.8;
+    opacity: 0.75;
+}
+
+.cyberface-guide-content {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.cyberface-guide-item {
+    padding: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.cyberface-guide-item h3 {
+    font-size: 1.05rem;
+      color: #e63946;
+    margin-bottom: 15px;
+}
+
+.cyberface-guide-item p,
+.cyberface-guide-item li {
+    font-size: 0.9rem;
+    line-height: 1.8;
+    opacity: 0.75;
+}
+
+.cyberface-guide-item ol {
+    padding-left: 20px;
+}
+
+.cyberface-guide-item li {
+    padding-left: 5px;
+    margin-bottom: 8px;
+}
+
+.cyberface-disclaimer {
+    margin-top: 20px;
+    padding: 20px;
+    border-left: 3px solid #e63946;
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.cyberface-disclaimer strong {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.cyberface-disclaimer p {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    opacity: 0.7;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    .cyberface-info {
+        grid-template-columns: 1fr;
+    }
+
+    .cyberface-guide-content {
+        grid-template-columns: 1fr;
+    }
+
+    .cyberface-guide {
+        margin-top: 40px;
+    }
+}
+
 
 .cyberface {
     position: relative;
@@ -59,6 +207,10 @@
 .cyberface-heading {
     text-align: center;
     margin-bottom: 35px;
+}
+
+.cyberface-heading h1 {
+    color: #ff3b3b;
 }
 
 .cyberface-container h2 {

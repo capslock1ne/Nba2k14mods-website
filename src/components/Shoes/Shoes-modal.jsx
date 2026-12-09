@@ -85,11 +85,16 @@ const modalShoes = ({ shoes, closeModal }) => {
                                        setFullscreenImage(slides[currentSlide])
                                    }
                                >
+                                  
                                    <img
-                                       className="modal-image-shoes"
-                                       src={slides[currentSlide]}
-                                       alt={`${shoes.title} shoes ${currentSlide + 1}`}
-                                   />
+                                    className="modal-image-shoes"
+                                    src={slides[currentSlide]}
+                                    alt={`${shoes.title} shoes ${currentSlide + 1}`}
+                                    onError={(e) => {
+                                        console.error("Failed to load shoe image:", e.currentTarget.src);
+                                    }}
+                                />
+
                                </div>
    
                                {/* Previous button */}
