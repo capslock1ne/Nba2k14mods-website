@@ -120,6 +120,15 @@ const Navbar = () => {
                                 <Link to="/ScoreBoard" onClick={closeMenu}>
                                     ScoreBoard
                                 </Link>
+
+                                <Link to="/Shoes" onClick={closeMenu}>
+                                    Shoes
+                                </Link>
+
+
+                                <Link to="/CyberfaceLookup" onClick={closeMenu}>
+                                    Cyberface Lookup
+                                </Link>
                             </li>
                         </ul>
                     </li>
