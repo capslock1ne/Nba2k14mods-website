@@ -44,25 +44,7 @@ const ShoesData = [
       hero4,
     ],
 
-    features: [
-      "Kobe 4 Protro Mambacita",
-      "Nike KD 19 Blood",
-      "Nike Zoom GT Hustle 2",
-      "Nike KD 19 Candy Apple",
-    ],
-
-    compatibility: {
-      game: "NBA 2K14",
-      platform: "PC",
-      version: "Not yet specified",
-    },
-
-    requirements: [
-      "A working NBA 2K14 PC installation",
-      "The downloaded shoe package",
-      "A file extraction utility that supports RAR archives",
-    ],
-
+   
     installation: [
       "Download the shoes package.",
       "Extract the RAR archive.",
@@ -72,29 +54,6 @@ const ShoesData = [
       "Launch NBA 2K14 and check the shoe models in-game.",
     ],
 
-    importantNotes: [
-      "Back up original game files before installing.",
-      "Check the included instructions for shoe IDs and installation paths.",
-      "The exact installation process may depend on the files included in the archive.",
-    ],
-
-    faqs: [
-      {
-        question: "Which shoe models are included?",
-        answer:
-          "The listing includes Kobe 4 Protro Mambacita, Nike KD 19 Blood, Nike Zoom GT Hustle 2, and Nike KD 19 Candy Apple.",
-      },
-      {
-        question: "What file format is the download?",
-        answer:
-          "The package is provided as a RAR archive.",
-      },
-      {
-        question: "Do I need to back up my original files?",
-        answer:
-          "Yes. Back up the original shoe files before installing modifications.",
-      },
-    ],
   },
 ];
 

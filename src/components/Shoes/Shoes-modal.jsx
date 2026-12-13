@@ -77,23 +77,23 @@ const modalShoes = ({ shoes, closeModal }) => {
                    {/* IMAGE SLIDER */}
                    {slides.length > 0 && (
                        <>
-                           <div className="slider">
-                               {/* Main image */}
+                           <div className="slider-shoes">
+                       
                                <div
-                                   className="court-image-clickable"
+                                   className="shoes-image-clickable"
                                    onClick={() =>
                                        setFullscreenImage(slides[currentSlide])
                                    }
                                >
-                                  
-                                   <img
+                               
+                                <img
                                     className="modal-image-shoes"
                                     src={slides[currentSlide]}
                                     alt={`${shoes.title} shoes ${currentSlide + 1}`}
-                                    onError={(e) => {
-                                        console.error("Failed to load shoe image:", e.currentTarget.src);
-                                    }}
+
+                                    
                                 />
+                                
 
                                </div>
    
@@ -191,7 +191,9 @@ const modalShoes = ({ shoes, closeModal }) => {
 
                             </ul>
                         </div>
-   
+
+                    <div className="installation-guide">
+
                        <h4 className="installation-shoes">
                            Installation Guide:
                        </h4>
@@ -213,6 +215,8 @@ const modalShoes = ({ shoes, closeModal }) => {
                                 Launch NBA 2K14 and check the roster.
                             </li>
                        </ul>
+                  </div>
+
 
                        <button
                           className="shoes-download-btn-modal"
