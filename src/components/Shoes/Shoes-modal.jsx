@@ -85,7 +85,10 @@ const modalShoes = ({ shoes, closeModal }) => {
                                        setFullscreenImage(slides[currentSlide])
                                    }
                                >
-                               
+                                
+
+
+                                
                                 <img
                                     className="modal-image-shoes"
                                     src={slides[currentSlide]}

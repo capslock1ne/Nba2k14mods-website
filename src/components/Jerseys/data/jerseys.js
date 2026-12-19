@@ -69,6 +69,8 @@ const JerseyData = [
         ],
          credits: "Kamatis2K",
          creditsTwo: "Mackubex",
+         fileFormat: "ZIP",
+         version: "Ver 1.0",
          category: "Jersey",
          author: "Lockcaps",
          image: imageCard2,
