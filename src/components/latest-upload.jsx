@@ -1,7 +1,4 @@
 
-import {
-    FiCalendar,
-} from "react-icons/fi";
 
 import './latest-upload-style/latest-upload.css';
 import image1 from './latest-upload-style/images/SGA.png';
@@ -14,7 +11,6 @@ const upload = [
     {
         id: 1,
         image: image1,
-        icon: <FiCalendar />,
         title: "SGA NEW CYBERFACE",
         category: "Cyberfaces",
         modder: "by UN2K",
@@ -23,7 +19,6 @@ const upload = [
     {
         id: 2,
         image: image2,
-        icon: <FiCalendar />,
         title: "New City edition Jersey's",
         category: "Jerseys",
         modder: "by UN2K",
@@ -32,7 +27,6 @@ const upload = [
     {
         id: 3,
         image: image4,
-        icon: <FiCalendar />,
         title: "New Lamelo ball Cyberface",
         category: "Cyberface",
         modder: "by UN2K",
@@ -41,7 +35,6 @@ const upload = [
     {
         id: 4,
         image: image5,
-        icon: <FiCalendar />,
         title: "NEW AE Cyberface",
         category: "Cyberfaces",
         modder: "by UN2K",
@@ -50,7 +43,6 @@ const upload = [
     {
         id: 5,
         image: image3,
-        icon: <FiCalendar />,
         title: "New Nba City Courts edition",
         category: "Courts",
         modder: "by UN2K",
@@ -71,9 +63,9 @@ function LatestUpload() {
 
                 <div className="latest-header">
 
-                    <p>JUST DROPPED</p>
+                    <p>COMMUNITY PICKS</p>
 
-                    <h2>LATEST UPLOADS</h2>
+                    <h2>FEATURED MOD SPOTLIGHTS</h2>
 
                 </div>
 
@@ -106,10 +98,7 @@ function LatestUpload() {
                                     {item.modder}
                                 </p>
 
-                                <p className="date">
-                                    {item.icon}
-                                    <time>{item.date}</time>
-                                </p>
+
 
                             </div>
 

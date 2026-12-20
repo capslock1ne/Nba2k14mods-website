@@ -53,9 +53,7 @@ body::before {
     width: 100%;
     min-height: auto;
     padding: clamp(50px, 7vw, 100px) 20px;
-      background:
-        linear-gradient(120deg, rgba(25, 25, 25, 0.95), rgba(12, 12, 12, 0.88)),
-        url("/assets/images/jersey-bg.jpg") center/cover no-repeat !important;
+      background: #0d0d0e;
 }
 
 /* ==============================

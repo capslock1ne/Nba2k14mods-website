@@ -19,50 +19,50 @@ const categories = [
     {
         icon: <FiUsers />,
         title: "Rosters",
-        mods: "1,240 mods",
+        mods: "Team and player updates",
         link: "/Roster",
     },
     
      {
         icon: <FiEye />,
         title: "Cyberfaces",
-        mods: "8,750 mods",
+        mods: "Player face collections",
         link: "/Cyberface",
     },
     {
         icon: <FiGlobe />,
         title: "Courts",
-        mods: "430 mods",
+        mods: "Arena and floor updates",
         link: "/Court",
     },
     {
         icon: <FiShield />,
         title: "Jerseys",
-        mods: "920 mods",
+        mods: "Uniform collections",
         link: "/Jersey",
     },
     {
         icon: <FiAward />,
         title: "Scoreboards",
-        mods: "180 mods",
+        mods: "Broadcast-style graphics",
         link: "/ScoreBoard",
     },
     {
         icon: <FiZap />,
         title: "Shoes",
-        mods: "95 mods",
+        mods: "Basketball footwear",
         link: "/Shoes",
     },
     {
         icon: <FiEye />,
         title: "Player Look-up",
-        mods: "8,750 mods",
+        mods: "Search player cyberface IDs",
         link: "/cyberfaceLookup",
     },
     {
         icon: <FiBookOpen />,
         title: "Tutorials",
-        mods: "215 mods",
+        mods: "Installation and troubleshooting",
         link: "/Tutorials",
     },
   

@@ -440,3 +440,23 @@ body::before {
         font-size: 0.82rem;
     }
 }
+
+
+.download-nba-2k14 .container .content .download-disclaimer {
+    margin-top: 18px;
+    color: #aaa;
+    font-size: 0.82rem;
+}
+
+.download-nba-2k14 .container .content a.download-nba-btn {
+    display: inline-flex;
+    align-items: center;
+    width: 250px;
+    justify-content: center;
+}
+
+.download-nba-2k14 .container .content a.download-nba-btn:hover {
+    background: #790101;
+    border-color: #ff3b3b;
+    transform: translateY(-3px);
+}

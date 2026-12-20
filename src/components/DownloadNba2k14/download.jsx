@@ -26,23 +26,28 @@ const Download = () => {
 
                 <div className="content">
 
-                    <p className="get-started">Get started</p>
+                    <p className="get-started">GET STARTED</p>
 
-                    <h2>DOWNLOAD NBA 2K14</h2>
+                    <h2>PREPARE NBA 2K14 FOR MODDING</h2>
 
                     <p className="description">
-                        Don’t have NBA 2K14 installed yet? Download the
-                        base game first before installing any 2K mods or
-                        other community mods. A clean NBA 2K14 installation
-                        is recommended for the best modding experience.
+                        Start with a working, legitimate PC copy of NBA 2K14.
+                        Before adding community modifications, launch the
+                        unmodified game once, confirm that it works, and make
+                        a backup of your original game files and save data.
                     </p>
- 
-                        <div className="download-btn">
-                          <a className="download-nba-btn" type="button" href="https://www.mediafire.com/file/6h1dzp4dvtlnrpq/NBA2K14.rar/file"    target="_blank">
-                                    Get NBA 2K14 Here 
-                          </a>
 
-                        </div>
+                    <div className="download-btn">
+                        <a className="download-nba-btn" href="https://discord.gg/KFw4fGvFSa" 
+                        target="_blank">
+                            Get Nba 2K14 via discord
+                        </a>
+                    </div>
+
+                    <p className="description download-disclaimer">
+                        2K14MODS does not distribute the NBA 2K14 base game.
+                        This site is an independent fan-made modding resource.
+                    </p>
                     
 
                 </div>

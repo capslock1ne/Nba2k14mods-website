@@ -42,14 +42,27 @@ const About = () => {
                             What is 2K14MODS?
                         </h2>
 
-                        <p>
+                         <p>
                             2K14MODS is a place for NBA 2K14 players
                             and modders to discover, share, and learn
                             about game modifications.
                             From updated rosters and realistic
                             cyberfaces to courts, jerseys, and
                             tutorials, our goal is to make finding
-                            NBA 2K14 mods simple and accessible.
+                            NBA 2K14 mods simple and accessible. Listings
+                            are organized by mod type and include available
+                            descriptions, preview images, creator credits,
+                            and download information when supplied.
+                        </p>
+
+                        <p className="about-independence-note">
+                            2K14MODS is an independent, fan-made resource. It
+                            is not affiliated with, endorsed by, or sponsored
+                            by 2K, Take-Two Interactive, the NBA, or any NBA
+                            team. Game and league names are used only to
+                            identify the game and the subject of community
+                            modifications. Mod creators retain responsibility
+                            for their own files and permissions.
                         </p>
 
                     </div>

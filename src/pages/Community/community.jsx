@@ -26,9 +26,9 @@ const Community = () => {
                 </h1>
 
                 <p>
-                    Meet NBA 2K14 players and modders,
-                    share your creations, get help,
-                    and keep the game alive.
+                    Connect with NBA 2K14 players and modders,
+                    discover community creations, exchange installation
+                    tips, and help keep the game alive.
                 </p>
 
             </section>
@@ -46,7 +46,7 @@ const Community = () => {
 
                         <span className="status-dot"></span>
 
-                        OFFICIAL COMMUNITY
+                        INDEPENDENT FAN COMMUNITY
 
                     </div>
 

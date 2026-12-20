@@ -21,6 +21,7 @@ export const tutorials = [
     watchUrl: "https://www.youtube.com/watch?v=WmUxdoqK4vM&t=266s",
     image: thumbnail,
     mod: "2K27 MegaPack",
+    category: "Modding Basics",
     date: "July 21, 2026",
 
     description:
@@ -120,6 +121,7 @@ export const tutorials = [
 
     image: thumbnailThree,
     mod: "2K27 Update",
+    category: "Roster Updates",
     date: "November 2026",
 
     description:
@@ -207,6 +209,7 @@ export const tutorials = [
 
     image: thumbnailFour,
     mod: "2K27 Update",
+    category: "Cyberfaces & Graphics",
     date: "October 2025",
 
     description:
@@ -291,6 +294,7 @@ export const tutorials = [
 
     image: thumbnailTwo,
     mod: "2K27 Signature Animations",
+    category: "Animations",
     date: "October 2025",
 
     description:
@@ -382,6 +386,7 @@ export const tutorials = [
 
     image: thumbnailFive,
     mod: "MyCAREER Troubleshooting",
+    category: "Troubleshooting",
     date: "October 2025",
 
     description:

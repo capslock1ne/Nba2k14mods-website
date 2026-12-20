@@ -27,7 +27,7 @@ html {
 .categories {
     width: 100%;
     min-height: auto;
-     margin-top: -23rem;
+     margin-top: -5rem;
     background: #0d0d0e;
 
     padding: clamp(50px, 7vw, 100px) 0;
@@ -298,7 +298,7 @@ html {
 @media screen and (max-width: 480px) {
 
     .categories {
-       margin-top: -20rem;
+       margin-top: 1rem;
     }
 
     .categories-content {

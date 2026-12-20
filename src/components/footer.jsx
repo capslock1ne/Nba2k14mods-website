@@ -16,17 +16,15 @@ const footerLinks = {
 
     help: [
         { title: "How to Install Mods", link: "/Tutorials" },
-        { title: "Looyh Hook Guide", link: "/Tutorials" },
         { title: "Cyberface Install", link: "/Tutorials" },
         { title: "Scoreboard Install", link: "/Tutorials" },
     ],
 
     site: [
         { title: "About Us", link: "/about" },
-        { title: "Contact", link: "/contact" },
-        { title: "Submit a Mod", link: "/submit-mod" },
-        { title: "Privacy Policy", link: "/privacy-policy" },
-        { title: "Advertise", link: "/advertise" },
+        { title: "Community", link: "/community" },
+
+  
     ],
 };
 

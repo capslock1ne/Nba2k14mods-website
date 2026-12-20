@@ -29,7 +29,9 @@ const TutorialCard = () => {
                 item.title,
                 item.mod,
                 item.description,
-                item.category
+                item.category,
+                ...(item.inclusion || []),
+                ...(item.requirements || [])
             ]
                 .filter(Boolean)
                 .some(value => value.toLowerCase().includes(search));
@@ -82,7 +84,7 @@ const TutorialCard = () => {
                             <i className="bx bx-play-circle"></i>
                             <div>
                                 <h3>{tutorials.length}</h3>
-                                <span>Video Tutorials</span>
+                                <span>Published Guides</span>
                             </div>
                         </div>
 
@@ -264,33 +266,29 @@ const TutorialCard = () => {
 
                                     <div className="view-btn-footer">
 
-                                        {item.watchUrl ? (
-
+                                        {(item.watchUrl || item.youtube) ? (
                                             <a
-                                                href={item.watchUrl}
+                                                href={item.watchUrl || item.youtube}
                                                 className="watch-tutorial-btn"
                                                 target="_blank"
                                                 rel="noopener noreferrer"
                                             >
                                                 <i className="bx bx-play"></i>
-                                                Watch Tutorial
+                                                Watch Video
                                             </a>
-
                                         ) : (
-
-                                            <a
-                                                href={item.watchUrl}
+                                            <button
+                                                type="button"
                                                 className="watch-tutorial-btn"
-                                                target="_blank"
-                                                rel="noopener noreferrer"
+                                                onClick={() => setShowModal(item)}
                                             >
-                                                <i className="bx bx-play"></i>
-                                                Watch Tutorial
-                                            </a>
-
+                                                <i className="bx bx-book-open"></i>
+                                                Read Guide
+                                            </button>
                                         )}
 
                                         <button
+                                            type="button"
                                             className="view-btn"
                                             onClick={() => setShowModal(item)}
                                         >
