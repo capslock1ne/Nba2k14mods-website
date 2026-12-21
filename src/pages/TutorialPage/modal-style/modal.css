@@ -1,12 +1,14 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap');
 
 /* =========================
    RESET
 ========================= */
 
-* {
-    margin: 0;
-    padding: 0;
+.tutorial-modal,
+.tutorial-modal *,
+.fullscreen-tutorial,
+.fullscreen-tutorial * {
     box-sizing: border-box;
     font-family: 'Ubuntu', sans-serif;
 }
@@ -28,9 +30,9 @@
 
     padding: 16px;
 
-    background: rgba(0, 0, 0, 0.85);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
+    background: rgba(0, 0, 0, 0.88);
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
 
     z-index: 9999;
     overflow: hidden;
@@ -46,13 +48,13 @@
     display: flex;
     flex-direction: column;
 
-    width: min(100%, 700px);
+    width: min(100%, 720px);
     max-height: calc(100dvh - 32px);
 
     min-width: 0;
     min-height: 0;
 
-    padding: clamp(12px, 3vw, 22px);
+    padding: clamp(14px, 3vw, 24px);
 
     background: #131313;
     border: 1px solid #2a2e36;
@@ -66,7 +68,21 @@
     scrollbar-width: thin;
     scrollbar-color: #4b5563 transparent;
 
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+
+    animation: tutorialModalEnter 0.25s ease;
+}
+
+@keyframes tutorialModalEnter {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
 }
 
 /* =========================
@@ -81,14 +97,14 @@
     width: 40px;
     height: 40px;
 
-    border: none;
+    border: 1px solid #343b48;
     border-radius: 50%;
 
-    background: #20293c;
+    background: rgba(20, 25, 35, 0.95);
     color: #e4e4e4;
 
     cursor: pointer;
-    font-size: 18px;
+    font-size: 22px;
 
     display: flex;
     align-items: center;
@@ -101,6 +117,7 @@
 
 .close-btn:hover {
     background: #ff3b3b;
+    border-color: #ff3b3b;
     transform: scale(1.08);
 }
 
@@ -113,10 +130,7 @@
     min-width: 0;
 }
 
-/* Supports both slider class names */
-
-.slider,
-.slider-tutorial {
+.slider {
     position: relative;
 
     width: 100%;
@@ -134,9 +148,8 @@
 
     border-radius: 12px;
     background: #080808;
+    border: 1px solid #252525;
 }
-
-/* Clickable image */
 
 .tutorial-image-clickable {
     position: relative;
@@ -151,10 +164,7 @@
     cursor: zoom-in;
 }
 
-/* Image */
-
-.modal-image-tutorial,
-.modal-image {
+.modal-image-tutorial {
     display: block;
 
     width: 100%;
@@ -185,13 +195,13 @@
     width: 44px;
     height: 44px;
 
-    border: none;
+    border: 1px solid rgba(255, 255, 255, 0.15);
     border-radius: 50%;
 
-    background: rgba(0, 0, 0, 0.75);
+    background: rgba(0, 0, 0, 0.78);
     color: white;
 
-    font-size: 22px;
+    font-size: 25px;
 
     cursor: pointer;
 
@@ -213,7 +223,8 @@
 }
 
 .slide-btn:hover {
-    background: rgba(255, 59, 59, 0.95);
+    background: #ff3b3b;
+    border-color: #ff3b3b;
     transform: translateY(-50%) scale(1.08);
 }
 
@@ -253,7 +264,7 @@
 }
 
 .indicator.active {
-    background: white;
+    background: #ff3b3b;
     transform: scale(1.3);
 }
 
@@ -267,12 +278,54 @@
     min-width: 0;
 }
 
-/* Title */
+/* =========================
+   CATEGORY / DIFFICULTY
+========================= */
+
+.tutorial-modal-tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+
+    gap: 8px;
+    margin: 8px 0 12px;
+}
+
+.tutorial-modal-category,
+.tutorial-modal-difficulty {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 6px 11px;
+
+    border-radius: 6px;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.tutorial-modal-category {
+    background: rgba(255, 59, 59, 0.12);
+    color: #ff7777;
+    border: 1px solid rgba(255, 59, 59, 0.3);
+}
+
+.tutorial-modal-difficulty {
+    background: #202938;
+    color: #cbd5e1;
+    border: 1px solid #374151;
+}
+
+/* =========================
+   TITLE
+========================= */
 
 .tutorial-modal-info .tutorial-modal-title {
-    color: #cecbcb;
+    color: #e5e7eb;
 
-    font-size: clamp(17px, 2.5vw, 22px);
+    font-size: clamp(18px, 2.5vw, 23px);
+    font-weight: 700;
+
     line-height: 1.4;
 
     margin: 12px 0 18px !important;
@@ -281,104 +334,446 @@
     overflow-wrap: anywhere;
 }
 
-/* Headings */
+/* =========================
+   DIVIDER
+========================= */
 
-.tutorial-modal-info h4 {
-    color: #ff3b3b !important;
-
-    font-size: 15px;
-    line-height: 1.4;
-
-    margin: 20px 0 8px !important;
-}
-
-/* Dividers */
-
-.modal-divider,
 .tutorial-modal-divider {
-    width: 100% !important;
-    max-width: 100%;
-
+    width: 100%;
     height: 1px;
 
     border: none;
     background: #263044;
 
-    margin: 12px 0;
+    margin: 12px 0 20px;
 }
 
-/* Description */
+/* =========================
+   SECTION HEADINGS
+========================= */
+
+.tutorial-modal-info section {
+    width: 100%;
+    min-width: 0;
+}
+
+.tutorial-modal-info section h4 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    color: #ff5555;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    line-height: 1.5;
+
+    margin: 20px 0 10px;
+}
+
+.tutorial-modal-info section h4 i {
+    font-size: 19px;
+    flex-shrink: 0;
+}
+
+/* =========================
+   DESCRIPTION / OVERVIEW
+========================= */
+
+.tutorial-detail-section {
+    margin-top: 12px;
+}
 
 .tutorial-modal-description {
     width: 100%;
     max-width: 100%;
 
-    margin: 0 !important;
+    margin: 0;
 
     color: #cbd5e1;
 
-    font-size: 15px;
-    line-height: 1.7;
+    font-size: 14px;
+    line-height: 1.75;
 
     overflow-wrap: anywhere;
 }
 
+.tutorial-mod-info {
+    margin-top: 13px;
+
+    padding: 11px 13px;
+
+    background: #191f2a;
+    border-left: 3px solid #ff3b3b;
+
+    border-radius: 5px;
+
+    color: #cbd5e1;
+
+    font-size: 13px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+.tutorial-mod-info strong {
+    color: #f1f5f9;
+}
+
 /* =========================
-   INCLUSION LIST
+   WHAT'S INCLUDED
 ========================= */
 
 .inclusion-tutorial {
     width: 100%;
 
-    font-size: 15px;
-
-    margin: 12px 0 0 !important;
-    padding: 0;
-}
-
-.inclusion-tutorial h4 {
-    margin-left: 0 !important;
+    margin-top: 18px;
 }
 
 .inclusion-list-tutorial {
+    list-style: disc;
+
     margin: 10px 0 0;
-    padding-left: 22px;
+    padding-left: 23px;
 }
 
 .inclusion-list-tutorial li {
     margin-bottom: 8px;
     padding-left: 3px;
 
-    color: #e5e7eb;
+    color: #cbd5e1;
 
     font-size: 14px;
-    line-height: 1.6;
+    line-height: 1.65;
+
+    overflow-wrap: anywhere;
+}
+
+.inclusion-list-tutorial li::marker {
+    color: #ff5555;
+}
+
+/* =========================
+   REQUIREMENTS
+========================= */
+
+.tutorial-requirements {
+    margin-top: 18px;
+}
+
+.tutorial-requirements-list {
+    list-style: disc;
+
+    padding-left: 23px;
+    margin: 10px 0 0;
+}
+
+.tutorial-requirements-list li {
+    color: #cbd5e1;
+
+    font-size: 14px;
+    line-height: 1.65;
+
+    margin-bottom: 8px;
+    padding-left: 3px;
+
+    overflow-wrap: anywhere;
+}
+
+.tutorial-requirements-list li::marker {
+    color: #ff5555;
+}
+
+/* =========================
+   STEP-BY-STEP GUIDE
+========================= */
+
+.installation {
+    margin-top: 20px;
+}
+
+.tutorial-installation-list {
+    list-style: decimal;
+
+    padding-left: 25px;
+    margin: 12px 0 0;
+}
+
+.tutorial-installation-list li {
+    padding-left: 5px;
+    margin-bottom: 13px;
+
+    color: #ff7777;
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.tutorial-step-content {
+    padding: 12px 14px;
+
+    background: #191f2a;
+    border: 1px solid #2a3444;
+
+    border-radius: 8px;
+}
+
+.tutorial-step-content strong {
+    display: block;
+
+    color: #f1f5f9;
+
+    font-size: 14px;
+    line-height: 1.5;
+
+    margin-bottom: 6px;
+}
+
+.tutorial-step-content p {
+    color: #cbd5e1;
+
+    font-size: 13px;
+    font-weight: 400;
+
+    line-height: 1.7;
+
+    margin: 0;
 
     overflow-wrap: anywhere;
 }
 
 /* =========================
-   INSTALLATION LIST
+   IMPORTANT NOTES
 ========================= */
 
-.installation {
-    margin-top: 22px !important;
+.tutorial-important-notes {
+    margin-top: 22px;
+    padding: 14px 16px;
+
+    background: rgba(255, 59, 59, 0.07);
+    border: 1px solid rgba(255, 59, 59, 0.22);
+
+    border-radius: 9px;
 }
 
-.tutorial-installation-list {
-    list-style: disc;
-
-    padding-left: 22px;
-    margin: 10px 0 0;
+.tutorial-important-notes h4 {
+    margin-top: 0 !important;
 }
 
-.tutorial-installation-list li {
-    margin-bottom: 8px;
+.tutorial-notes-list {
+    padding-left: 21px;
+    margin-top: 10px;
+}
+
+.tutorial-notes-list li {
+    color: #cbd5e1;
+
+    font-size: 13px;
+    line-height: 1.7;
+
+    margin-bottom: 7px;
+
+    overflow-wrap: anywhere;
+}
+
+.tutorial-notes-list li::marker {
+    color: #ff7777;
+}
+
+/* =========================
+   FAQ ACCORDION
+========================= */
+
+.tutorial-faq {
+    margin-top: 22px;
+}
+
+.tutorial-faq-list {
+    display: flex;
+    flex-direction: column;
+
+    gap: 9px;
+
+    margin-top: 12px;
+}
+
+.tutorial-faq-item {
+    width: 100%;
+
+    background: #191f2a;
+    border: 1px solid #2a3444;
+
+    border-radius: 9px;
+
+    overflow: hidden;
+
+    transition: border-color 0.2s ease,
+                background 0.2s ease;
+}
+
+.tutorial-faq-item[open] {
+    border-color: rgba(255, 59, 59, 0.45);
+    background: #1b222e;
+}
+
+.tutorial-faq-item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    padding: 14px 15px;
+
+    color: #f1f5f9;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    line-height: 1.6;
+
+    cursor: pointer;
+    list-style: none;
+}
+
+.tutorial-faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.tutorial-faq-item summary::marker {
+    content: "";
+}
+
+.tutorial-faq-item summary span {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.tutorial-faq-item summary i {
+    flex-shrink: 0;
+
+    color: #ff5555;
+
+    font-size: 21px;
+
+    transition: transform 0.2s ease;
+}
+
+.tutorial-faq-item[open] summary i {
+    transform: rotate(180deg);
+}
+
+.tutorial-faq-item summary:hover {
+    color: #ff7777;
+}
+
+.tutorial-faq-item p {
+    padding: 0 15px 15px;
 
     color: #cbd5e1;
 
-    font-size: 14px;
-    line-height: 1.6;
+    font-size: 13px;
+    line-height: 1.7;
+
+    margin: 0;
+
+    overflow-wrap: anywhere;
+}
+
+/* =========================
+   CREDITS
+========================= */
+
+.tutorial-credits {
+    margin-top: 22px;
+}
+
+.tutorial-credits-list {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 9px;
+
+    margin-top: 12px;
+}
+
+.tutorial-credits-list span {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 7px;
+
+    padding: 8px 12px;
+
+    background: #202938;
+    border: 1px solid #374151;
+
+    border-radius: 7px;
+
+    color: #e5e7eb;
+
+    font-size: 13px;
+}
+
+.tutorial-credits-list span i {
+    color: #ff7777;
+    font-size: 16px;
+}
+
+/* =========================
+   TUTORIAL INFORMATION
+========================= */
+
+.tutorial-additional-info {
+    margin-top: 22px;
+    padding: 15px;
+
+    background: #191f2a;
+    border: 1px solid #2a3444;
+
+    border-radius: 10px;
+}
+
+.tutorial-additional-info h4 {
+    margin-top: 0 !important;
+    margin-bottom: 14px !important;
+}
+
+.tutorial-metadata {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 14px;
+
+    margin-top: 10px;
+}
+
+.tutorial-metadata-item {
+    display: flex;
+    flex-direction: column;
+
+    gap: 5px;
+
+    min-width: 0;
+}
+
+.tutorial-metadata-item span {
+    color: #9ca3af;
+
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.tutorial-metadata-item strong {
+    color: #e5e7eb;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    line-height: 1.5;
 
     overflow-wrap: anywhere;
 }
@@ -389,55 +784,65 @@
 
 .watch-btn-modal {
     width: 100%;
+
     margin: 24px 0 0;
     padding: 0;
 }
 
 .watch-tutorial-btn-modal {
-    display: flex !important;
+    display: flex;
 
     align-items: center;
     justify-content: center;
 
-    gap: 8px;
+    gap: 9px;
 
-    width: 100% !important;
-    max-width: 100% !important;
+    width: 100%;
 
-    min-height: 44px;
-    height: auto !important;
+    min-height: 46px;
 
-    padding: 12px 16px !important;
-    margin: 0 !important;
+    padding: 12px 16px;
 
-    border: 2px solid #ff3b3b !important;
-    border-radius: 10px !important;
+    border: 2px solid #ff3b3b;
+    border-radius: 10px;
 
-    background: #ff3b3b !important;
-    color: #fff !important;
+    background: #ff3b3b;
+    color: #fff;
 
     font-size: 14px;
     font-weight: 700;
 
     text-align: center;
-    text-decoration: none !important;
+    text-decoration: none;
 
     cursor: pointer;
 
-    transition: all 0.3s ease;
+    transition: all 0.25s ease;
 }
 
 .watch-tutorial-btn-modal:hover {
-    background: #ff5555 !important;
-    border-color: #ff5555 !important;
+    background: #ff5555;
+    border-color: #ff5555;
 
-    color: white !important;
+    color: white;
 
     transform: translateY(-2px);
+    box-shadow: 0 5px 18px rgba(255, 59, 59, 0.2);
 }
 
 .watch-tutorial-btn-modal i {
-    font-size: 17px;
+    font-size: 19px;
+}
+
+.tutorial-watch-disclaimer {
+    color: #9ca3af;
+
+    font-size: 11px;
+    line-height: 1.6;
+
+    text-align: center;
+
+    margin-top: 10px;
 }
 
 /* =========================
@@ -449,9 +854,10 @@
     inset: 0;
 
     width: 100%;
+    height: 100%;
     height: 100dvh;
 
-    background: rgba(0, 0, 0, 0.96);
+    background: rgba(0, 0, 0, 0.97);
 
     display: flex;
     justify-content: center;
@@ -497,7 +903,7 @@
     background: #111827;
     color: white;
 
-    font-size: 20px;
+    font-size: 23px;
 
     display: flex;
     justify-content: center;
@@ -517,6 +923,18 @@
 }
 
 /* =========================
+   ACCESSIBILITY
+========================= */
+
+.tutorial-modal button:focus-visible,
+.tutorial-modal summary:focus-visible,
+.tutorial-image-clickable:focus-visible,
+.fullscreen-close:focus-visible {
+    outline: 2px solid #ff7777;
+    outline-offset: 3px;
+}
+
+/* =========================
    TABLET
 ========================= */
 
@@ -533,18 +951,15 @@
         max-height: calc(100dvh - 24px);
 
         padding: 16px;
-        border-radius: 15px;
-    }
 
-    .tutorial-modal-info .tutorial-modal-title {
-        margin-top: 10px !important;
+        border-radius: 15px;
     }
 
     .slide-btn {
         width: 38px;
         height: 38px;
 
-        font-size: 19px;
+        font-size: 22px;
     }
 
     .slide-btn.prev {
@@ -554,7 +969,6 @@
     .slide-btn.next {
         right: 8px;
     }
-
 }
 
 /* =========================
@@ -586,32 +1000,19 @@
         width: 34px;
         height: 34px;
 
-        font-size: 16px;
+        font-size: 19px;
     }
 
-    .slider,
-    .slider-tutorial {
-        width: 100%;
-
+    .slider {
         aspect-ratio: 16 / 9;
-        height: auto;
-
         border-radius: 8px;
-    }
-
-    .modal-image-tutorial,
-    .modal-image {
-        width: 100%;
-        height: 100%;
-
-        object-fit: contain;
     }
 
     .slide-btn {
         width: 32px;
         height: 32px;
 
-        font-size: 16px;
+        font-size: 19px;
     }
 
     .slide-btn.prev {
@@ -632,6 +1033,17 @@
         height: 7px;
     }
 
+    .tutorial-modal-tags {
+        gap: 6px;
+        margin-bottom: 10px;
+    }
+
+    .tutorial-modal-category,
+    .tutorial-modal-difficulty {
+        font-size: 11px;
+        padding: 5px 9px;
+    }
+
     .tutorial-modal-info .tutorial-modal-title {
         font-size: 17px;
         line-height: 1.4;
@@ -639,23 +1051,79 @@
         margin: 10px 0 14px !important;
     }
 
-    .tutorial-modal-info h4 {
+    .tutorial-modal-info section h4 {
         font-size: 14px;
+        margin: 17px 0 8px;
+    }
 
-        margin: 16px 0 7px !important;
+    .tutorial-modal-info section h4 i {
+        font-size: 17px;
     }
 
     .tutorial-modal-description {
-        font-size: 14px;
-        line-height: 1.6;
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+    .tutorial-mod-info {
+        font-size: 12px;
     }
 
     .inclusion-list-tutorial li,
-    .tutorial-installation-list li {
+    .tutorial-requirements-list li {
         font-size: 13px;
         line-height: 1.6;
 
         margin-bottom: 6px;
+    }
+
+    .tutorial-step-content {
+        padding: 10px 11px;
+    }
+
+    .tutorial-step-content strong {
+        font-size: 13px;
+    }
+
+    .tutorial-step-content p {
+        font-size: 12px;
+        line-height: 1.65;
+    }
+
+    .tutorial-notes-list li {
+        font-size: 12px;
+    }
+
+    .tutorial-faq-item summary {
+        padding: 12px;
+        font-size: 12px;
+    }
+
+    .tutorial-faq-item p {
+        padding: 0 12px 12px;
+        font-size: 12px;
+    }
+
+    .tutorial-credits-list span {
+        font-size: 12px;
+        padding: 7px 9px;
+    }
+
+    .tutorial-additional-info {
+        padding: 12px;
+    }
+
+    .tutorial-metadata {
+        grid-template-columns: 1fr;
+        gap: 11px;
+    }
+
+    .tutorial-metadata-item span {
+        font-size: 11px;
+    }
+
+    .tutorial-metadata-item strong {
+        font-size: 12px;
     }
 
     .watch-btn-modal {
@@ -664,9 +1132,13 @@
 
     .watch-tutorial-btn-modal {
         min-height: 42px;
-        padding: 10px 12px !important;
+        padding: 10px 12px;
 
         font-size: 13px;
+    }
+
+    .tutorial-watch-disclaimer {
+        font-size: 10px;
     }
 
     .fullscreen-tutorial {
@@ -684,6 +1156,8 @@
 
         width: 38px;
         height: 38px;
+
+        font-size: 20px;
     }
 }
 
@@ -702,6 +1176,10 @@
     }
 
     .tutorial-modal-description {
+        font-size: 12px;
+    }
+
+    .tutorial-modal-info section h4 {
         font-size: 13px;
     }
 
@@ -709,10 +1187,10 @@
         width: 28px;
         height: 28px;
 
-        font-size: 14px;
+        font-size: 17px;
     }
 
     .watch-tutorial-btn-modal {
         font-size: 12px;
     }
-}   
+}

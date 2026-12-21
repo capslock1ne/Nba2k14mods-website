@@ -1,5 +1,5 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap');
 
 /* =========================
    MODAL OVERLAY
@@ -14,101 +14,98 @@
 .court-modal {
     position: fixed;
     inset: 0;
-    width: 100%;
-    height: 100vh;
+    z-index: 9999;
+
     display: flex;
-    align-items: center !important;
-    justify-content: center !important;
-    padding: 30px;
-    z-index: 999999;
-    isolation: isolate;
+    align-items: center;
+    justify-content: center;
+
+    padding: 24px;
 }
 
-.modal-backdrop {
+.court-modal .modal-backdrop {
     position: absolute;
     inset: 0;
-    background: rgba(0, 0, 0, 0.9);
-    backdrop-filter: blur(2px);
-    z-index: 0;
+
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(6px);
 }
 
 /* =========================
-   MAIN MODAL
+   MODAL CONTAINER
 ========================= */
 
 .modal-container-court {
     position: relative;
     z-index: 1;
+
     display: flex;
     flex-direction: column;
+
     width: 100%;
-    max-width: 720px;
-    height: auto;
+    max-width: 760px;
+
     max-height: calc(100dvh - 48px);
-    padding: 10px;
-    background: #131313;
-    border: 1px solid #2a2e36;
-    border-radius: 20px;
-    align-items: center;
+    min-height: 0;
+
+    padding: 30px;
+
     overflow-x: hidden;
     overflow-y: auto;
     overscroll-behavior: contain;
+
+    background: #131313;
+    border: 1px solid #2a2e36;
+    border-radius: 20px;
+
     scrollbar-width: thin;
     scrollbar-color: #4b5563 transparent;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
-}
 
-/* Custom scrollbar */
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+}
 
 .modal-container-court::-webkit-scrollbar {
-    width: 7px;
-}
-
-.modal-container-court::-webkit-scrollbar-track {
-    background: transparent;
+    width: 6px;
 }
 
 .modal-container-court::-webkit-scrollbar-thumb {
     background: #374151;
-    border-radius: 10px;
-}
-
-.modal-container-court::-webkit-scrollbar-thumb:hover {
-    background: #ff3b3b;
+    border-radius: 20px;
 }
 
 /* =========================
    CLOSE BUTTON
 ========================= */
 
-.close-btn {
+.court-modal .close-btn {
     position: absolute;
-    top: 18px;
-    right: 18px;
-    z-index: 10;
-
-    width: 42px;
-    height: 42px;
-
-    border: none;
-    border-radius: 50%;
-
-    background: #1f2937;
-    color: white;
-
-    font-size: 22px;
-    cursor: pointer;
+    top: 15px;
+    right: 15px;
+    z-index: 20;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
+    width: 40px;
+    height: 40px;
+
+    color: #e4e4e4;
+    background: #20293c;
+
+    border: 1px solid #30394a;
+    border-radius: 50%;
+
+    font-size: 18px;
+    cursor: pointer;
+
     transition: 0.2s ease;
 }
 
-.close-btn:hover {
+.court-modal .close-btn:hover {
     background: #ff3b3b;
-    transform: scale(1.05);
+    border-color: #ff3b3b;
+    transform: scale(1.08);
 }
 
 /* =========================
@@ -116,36 +113,51 @@
 ========================= */
 
 .court-gallery {
+    position: relative;
     width: 100%;
     flex-shrink: 0;
 }
 
-.slider {
+.court-gallery .slider {
     position: relative;
-    width: 100%;
-
-    aspect-ratio: 2 / 1;
-    max-height: 380px;
-    min-height: 180px;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
+    width: 100%;
+    height: clamp(220px, 42vw, 310px);
+
+    overflow: hidden;
+
     background: #080808;
     border-radius: 12px;
-    overflow: hidden;
 }
 
+.court-image-clickable {
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
+    width: 100%;
+    height: 100%;
+
+    padding: 0;
+
+    background: transparent;
+    border: none;
+
+    cursor: zoom-in;
+}
 
 .modal-image-court {
     display: block;
-    width: 650px;
+
+    width: 100%;
     height: 100%;
-    margin-right: 50px;
-    max-height: 1100px;
-    object-fit: cover !important;
+
+    object-fit: contain;
+
     cursor: zoom-in;
     transition: transform 0.2s ease;
 }
@@ -154,300 +166,489 @@
     transform: scale(1.01);
 }
 
+.court-no-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: clamp(220px, 42vw, 310px);
+
+    color: #92929b;
+    background: #080808;
+    border-radius: 12px;
+
+    font-size: 14px;
+}
+
 /* =========================
-   SLIDER ARROWS
+   SLIDER NAVIGATION
 ========================= */
 
-.slide-btn {
+.court-modal .slide-btn {
     position: absolute;
     top: 50%;
-    transform: translateY(-50%);
-
-    width: 46px;
-    height: 46px;
-
-    border: none;
-    border-radius: 50%;
-
-    background: rgba(0, 0, 0, 0.8);
-    color: white;
-
-    font-size: 25px;
-    font-weight: bold;
+    z-index: 5;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
+    width: 44px;
+    height: 44px;
+
+    color: white;
+    background: rgba(0, 0, 0, 0.75);
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+
+    font-size: 20px;
     cursor: pointer;
-    z-index: 5;
 
-    transition: background 0.2s ease, transform 0.2s ease;
+    transform: translateY(-50%);
+    transition: 0.2s ease;
 }
 
-.slide-btn.prev {
-    left: 15px;
-    margin-left: 10px;
+.court-modal .slide-btn.prev {
+    left: 14px;
 }
 
-.slide-btn.next {
-    display: flex;
-    right: 15px !important;  
-    margin-top: -30px !important;
-    transform: translateX(-150%) !important;
+.court-modal .slide-btn.next {
+    right: 14px;
 }
 
-
-.slide-btn:hover {
-    background: rgba(255, 59, 59, 0.95);
-    transform: translateY(-50%) scale(1.08);
+.court-modal .slide-btn:hover {
+    background: #ff3b3b;
 }
-
-/* =========================
-   SLIDER INDICATORS
-========================= */
 
 .slide-indicators-court {
-    width: 100%;
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     align-items: center;
-    gap: 3px;
+    gap: 9px;
 
-    padding: 12px 0 5px;
+    margin: 16px auto 25px;
 }
 
-.indicator {
+.slide-indicators-court .indicator {
     width: 9px;
     height: 9px;
-    flex: 0 0 9px;
-
     padding: 0;
+
+    background: #777;
     border: none;
     border-radius: 50%;
 
-    background: #777;
     cursor: pointer;
-
     transition: 0.2s ease;
 }
 
-.indicator:hover {
-    background: #bbb;
-}
-
-.indicator.active {
-    background: white;
+.slide-indicators-court .indicator.active {
+    background: #ff3b3b;
     transform: scale(1.3);
 }
 
-
-.additional-info-court {
-    display: grid;
-    grid-template-columns: 80px 1fr;
-    align-items: center;
-    margin-left: -25rem !important;
-    margin-top: -12rem !important;
-    gap: 12px 15px;
-}
-
-.additional-info-court p {
-    margin: 0;
-    color: #d4d4d4;
-    font-size: 14px;
-    font-weight: 500;
-}
-
-.additional-info-court span {
-    display: inline-block;
-    width: fit-content;
-    max-width: 100%;
-    padding: 9px 15px;
-    background: rgba(129, 1, 1, 0.2);
-    border: 1px solid rgba(255, 65, 65, 0.25);
-    border-radius: 10px;
-    font-size: 13px;
-    overflow-wrap: anywhere;
-}
-
-
-
 /* =========================
-   COURT INFORMATION
+   MODAL HEADING
 ========================= */
 
 .court-modal-info {
     width: 100%;
-    padding: 25px 55px 105px;
-    display: flex;
-    flex-direction: column;
+    margin-top: 5px;
 }
 
 .court-modal-title {
-    color: #fff;
-    font-size: 20px;
-    font-weight: 700;
-    margin-bottom: 10px;
+    padding-right: 35px;
+    margin: 0 0 12px;
+
+    color: #f2f2f2;
+
+    font-size: clamp(20px, 2.5vw, 26px);
+    line-height: 1.4;
+
     overflow-wrap: anywhere;
+}
+
+.court-modal-description {
+    margin: 0 !important;
+
+    color: #b9b9c2 !important;
+
+    font-size: 14px !important;
+    line-height: 1.85 !important;
 }
 
 .court-modal-divider {
     width: 100%;
+    height: 1px;
+
+    margin: 23px 0;
+
+    background: #2a2e36;
     border: none;
-    border-top: 1px solid #263044;
-    margin-bottom: 25px;
 }
 
-.court-modal-divider-second{
-    width: 85%;
-    margin-top: -10rem;
-    border: none;
-    border-top: 1px solid #263044;
-    margin-bottom: 25px;
+/* =========================
+   DETAIL SECTIONS
+========================= */
+
+.court-info-section {
+    width: 100%;
+    margin-bottom: 27px;
 }
 
-.court-modal-info .description,
-.court-modal-info .installation {
+.court-info-section h4 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    margin: 0 0 14px;
+
     color: #ff3b3b;
-    font-size: 18px;
+
+    font-size: 16px;
     font-weight: 700;
 }
 
-.court-modal-info .description {
-    margin-bottom: 10px;
+.court-info-section h4 i {
+    font-size: 20px;
 }
 
-.court-modal-description {
-    color: #fff;
-    font-size: 0.9rem;
-    line-height: 1.4;
-    overflow-wrap: anywhere;
+.court-content-list {
+    margin: 0;
+    padding-left: 23px;
 }
 
-.court-modal-info .installation {
-    margin-top: 20px;
-}
-
-.court-installation-list {
-    margin-top: 20px;
-    padding-left: 10px;
-}
-
-.court-installation-list li {
-    color: #fff;
-    font-size: 0.9rem;
-    line-height: 1.4;
-    margin-left: 10px;
-    margin-bottom: 10px;
-    overflow-wrap: anywhere;
-}
-
-
-
-.requirements-court{
-    margin-top: 10px;
-    font-size: 15px;
-}
-
-.requirements-court .req-list-court{
-    margin: 15px 0 0 !important;
-    padding-left: 5px;
-}
-
-.requirements-court .req-list-court  li{
-     margin-bottom: 10px;
-    margin-left: 15px;
-    color: #e5e7eb;
-    font-size: 14px;
-    line-height: 1.6;
-    overflow-wrap: anywhere;
-}
-
-.inclusion-court{
-    font-size: 15px;
-    margin-top: 10px;
-}
-
-.inclusion-court h4, .requirements-court h4 {
-    margin-top: 1rem;
-    color: #ff3b3b;
-}
-
-.inclusion-court .inclusion-list-court{
-    margin: 15px 0 0;
-    padding-left: 22px;
-}
-
-.inclusion-court .inclusion-list-court li{
+.court-content-list li {
     margin-bottom: 10px;
     padding-left: 3px;
+
     color: #e5e7eb;
+
     font-size: 14px;
-    line-height: 1.6;
+    line-height: 1.7;
+
     overflow-wrap: anywhere;
 }
 
-
-.court-download-btn-modal{
-    display: block;
-    width: 90%;
-    max-width: none;
-    height: 40px;
-    padding: 8px 12px;
-    margin-top: 15rem;
-    transform: translateY(-200%);
-    border: 2px solid #ff3b3b;
-    background-color: #ff3b3b;
-    border-radius: 10px;
-    color: #fff;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    font-size: 11px;
-    font-weight: 700;
-    text-align: center;
+.court-content-list li:last-child {
+    margin-bottom: 0;
 }
 
+/* =========================
+   INSTALLATION GUIDE
+========================= */
 
-.court-download-btn-modal:hover{
-    background: #5f0000;
-    color: whitesmoke;
+.court-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+.court-steps li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    margin: 0;
+    padding: 0;
+
+    color: #d8d8df;
+
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.court-steps li::before {
+    content: counter(court-step);
+
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+
+    width: 27px;
+    height: 27px;
+
+    color: white;
+    background: rgba(255, 59, 59, 0.17);
+
+    border: 1px solid rgba(255, 59, 59, 0.4);
+    border-radius: 50%;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.court-steps {
+    counter-reset: court-step;
+}
+
+.court-steps li {
+    counter-increment: court-step;
+}
+
+/* =========================
+   COMPATIBILITY / DETAILS
+========================= */
+
+.court-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.court-detail-grid > div,
+.court-metadata > div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+
+    padding: 14px;
+
+    background: #1a1a1d;
+    border: 1px solid #303036;
+    border-radius: 9px;
+}
+
+.court-detail-label {
+    color: #92929b;
+    font-size: 12px;
+}
+
+.court-detail-value {
+    color: #e5e7eb;
+    font-size: 13px;
+    font-weight: 500;
+
+    overflow-wrap: anywhere;
+}
+
+/* =========================
+   IMPORTANT NOTES
+========================= */
+
+.court-notes {
+    padding: 17px;
+
+    background: rgba(255, 166, 0, 0.05);
+    border: 1px solid rgba(255, 166, 0, 0.2);
+    border-radius: 10px;
+}
+
+.court-notes h4 {
+    color: #ffbd59;
+}
+
+.court-notes .court-content-list {
+    padding-left: 20px;
+}
+
+.court-notes .court-content-list li {
+    color: #d6d0c6;
+}
+
+/* =========================
+   FAQ
+========================= */
+
+.court-faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.court-faq-item {
+    overflow: hidden;
+
+    background: #1a1a1d;
+    border: 1px solid #303036;
+    border-radius: 9px;
+}
+
+.court-faq-item summary {
+    position: relative;
+
+    padding: 15px 40px 15px 15px;
+
+    color: #e5e7eb;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    cursor: pointer;
+    list-style: none;
+}
+
+.court-faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.court-faq-item summary::after {
+    content: "+";
+
+    position: absolute;
+    right: 15px;
+    top: 50%;
+
+    color: #ff3b3b;
+    font-size: 20px;
+
+    transform: translateY(-50%);
+}
+
+.court-faq-item[open] summary::after {
+    content: "−";
+}
+
+.court-faq-item p {
+    margin: 0;
+    padding: 0 15px 16px;
+
+    color: #aaaab3;
+
+    font-size: 13px;
+    line-height: 1.7;
 }
 
 /* =========================
    CREDITS
 ========================= */
 
-.court-button-credits {
-    position: absolute;
-    right: 48px;
-    bottom: 65px;
-    margin-right: 20rem !important;
+.court-credits-list {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: flex-end;
-    top: 140%;
-    flex-wrap: wrap;
-    gap: 10px;
-    max-width: calc(100% - 80px);
+    gap: 12px;
 }
 
-.court-button-credits p {
-    margin: 0;
-    color: #fff;
-    font-size: 15px;
+.court-credits-list > div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    padding: 13px 15px;
+
+    background: #1a1a1d;
+    border: 1px solid #303036;
+    border-radius: 8px;
+}
+
+.court-credits-list span {
+    color: #92929b;
+    font-size: 12px;
+}
+
+.court-credits-list strong {
+    color: #e5e7eb;
+    font-size: 13px;
     font-weight: 500;
+
+    overflow-wrap: anywhere;
 }
 
-.court-button-credits button {
-    padding: 10px 15px;
-    transform: translateY(25%);
-    border: 2px solid rgba(255, 65, 65, 0.2);
-    border-radius: 12px;
+/* =========================
+   FILE INFORMATION
+========================= */
+
+.court-metadata {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+}
+
+.court-metadata .court-detail-label {
+    color: #92929b;
+    font-size: 12px;
+}
+
+.court-metadata .court-detail-value {
+    display: inline-block;
+
+    width: fit-content;
+    max-width: 100%;
+
+    padding: 9px 13px;
+
+    color: #e5e7eb;
     background: rgba(129, 1, 1, 0.2);
-    color: #cbd5e1;
-    font-size: 0.8rem;
+
+    border: 1px solid rgba(255, 65, 65, 0.25);
+    border-radius: 8px;
+
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+/* =========================
+   DOWNLOAD SECTION
+========================= */
+
+.court-download-section {
+    padding: 18px;
+
+    background: rgba(255, 59, 59, 0.045);
+    border: 1px solid rgba(255, 59, 59, 0.2);
+    border-radius: 11px;
+}
+
+.court-download-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.court-download-btn-modal {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    width: 100%;
+    min-height: 46px;
+
+    padding: 12px 15px;
+
+    color: white;
+    background: #ff3b3b;
+
+    border: 1px solid #ff3b3b;
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+
+    overflow-wrap: anywhere;
+    transition: 0.25s ease;
+}
+
+.court-download-btn-modal:hover {
+    color: white;
+    background: #8f1010;
+    border-color: #a91616;
+}
+
+.court-download-btn-modal i {
+    flex-shrink: 0;
+    font-size: 18px;
+}
+
+.court-no-download {
+    margin: 13px 0 0 !important;
+
+    color: #92929b !important;
+
+    font-size: 11px !important;
+    line-height: 1.7 !important;
 }
 
 /* =========================
@@ -457,20 +658,17 @@
 .fullscreen-court {
     position: fixed;
     inset: 0;
-
-    width: 100%;
-    height: 100vh;
-    height: 100dvh;
-
-    padding: 25px;
-
-    background: rgba(0, 0, 0, 0.96);
+    z-index: 100000;
 
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
 
-    z-index: 99999999;
+    width: 100vw;
+    height: 100dvh;
+    padding: 30px;
+
+    background: rgba(0, 0, 0, 0.97);
     cursor: zoom-out;
 }
 
@@ -478,290 +676,227 @@
     display: block;
 
     max-width: 95vw;
-    max-height: 92vh;
+    max-height: 92dvh;
 
     width: auto;
     height: auto;
 
     object-fit: contain;
-    border-radius: 8px;
 
+    border-radius: 8px;
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+
     cursor: default;
 }
 
-.fullscreen-close {
+.court-modal .fullscreen-close {
     position: absolute;
-    top: 25px;
-    right: 30px;
+    top: 22px;
+    right: 25px;
+    z-index: 10;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
     width: 45px;
     height: 45px;
 
+    color: white;
+    background: #111827;
+
     border: 1px solid #263044;
     border-radius: 50%;
 
-    background: #111827;
-    color: white;
-
     font-size: 20px;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
     cursor: pointer;
     transition: 0.2s ease;
 }
 
-.fullscreen-close:hover {
+.court-modal .fullscreen-close:hover {
     background: #ff3b3b;
     border-color: #ff3b3b;
-    transform: scale(1.05);
 }
 
 /* =========================
    TABLETS
 ========================= */
 
-@media (max-width: 768px) {
+@media screen and (max-width: 768px) {
     .court-modal {
-        padding: 15px;
+        padding: 16px;
     }
 
     .modal-container-court {
-        max-height: calc(100dvh - 30px);
+        max-height: calc(100dvh - 32px);
         padding: 22px;
         border-radius: 16px;
     }
 
-    .slider {
-        aspect-ratio: 16 / 9;
-        min-height: 170px;
-    }
-
-    .court-modal-info {
-        padding: 25px 20px 110px;
-    }
-
-    .court-button-credits {
-        right: 25px;
-        bottom: 45px;
-        max-width: calc(100% - 50px);
+    .court-gallery .slider {
+        height: clamp(210px, 45vw, 320px);
     }
 }
 
 /* =========================
-   MOBILE PHONES
+   MOBILE
 ========================= */
 
-@media (max-width: 480px) {
-    .court-modal {
-        padding: 18px;
-    }
-
-    .modal-container-court {
-        width: 100%;
-        max-height: calc(100dvh - 16px);
-        padding: 12px;
-        border-radius: 14px;
-    }
-
-    .modal-image-court{
-        height: 100%;
-        width: auto !important;
-        margin-right: 5rem;
-        
-    }
-
-    .court-download-btn-modal{
-        transform: translateY(20%) !important;
-        margin-left: 1rem !important;
-    }
-
-    .court-modal-divider-second{
-        width: 90% !important;
-        margin-top: -5rem !important;
-        
-
-    }
-
-     .additional-info-court {
-        display: grid !important;
-        grid-template-columns: 285px minmax(0, 1fr);
-        align-items: center;
-        gap: 12px 10px;
-        width: 100%;
-        margin: -12rem 22rem 0 0 !important;
-        padding: 0;
-    }
-
-    .additional-info-court p {
-        margin-left: 12rem;
-        font-size: 13px;
-        white-space: nowrap;
-    }
-
-    .additional-info-court span {
-        display: inline-block;
-        width: fit-content;
-        max-width: 100%;
-
-        padding: 9px 12px !important;
-
-        background: rgba(129, 1, 1, 0.2);
-        border: 1px solid rgba(255, 65, 65, 0.25);
-        border-radius: 10px;
-
-        font-size: 13px;
-        white-space: normal;
-        overflow-wrap: break-word;
-        word-break: normal;
-    }
-
-
-
-    .close-btn {
-        top: 10px;
-        right: 10px;
-        width: 34px;
-        height: 34px;
-        font-size: 18px;
-    }
-
-    .slider {
-        aspect-ratio: 4 / 3;
-        min-height: 150px;
-        max-height: 260px;
-        border-radius: 9px;
-    }
-
-    .slide-btn {
-        width: 34px;
-        height: 34px;
-        font-size: 19px;
-    }
-    .court-button-credits{
-        margin-left: 2rem !important;
-    }
-
-
-    .slide-btn.next{
-        left: 30% !important;
-        top: 50%  !important;
-      
-    }
- 
-    .slide-btn.prev {
-        left: -6% !important;
-
-        
-    }
-
-  
-
-    .slide-indicators-court {
-        gap: 2px;
-        padding: 10px 0;
-    }
-
-    .indicator {
-        width: 7px;
-        height: 7px;
-        flex-basis: 7px;
-        margin: 2px;
-    }
-
-    .court-modal-info {
-        padding: 18px 8px 20px;
-    }
-
-    .court-modal-title {
-        font-size: 19px;
-    }
-
-    .court-modal-divider {
-        margin-bottom: 18px;
-    }
-
-    .court-modal-info .description,
-    .court-modal-info .installation {
-        font-size: 16px;
-    }
-
-    .court-modal-description,
-    .court-installation-list li {
-        font-size: 0.85rem;
-        line-height: 1.5;
-    }
-
-    .court-installation-list {
-        padding-left: 5px;
-    }
-
-    .court-button-credits {
-        position: static;
-        max-width: 100%;
-        justify-content: flex-start;
-        margin: 0 8px 15px;
-        gap: 8px;
-    }
-
-    .court-button-credits p {
-        width: 100%;
-        font-size: 14px;
-    }
-
-    .court-button-credits button {
-        padding: 8px 12px;
-        font-size: 0.75rem;
-    }
-
-    .court-watch-btn {
-        font-size: 14px;
-        padding: 11px 20px;
-    }
-
-    .fullscreen-court {
-        padding: 12px;
-    }
-
-    .fullscreen-close {
-        top: 12px;
-        right: 12px;
-        width: 38px;
-        height: 38px;
-    }
-}
-
-/* =========================
-   VERY SHORT SCREENS
-========================= */
-
-@media (max-height: 600px) and (min-width: 481px) {
+@media screen and (max-width: 550px) {
     .court-modal {
         padding: 10px;
     }
 
     .modal-container-court {
         max-height: calc(100dvh - 20px);
-        padding: 18px;
+        padding: 18px 15px;
+        border-radius: 14px;
     }
 
-    .slider {
-        aspect-ratio: 2 / 1;
-        max-height: 230px;
-        min-height: 140px;
+    .court-modal .close-btn {
+        top: 10px;
+        right: 10px;
+
+        width: 35px;
+        height: 35px;
+
+        font-size: 16px;
     }
 
-    .court-modal-info {
-        padding-bottom: 25px;
+    .court-gallery .slider,
+    .court-no-image {
+        height: clamp(190px, 58vw, 270px);
+        margin-top: 25px;
+        border-radius: 9px;
     }
 
-    .court-button-credits {
-        position: static;
+    .court-modal .slide-btn {
+        width: 36px;
+        height: 36px;
+        font-size: 16px;
+    }
+
+    .court-modal .slide-btn.prev {
+        left: 8px;
+    }
+
+    .court-modal .slide-btn.next {
+        right: 8px;
+        margin-right: 1rem !important;
+        margin-top: -0.8rem !important;
+    }
+
+    .slide-indicators-court {
+        gap: 8px;
+        margin: 14px auto 20px;
+    }
+
+    .court-modal-title {
+        font-size: 19px;
+    }
+
+    .court-modal-description {
+        font-size: 13px !important;
+    }
+
+    .court-info-section h4 {
+        font-size: 14px;
+    }
+
+    .court-content-list li,
+    .court-steps li {
+        font-size: 13px;
+    }
+
+    .court-detail-grid,
+    .court-metadata {
+        grid-template-columns: 1fr;
+    }
+
+    .court-metadata .court-detail-value {
+        font-size: 11px;
+    }
+
+    .court-download-btn-modal {
+        font-size: 12px;
+    }
+
+    .fullscreen-court {
+        padding: 15px;
+    }
+
+    .fullscreen-court-image {
         max-width: 100%;
-        margin: 0 55px 20px;
-        justify-content: flex-end;
+        max-height: 85dvh;
+    }
+
+    .court-modal .fullscreen-close {
+        top: 12px;
+        right: 12px;
+
+        width: 38px;
+        height: 38px;
+    }
+}
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media screen and (max-width: 360px) {
+    .court-modal {
+        padding: 6px;
+    }
+
+    .modal-container-court {
+        max-height: calc(100dvh - 12px);
+        padding: 14px 11px;
+    }
+
+    .court-gallery .slider,
+    .court-no-image {
+        height: 190px;
+    }
+
+    .court-modal-title {
+        font-size: 17px;
+    }
+
+    .court-content-list li,
+    .court-steps li {
+        font-size: 12px;
+    }
+
+    .court-modal .slide-btn {
+        width: 32px;
+        height: 32px;
+        font-size: 14px;
+    }
+}
+
+/* =========================
+   SHORT VIEWPORTS
+========================= */
+
+@media screen and (max-height: 600px) {
+    .modal-container-court {
+        max-height: calc(100dvh - 24px);
+    }
+
+    .court-gallery .slider {
+        height: 200px;
+    }
+}
+
+/* =========================
+   ACCESSIBILITY
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .court-modal *,
+    .court-modal *::before,
+    .court-modal *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
     }
 }

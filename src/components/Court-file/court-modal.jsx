@@ -8,6 +8,12 @@ const Courtmodal = ({ court, closeModal }) => {
     const [fullscreenImage, setFullscreenImage] = useState(null);
 
     const slides = court?.slides || [];
+    const downloadFiles = Array.isArray(court?.downloadUrl)
+        ? court.downloadUrl
+        : [];
+
+    const features = court?.features ||
+        (court?.inclusion ? [court.inclusion] : []);
 
     useEffect(() => {
         setCurrentSlide(0);
@@ -62,14 +68,20 @@ const Courtmodal = ({ court, closeModal }) => {
     if (!court) return null;
 
     const nextSlide = () => {
-        setCurrentSlide((prev) => (prev + 1) % slides.length);
+        if (slides.length > 1) {
+            setCurrentSlide((prev) => (prev + 1) % slides.length);
+        }
     };
 
     const previousSlide = () => {
-        setCurrentSlide(
-            (prev) => (prev - 1 + slides.length) % slides.length
-        );
+        if (slides.length > 1) {
+            setCurrentSlide(
+                (prev) => (prev - 1 + slides.length) % slides.length
+            );
+        }
     };
+
+    const hasCredits = court.author || court.credits || court.creditsTwo;
 
     return createPortal(
         <div className="court-modal">
@@ -78,16 +90,16 @@ const Courtmodal = ({ court, closeModal }) => {
             <div
                 className="modal-backdrop"
                 onClick={closeModal}
+                aria-hidden="true"
             />
 
-            {/* MODAL */}
+            {/* MAIN MODAL */}
             <div
                 className="modal-container-court"
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="court-modal-title"
             >
-
                 <button
                     type="button"
                     className="close-btn"
@@ -97,36 +109,24 @@ const Courtmodal = ({ court, closeModal }) => {
                     ✕
                 </button>
 
-                {/* IMAGE SLIDER */}
-                {slides.length > 0 && (
+                {/* IMAGE GALLERY */}
+                {slides.length > 0 ? (
                     <div className="court-gallery">
-
                         <div className="slider">
-
-                            <div
+                            <button
+                                type="button"
                                 className="court-image-clickable"
                                 onClick={() =>
                                     setFullscreenImage(slides[currentSlide])
                                 }
-                                role="button"
-                                tabIndex={0}
                                 aria-label="View image fullscreen"
-                                onKeyDown={(event) => {
-                                    if (
-                                        event.key === "Enter" ||
-                                        event.key === " "
-                                    ) {
-                                        event.preventDefault();
-                                        setFullscreenImage(slides[currentSlide]);
-                                    }
-                                }}
                             >
                                 <img
                                     className="modal-image-court"
                                     src={slides[currentSlide]}
-                                    alt={`${court.title} court ${currentSlide + 1}`}
+                                    alt={`${court.title} preview ${currentSlide + 1}`}
                                 />
-                            </div>
+                            </button>
 
                             {slides.length > 1 && (
                                 <>
@@ -149,10 +149,8 @@ const Courtmodal = ({ court, closeModal }) => {
                                     </button>
                                 </>
                             )}
-
                         </div>
 
-                        {/* INDICATORS */}
                         {slides.length > 1 && (
                             <div className="slide-indicators-court">
                                 {slides.map((_, index) => (
@@ -166,11 +164,19 @@ const Courtmodal = ({ court, closeModal }) => {
                                         }
                                         onClick={() => setCurrentSlide(index)}
                                         aria-label={`Go to image ${index + 1}`}
+                                        aria-current={
+                                            currentSlide === index
+                                                ? "true"
+                                                : undefined
+                                        }
                                     />
                                 ))}
                             </div>
                         )}
-
+                    </div>
+                ) : (
+                    <div className="court-no-image">
+                        No preview images available for this court.
                     </div>
                 )}
 
@@ -186,104 +192,190 @@ const Courtmodal = ({ court, closeModal }) => {
 
                     <hr className="court-modal-divider" />
 
-                    <h4 className="description">
-                        Description
-                    </h4>
+                    {/* DESCRIPTION */}
+                    {(court.descriptionModal || court.description) && (
+                        <section className="court-info-section">
+                            <h4>Description</h4>
+                            <p className="court-modal-description">
+                                {court.descriptionModal || court.description}
+                            </p>
+                        </section>
+                    )}
 
-                    <p className="court-modal-description">
-                        {court.descriptionModal}
-                    </p>
+                    {/* FEATURES */}
+                    {features.length > 0 && (
+                        <section className="court-info-section">
+                            <h4>What's Included?</h4>
 
-                    <div className="inclusion-court">
-
-                         <h4>  What's Included? </h4>
-
-                            <ul className="inclusion-list-court">
-                                <li> Updated all team courts </li>
-                                <li>{court.inclusion}</li>                             
-                                
+                            <ul className="court-content-list">
+                                {features.map((feature, index) => (
+                                    <li key={index}>{feature}</li>
+                                ))}
                             </ul>
+                        </section>
+                    )}
 
+                    {/* COMPATIBILITY */}
+                    {court.compatibility && (
+                        <section className="court-info-section">
+                            <h4>Compatibility</h4>
 
+                            <div className="court-detail-grid">
+                                {Object.entries(court.compatibility)
+                                    .filter(([, value]) =>
+                                        value &&
+                                        value !== "Not yet specified"
+                                    )
+                                    .map(([key, value]) => (
+                                        <React.Fragment key={key}>
+                                            <span className="court-detail-label">
+                                                {key.charAt(0).toUpperCase() +
+                                                    key.slice(1)}
+                                            </span>
+                                            <span className="court-detail-value">
+                                                {value}
+                                            </span>
+                                        </React.Fragment>
+                                    ))}
+                            </div>
+                        </section>
+                    )}
 
-                        </div>
-                        
-                        <div className="requirements-court">
-                            <h4>
-                                Requirements:
-                            </h4>
+                    {/* REQUIREMENTS */}
+                    {court.requirements?.length > 0 && (
+                        <section className="court-info-section">
+                            <h4>Requirements</h4>
 
-                            <ul className="req-list-court">
-                                <li>
-                                    NBA 2K14 PC installation
-                                </li>
-                                <li>
-                                    Backup of original game files
-                                </li>
-
+                            <ul className="court-content-list">
+                                {court.requirements.map((item, index) => (
+                                    <li key={index}>{item}</li>
+                                ))}
                             </ul>
-                        </div>
+                        </section>
+                    )}
 
-                    <h4 className="installation">
-                        Installation Guide:
-                    </h4>
+                    {/* INSTALLATION */}
+                    {court.installation?.length > 0 && (
+                        <section className="court-info-section">
+                            <h4>Installation Guide</h4>
 
-                    <ul className="court-installation-list">
-                         <li>
-                                Download and extract the ZIP file.
-                            </li>
+                            <ol className="court-content-list court-steps">
+                                {court.installation.map((step, index) => (
+                                    <li key={index}>{step}</li>
+                                ))}
+                            </ol>
+                        </section>
+                    )}
 
-                            <li>
-                                Back up your original roster files.
-                            </li>
+                    {/* IMPORTANT NOTES */}
+                    {court.importantNotes?.length > 0 && (
+                        <section className="court-info-section court-notes">
+                            <h4>Important Notes</h4>
 
-                            <li>
-                                Follow the included installation instructions.
-                            </li>
+                            <ul className="court-content-list">
+                                {court.importantNotes.map((note, index) => (
+                                    <li key={index}>{note}</li>
+                                ))}
+                            </ul>
+                        </section>
+                    )}
 
-                            <li>
-                                Launch NBA 2K14 and check the roster.
-                            </li>
-                    </ul>
-                    
+                    {/* FAQ */}
+                    {court.faqs?.length > 0 && (
+                        <section className="court-info-section">
+                            <h4>Frequently Asked Questions</h4>
 
-                    
+                            <div className="court-faq-list">
+                                {court.faqs.map((faq, index) => (
+                                    <details
+                                        className="court-faq-item"
+                                        key={index}
+                                    >
+                                        <summary>{faq.question}</summary>
+                                        <p>{faq.answer}</p>
+                                    </details>
+                                ))}
+                            </div>
+                        </section>
+                    )}
+
+                    {/* CREDITS */}
+                    {hasCredits && (
+                        <section className="court-info-section">
+                            <h4>Credits</h4>
+
+                            <div className="court-credits-list">
+                                {court.author && (
+                                    <p>
+                                        <strong>Uploader:</strong> {court.author}
+                                    </p>
+                                )}
+
+                                {court.credits && (
+                                    <p>
+                                        <strong>Creator:</strong> {court.credits}
+                                    </p>
+                                )}
+
+                                {court.creditsTwo && (
+                                    <p>
+                                        <strong>Additional Credits:</strong>{" "}
+                                        {court.creditsTwo}
+                                    </p>
+                                )}
+                            </div>
+                        </section>
+                    )}
+
+                    {/* DOWNLOADS */}
+                    <section className="court-download-section">
+                        <h4>Download Court Mod</h4>
+
+                        {downloadFiles.length > 0 ? (
+                            <div className="court-download-list">
+                                {downloadFiles.map((file, index) => (
+                                    <a
+                                        key={index}
+                                        className="court-download-btn-modal"
+                                        href={file.url}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                    >
+                                        {file.name || `Download File ${index + 1}`}
+                                    </a>
+                                ))}
+                            </div>
+                        ) : (
+                            <p className="court-no-download">
+                                No download link is currently available.
+                            </p>
+                        )}
+                    </section>
+
+                    {/* MOD METADATA */}
+                    <hr className="court-modal-divider" />
+
+                    <section className="court-metadata">
+                        {[
+                            ["Version", court.version],
+                            ["Category", court.category],
+                            ["File Format", court.fileFormat],
+                            ["Release Date", court.date],
+                        ]
+                            .filter(([, value]) => value)
+                            .map(([label, value]) => (
+                                <React.Fragment key={label}>
+                                    <span className="court-detail-label">
+                                        {label}
+                                    </span>
+                                    <span className="court-detail-value">
+                                        {value}
+                                    </span>
+                                </React.Fragment>
+                            ))}
+                    </section>
+
                 </div>
-                
-                <button
-                          className="court-download-btn-modal"
-                                    onClick={() => {
-                                        court.downloadUrl?.forEach((file) => {
-                                            window.open(
-                                                file.url,
-                                                "_blank",
-                                                "noopener,noreferrer"
-                                            );
-                                        });
-                                    }}
-                                    disabled={!court.downloadUrl?.length}
-                                >
-                                    Download 
-                                </button>
-
-                
-
-                <hr className="court-modal-divider-second" />
-
-               
-
-                 <div className="additional-info-court">
-
-                         <p>Version:</p> 
-                         <span>{court.version}</span>
-
-                         <p>Category:</p> 
-                         <span>{court.category}</span>
-
-                         <p>File Format:</p> 
-                         <span>{court.fileFormat}</span>
-                    </div>
-
             </div>
 
             {/* FULLSCREEN IMAGE */}
@@ -304,7 +396,7 @@ const Courtmodal = ({ court, closeModal }) => {
 
                         <img
                             src={fullscreenImage}
-                            alt={`${court.title} fullscreen`}
+                            alt={`${court.title} fullscreen preview`}
                             className="fullscreen-court-image"
                             onClick={(event) => event.stopPropagation()}
                         />
@@ -312,7 +404,6 @@ const Courtmodal = ({ court, closeModal }) => {
                     document.body
                 )
             )}
-
         </div>,
         document.body
     );

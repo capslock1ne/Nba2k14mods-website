@@ -81,7 +81,7 @@ const ScoreBoardModal = ({ scoreboard, closeModal }) => {
                 onClick={closeModal}
             />
 
-            {/* MODAL CONTENT */}
+            {/* MODAL CONTAINER */}
             <div
                 className="modal-container-scoreboard"
                 role="dialog"
@@ -99,11 +99,11 @@ const ScoreBoardModal = ({ scoreboard, closeModal }) => {
                     ✕
                 </button>
 
-                {/* IMAGE SLIDER */}
+                {/* IMAGE GALLERY */}
                 {slides.length > 0 && (
                     <div className="scoreboard-gallery">
 
-                        <div className="slider">
+                        <div className="slider-scoreboard">
 
                             <div
                                 className="scoreboard-image-clickable"
@@ -126,7 +126,7 @@ const ScoreBoardModal = ({ scoreboard, closeModal }) => {
                                 <img
                                     className="modal-image-scoreboard"
                                     src={slides[currentSlide]}
-                                    alt={`${scoreboard.title} scoreboard ${currentSlide + 1}`}
+                                    alt={`${scoreboard.title} preview ${currentSlide + 1}`}
                                 />
                             </div>
 
@@ -154,9 +154,9 @@ const ScoreBoardModal = ({ scoreboard, closeModal }) => {
 
                         </div>
 
-                        {/* SLIDER INDICATORS */}
+                        {/* IMAGE INDICATORS */}
                         {slides.length > 1 && (
-                            <div className="slide-indicators-court">
+                            <div className="scoreboard-slide-indicators">
                                 {slides.map((slide, index) => (
                                     <button
                                         type="button"
@@ -181,8 +181,12 @@ const ScoreBoardModal = ({ scoreboard, closeModal }) => {
                     </div>
                 )}
 
-                {/* SCOREBOARD DETAILS */}
+                {/* SCOREBOARD INFORMATION */}
                 <div className="scoreboard-modal-info">
+
+                    <span className="scoreboard-modal-category">
+                        {scoreboard.category}
+                    </span>
 
                     <h2
                         className="scoreboard-modal-title"
@@ -193,107 +197,162 @@ const ScoreBoardModal = ({ scoreboard, closeModal }) => {
 
                     <hr className="scoreboard-modal-divider" />
 
-                    <h4 className="modal-description">
-                        Description
-                    </h4>
+                    {/* DESCRIPTION */}
+                    <section className="scoreboard-detail-section">
+                        <h4>Description</h4>
 
-                    <p className="scoreboard-modal-description">
-                        {scoreboard.descriptionModal}
-                    </p>
+                        <p className="scoreboard-modal-description">
+                            {scoreboard.descriptionModal || scoreboard.description}
+                        </p>
+                    </section>
 
-                    <div className="inclusion-scoreboard">
+                    {/* WHAT'S INCLUDED */}
+                    <section className="scoreboard-detail-section">
+                        <h4>What's Included?</h4>
 
-                         <h4 >  What's Included? </h4>
-
-                            <ul className="inclusion-list">
-                                <li>Custom NBA scoreboard design</li>
-                                <li>Updated team logos and branding</li>
-                                <li>Custom score and game clock interface</li>
-                                <li>Team foul and timeout indicators</li>
-                                <li>High-quality scoreboard textures</li>
-                                <li>Compatible NBA 2K14 scoreboard files</li>
-                            </ul>
-
-                        </div>
-                        
-                        <div className="requirements">
-                            <h4>
-                                Requirements:
-                            </h4>
-
-                            <ul className="req-list">
-                                <li>
-                                    NBA 2K14 PC installation
-                                </li>
-                                <li>
-                                    Backup of original game files
-                                </li>
-
-                            </ul>
-                        </div>
-
-                        <h4 className="installation">
-                            Installation Guide:
-                        </h4>
-
-                        <ul className="roster-installation-list">
-                            <li>
-                                Download and extract the ZIP file.
-                            </li>
-
-                            <li>
-                                Back up your original roster files.
-                            </li>
-
-                            <li>
-                                Follow the included installation instructions.
-                            </li>
-
-                            <li>
-                                Launch NBA 2K14 and check the roster.
-                            </li>
+                        <ul className="scoreboard-content-list">
+                            <li>Custom NBA scoreboard designs</li>
+                            <li>Updated graphics for the in-game scoreboard</li>
+                            <li>Shot clock graphics and interface elements</li>
+                            <li>Additional HUD design elements</li>
+                            <li>Scoreboard textures for NBA 2K14</li>
                         </ul>
+                    </section>
 
-                       
+                    {/* REQUIREMENTS */}
+                    <section className="scoreboard-detail-section">
+                        <h4>Requirements</h4>
 
-                        <button
-                       className="scoreboard-download-btn-modal"
-                                    onClick={() => {
-                                        scoreboard.downloadUrl?.forEach((file) => {
-                                            window.open(
-                                                file.url,
-                                                "_blank",
-                                                "noopener,noreferrer"
-                                            );
-                                        });
-                                    }}
-                                    disabled={!scoreboard.downloadUrl?.length}
-                                >
-                                    Download 
-                                </button>
-                <hr className="scoreboard-modal-divider-second"  />
+                        <ul className="scoreboard-content-list">
+                            <li>NBA 2K14 PC installation</li>
+                            <li>Backup of your original game files</li>
+                        </ul>
+                    </section>
 
-                    </div>
+                    {/* INSTALLATION GUIDE */}
+                    <section className="scoreboard-detail-section">
+                        <h4>Installation Guide</h4>
 
-                
+                        <ol className="scoreboard-installation-list">
+                            <li>
+                                Download the scoreboard pack.
+                            </li>
 
-        
-                
-                    <div className="additional-info-scoreboard">
+                            <li>
+                                Extract the downloaded RAR archive using an
+                                archive extraction tool.
+                            </li>
 
-                         <p>Version:</p> 
-                         <span>{scoreboard.version}</span>
+                            <li>
+                                Back up your original game files before
+                                replacing anything.
+                            </li>
 
-                         <p>Category:</p> 
-                         <span>{scoreboard.category}</span>
+                            <li>
+                                Follow the installation instructions included
+                                with the downloaded pack.
+                            </li>
 
-                         <p>File Format:</p> 
-                         <span>{scoreboard.fileFormat}</span>
-                    </div>
+                            <li>
+                                Launch NBA 2K14 and check the scoreboard
+                                in-game.
+                            </li>
+                        </ol>
+                    </section>
+
+                    {/* CREDITS */}
+                    <section className="scoreboard-detail-section">
+                        <h4>Credits</h4>
+
+                        <div className="scoreboard-credits">
+                            {scoreboard.credits && (
+                                <div className="scoreboard-credit-item">
+                                    <span>Scoreboard Creator</span>
+                                    <strong>{scoreboard.credits}</strong>
+                                </div>
+                            )}
+
+                            {scoreboard.creditsTwo && (
+                                <div className="scoreboard-credit-item">
+                                    <span>Contributor</span>
+                                    <strong>{scoreboard.creditsTwo}</strong>
+                                </div>
+                            )}
+
+                            {scoreboard.author && (
+                                <div className="scoreboard-credit-item">
+                                    <span>Uploader</span>
+                                    <strong>{scoreboard.author}</strong>
+                                </div>
+                            )}
+                        </div>
+                    </section>
+
+                    {/* FILE INFORMATION */}
+                    <section className="scoreboard-detail-section">
+                        <h4>File Information</h4>
+
+                        <div className="scoreboard-metadata">
+
+                            <div className="scoreboard-metadata-item">
+                                <span>Version</span>
+                                <strong>{scoreboard.version || "Not specified"}</strong>
+                            </div>
+
+                            <div className="scoreboard-metadata-item">
+                                <span>Category</span>
+                                <strong>{scoreboard.category || "Scoreboard"}</strong>
+                            </div>
+
+                            <div className="scoreboard-metadata-item">
+                                <span>File Format</span>
+                                <strong>{scoreboard.fileFormat || "Not specified"}</strong>
+                            </div>
+
+                            <div className="scoreboard-metadata-item">
+                                <span>Date Added</span>
+                                <strong>{scoreboard.date || "Not specified"}</strong>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    {/* DOWNLOAD SECTION */}
+                    <section className="scoreboard-download-section">
+                        <h4>Download Mod</h4>
+
+                        {scoreboard.downloadUrl?.length > 0 ? (
+                            <div className="scoreboard-download-list">
+                                {scoreboard.downloadUrl.map((file, index) => (
+                                    <a
+                                        key={`${file.url}-${index}`}
+                                        href={file.url}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="scoreboard-download-btn-modal"
+                                    >
+                                        <i className="bi bi-download" />
+                                        {file.name || `Download File ${index + 1}`}
+                                    </a>
+                                ))}
+                            </div>
+                        ) : (
+                            <p className="scoreboard-no-download">
+                                Download link is currently unavailable.
+                            </p>
+                        )}
+
+                        <p className="scoreboard-download-disclaimer">
+                            Please follow the included installation instructions
+                            and back up your original game files before installing.
+                        </p>
+                    </section>
+
+                </div>
 
             </div>
 
-            {/* FULLSCREEN IMAGE PORTAL */}
+            {/* FULLSCREEN IMAGE */}
             {fullscreenImage && createPortal(
                 <div
                     className="fullscreen-scoreboard"
@@ -310,7 +369,7 @@ const ScoreBoardModal = ({ scoreboard, closeModal }) => {
 
                     <img
                         src={fullscreenImage}
-                        alt="Full-size scoreboard"
+                        alt="Full-size scoreboard preview"
                         className="fullscreen-scoreboard-image"
                         onClick={(event) => event.stopPropagation()}
                     />

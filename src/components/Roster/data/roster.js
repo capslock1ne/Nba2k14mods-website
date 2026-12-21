@@ -71,7 +71,7 @@ const rosterData = [
       "Extract the ZIP archive using a file extraction utility.",
       "Read any included installation instructions.",
       "Back up your existing roster and save files before replacing anything.",
-      "Copy the files to the locations specified in the included instructions.",
+      "Copy the files to the Main directory files of your Nba 2K14 folder.",
       "Launch NBA 2K14 and check whether the roster loads correctly.",
     ],
 

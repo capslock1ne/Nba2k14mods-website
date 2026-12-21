@@ -5,80 +5,79 @@
    MODAL OVERLAY
 ========================= */
 
+.cyberface-modal,
+.cyberface-modal * {
+    box-sizing: border-box;
+    font-family: 'Ubuntu', sans-serif;
+}
+
 .cyberface-modal {
     position: fixed;
     inset: 0;
     z-index: 9999;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     padding: 24px;
-    font-family: 'Ubuntu', sans-serif;
 }
 
-.modal-backdrop {
+.cyberface-modal .modal-backdrop {
     position: absolute;
     inset: 0;
-    background: rgba(0, 0, 0, 0.82);
-    backdrop-filter: blur(5px);
+
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(6px);
 }
 
 /* =========================
    MODAL CONTAINER
 ========================= */
 
-.modal-container {
+.cyberface-modal-container {
     position: relative;
     z-index: 1;
+
     display: flex;
     flex-direction: column;
 
     width: 100%;
-    max-width: 720px;
+    max-width: 760px;
 
-    height: auto;
     max-height: calc(100dvh - 48px);
     min-height: 0;
 
     padding: 30px;
 
-    background: #131313;
-    border: 1px solid #2a2e36;
-    border-radius: 20px;
-
     overflow-x: hidden;
     overflow-y: auto;
     overscroll-behavior: contain;
 
+    background: #131313;
+    border: 1px solid #2a2e36;
+    border-radius: 20px;
+
     scrollbar-width: thin;
     scrollbar-color: #4b5563 transparent;
 
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
 }
 
-.modal-container::-webkit-scrollbar {
+.cyberface-modal-container::-webkit-scrollbar {
     width: 6px;
 }
 
-.modal-container::-webkit-scrollbar-track {
-    background: transparent;
-    margin: 15px 0;
-}
-
-.modal-container::-webkit-scrollbar-thumb {
+.cyberface-modal-container::-webkit-scrollbar-thumb {
     background: #374151;
     border-radius: 20px;
-}
-
-.modal-container::-webkit-scrollbar-thumb:hover {
-    background: #6b7280;
 }
 
 /* =========================
    CLOSE BUTTON
 ========================= */
 
-.close-btn {
+.cyberface-modal .close-btn {
     position: absolute;
     top: 15px;
     right: 15px;
@@ -91,40 +90,48 @@
     width: 40px;
     height: 40px;
 
+    color: #e4e4e4;
+    background: #20293c;
+
     border: 1px solid #30394a;
     border-radius: 50%;
 
-    background: #20293c;
-    color: #e4e4e4;
-
     font-size: 18px;
     cursor: pointer;
+
     transition: 0.2s ease;
 }
 
-.close-btn:hover {
+.cyberface-modal .close-btn:hover {
     background: #ff3b3b;
     border-color: #ff3b3b;
     transform: scale(1.08);
 }
 
 /* =========================
-   IMAGE SLIDER
+   IMAGE GALLERY
 ========================= */
+
+.cyberface-gallery {
+    position: relative;
+    width: 100%;
+    flex-shrink: 0;
+}
 
 .slider-cyberface {
     position: relative;
+
     display: flex;
-    flex-shrink: 0;
     align-items: center;
     justify-content: center;
 
     width: 100%;
-    height: clamp(220px, 42vw, 300px);
+    height: clamp(220px, 42vw, 310px);
 
     overflow: hidden;
-    border-radius: 12px;
+
     background: #080808;
+    border-radius: 12px;
 }
 
 .cyberface-image-clickable {
@@ -132,17 +139,25 @@
     align-items: center;
     justify-content: center;
 
-    width: auto;
+    width: 100%;
     height: 100%;
+
+    padding: 0;
+
+    background: transparent;
+    border: none;
 
     cursor: zoom-in;
 }
 
 .modal-image-cyberface {
-    display: flex;
-    width: auto;
+    display: block;
+
+    width: 100%;
     height: 100%;
-    object-fit: cover;
+
+    object-fit: contain;
+
     cursor: zoom-in;
     transition: transform 0.2s ease;
 }
@@ -151,257 +166,419 @@
     transform: scale(1.01);
 }
 
+.cyberface-no-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
+    width: 100%;
+    height: clamp(220px, 42vw, 310px);
+
+    color: #92929b;
+    background: #080808;
+    border-radius: 12px;
+
+    font-size: 14px;
+}
 
 /* =========================
    SLIDER NAVIGATION
 ========================= */
 
-.slide-btn {
+.cyberface-modal .slide-btn {
     position: absolute;
     top: 50%;
     z-index: 5;
-    margin-left: 4rem !important;
+
     display: flex;
     align-items: center;
     justify-content: center;
 
-    width: 46px;
-    height: 46px;
+    width: 44px;
+    height: 44px;
 
-    border: none;
+    color: white;
+    background: rgba(0, 0, 0, 0.75);
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
     border-radius: 50%;
 
-    background: rgba(0, 0, 0, 0.75);
-    color: white;
-
-    font-size: 22px;
+    font-size: 20px;
     cursor: pointer;
 
     transform: translateY(-50%);
-    transition: background 0.2s ease, transform 0.2s ease;
+    transition: 0.2s ease;
 }
 
-.slide-btn.prev {
-    left: 15px;
-
+.cyberface-modal .slide-btn.prev {
+    left: 14px;
 }
 
-.slide-btn.next {
-    right: 15px;
-   
-    
+.cyberface-modal .slide-btn.next {
+    right: 14px;
 }
 
-
-.slide-btn:hover {
-    background: rgba(255, 59, 59, 0.95);
-    transform: translateY(-50%) scale(1.08);
+.cyberface-modal .slide-btn:hover {
+    background: #ff3b3b;
 }
 
-
-
-.slide-indicators {
+.cyberface-modal .slide-indicators {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     align-items: center;
     gap: 9px;
 
-    margin: 18px auto 25px;
+    margin: 16px auto 25px;
 }
 
-.indicator {
-    flex: 0 0 auto;
+.cyberface-modal .indicator {
     width: 9px;
     height: 9px;
     padding: 0;
 
+    background: #777;
     border: none;
     border-radius: 50%;
 
-    background: #777;
     cursor: pointer;
     transition: 0.2s ease;
 }
 
-.indicator:hover {
-    background: #bbb;
-}
-
-.indicator.active {
+.cyberface-modal .indicator.active {
     background: #ff3b3b;
     transform: scale(1.3);
 }
 
 /* =========================
-   MODAL INFORMATION
+   MODAL HEADING
 ========================= */
 
-.modal-info {
+.cyberface-modal-info {
     width: 100%;
     margin-top: 5px;
 }
 
-.modal-info .cyberface-modal-title {
-    margin-left: 10px !important;
-    color: #cecbcb;
-    margin-top: 2rem !important;
-    font-size: clamp(18px, 2.5vw, 23px);
+.cyberface-modal-category {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    padding: 7px 11px;
+    margin-bottom: 12px;
+
+    color: #ff646e;
+    background: rgba(255, 59, 59, 0.1);
+
+    border: 1px solid rgba(255, 59, 59, 0.25);
+    border-radius: 6px;
+
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.cyberface-modal-category i {
+    font-size: 15px;
+}
+
+.cyberface-modal-title {
+    padding-right: 35px;
+    margin: 0 0 12px;
+
+    color: #f2f2f2;
+
+    font-size: clamp(20px, 2.5vw, 26px);
     line-height: 1.4;
+
     overflow-wrap: anywhere;
 }
 
-.modal-divider-cyberface {
+.cyberface-modal-description {
+    margin: 0 !important;
+
+    color: #b9b9c2 !important;
+
+    font-size: 14px !important;
+    line-height: 1.85 !important;
+}
+
+.cyberface-modal-divider {
     width: 100%;
     height: 1px;
-    margin: 15px 0 20px;
-    border: none;
+
+    margin: 23px 0;
+
     background: #2a2e36;
+    border: none;
 }
 
-.modal-info h4 {
-    margin: 20px 0 8px;
-    color: #ff3b3b;
-    font-size: clamp(14px, 1.8vw, 16px);
-}
+/* =========================
+   DETAIL SECTIONS
+========================= */
 
-.modal-info .modal-description {
+.cyberface-detail-section {
     width: 100%;
-    max-width: none;
-    color: #ff3b3b !important;
-    font-size: 15px;
-    line-height: 1.6;
+    margin-bottom: 27px;
 }
 
-.modal-info p {
-    color: #cbd5e1;
-    font-size: 15px;
-    line-height: 1.7;
-    margin-left: 1rem;
-    overflow-wrap: anywhere;
+.cyberface-detail-section h4 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    margin: 0 0 14px;
+
+    color: #ff3b3b;
+
+    font-size: 16px;
+    font-weight: 700;
 }
 
-.requirements-cyberface{
-    margin-top: 10px;
-    font-size: 15px;
+.cyberface-detail-section h4 i {
+    font-size: 20px;
 }
 
-.requirements-cyberface .req-list-cyberface{
-    margin: 15px 0 0 !important;
-    padding-left: 5px;
+.cyberface-content-list {
+    margin: 0;
+    padding-left: 23px;
 }
 
-.requirements-cyberface .req-list-cyberface  li{
-     margin-bottom: 10px;
-    margin-left: 15px;
-    color: #e5e7eb;
-    font-size: 14px;
-    line-height: 1.6;
-    overflow-wrap: anywhere;
-}
-
-.inclusion-cyberface{
-    font-size: 15px;
-    margin-top: 10px;
-}
-
-.inclusion-cyberface .inclusion-list-cyberface{
-    margin: 15px 0 0;
-    padding-left: 22px;
-}
-
-.inclusion-cyberface .inclusion-list-cyberface li{
+.cyberface-content-list li {
     margin-bottom: 10px;
     padding-left: 3px;
+
     color: #e5e7eb;
+
     font-size: 14px;
-    line-height: 1.6;
+    line-height: 1.7;
+
     overflow-wrap: anywhere;
+}
+
+.cyberface-content-list li:last-child {
+    margin-bottom: 0;
 }
 
 /* =========================
    INSTALLATION GUIDE
 ========================= */
 
-.modal-info .installation-cyberface {
-    margin-top: 25px;
-    font-size: 15px;
-}
-
 .cyberface-installation-list {
-    margin: 15px 0 0;
-    padding-left: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+    counter-reset: cyberface-step;
 }
 
-.installation-list-cyberface li {
-    margin-bottom: 10px;
-    padding-left: 3px;
-    color: #e5e7eb;
+.cyberface-installation-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    margin: 0;
+    padding: 0;
+
+    color: #d8d8df;
+
     font-size: 14px;
-    line-height: 1.6;
+    line-height: 1.7;
+
+    counter-increment: cyberface-step;
+}
+
+.cyberface-installation-list li::before {
+    content: counter(cyberface-step);
+
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+
+    width: 27px;
+    height: 27px;
+
+    color: white;
+    background: rgba(255, 59, 59, 0.17);
+
+    border: 1px solid rgba(255, 59, 59, 0.4);
+    border-radius: 50%;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* =========================
+   CREDITS
+========================= */
+
+.cyberface-credits {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.cyberface-credits > div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    padding: 13px 15px;
+
+    background: #1a1a1d;
+    border: 1px solid #303036;
+    border-radius: 8px;
+}
+
+.cyberface-credits span {
+    color: #92929b;
+    font-size: 12px;
+}
+
+.cyberface-credits strong {
+    color: #e5e7eb;
+    font-size: 13px;
+    font-weight: 500;
+
     overflow-wrap: anywhere;
 }
 
+/* =========================
+   FILE INFORMATION
+========================= */
 
-
-.additional-info-cyberface {
+.cyberface-metadata {
     display: grid;
-    grid-template-columns: 80px 1fr;
-    align-items: center;
-    margin-left: 1rem !important;
-    margin-top: -15rem !important;
-    gap: 12px 15px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+
+    width: 100%;
 }
 
-.additional-info-cyberface p {
-    margin: 0;
-    color: #d4d4d4;
-    font-size: 14px;
-    font-weight: 500;
+.cyberface-metadata > div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+
+    padding: 14px;
+
+    background: #1a1a1d;
+    border: 1px solid #303036;
+    border-radius: 9px;
 }
 
-.additional-info-cyberface span {
+.cyberface-detail-label {
+    color: #92929b;
+    font-size: 12px;
+}
+
+.cyberface-detail-value {
     display: inline-block;
+
     width: fit-content;
     max-width: 100%;
-    padding: 9px 15px;
+
+    padding: 9px 13px;
+
+    color: #e5e7eb;
     background: rgba(129, 1, 1, 0.2);
+
     border: 1px solid rgba(255, 65, 65, 0.25);
-    border-radius: 10px;
-    font-size: 13px;
+    border-radius: 8px;
+
+    font-size: 12px;
+    font-weight: 500;
+
     overflow-wrap: anywhere;
 }
 
+/* =========================
+   DOWNLOAD SECTION
+========================= */
+
+.cyberface-download-section {
+    padding: 18px;
+
+    background: rgba(255, 59, 59, 0.045);
+    border: 1px solid rgba(255, 59, 59, 0.2);
+    border-radius: 11px;
+}
+
+.cyberface-download-section h4 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    margin: 0 0 14px;
+
+    color: #ff3b3b;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.cyberface-download-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
 
 .cyberface-download-btn-modal {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
     width: 100%;
-    max-width: none;
-    height: 40px;
-    padding: 8px 12px;
-    margin-top: 15rem;
-    border: 2px solid #ff3b3b;
-    background-color: #ff3b3b;
-    border-radius: 10px;
-    color: #fff;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    font-size: 11px;
+    min-height: 46px;
+
+    padding: 12px 15px;
+
+    color: white;
+    background: #ff3b3b;
+
+    border: 1px solid #ff3b3b;
+    border-radius: 8px;
+
+    font-size: 13px;
     font-weight: 700;
     text-align: center;
+    text-decoration: none;
+
+    overflow-wrap: anywhere;
+    transition: 0.25s ease;
 }
 
 .cyberface-download-btn-modal:hover {
-    background: #5f0000;
-    color: whitesmoke;
+    color: white;
+    background: #8f1010;
+    border-color: #a91616;
+}
+
+.cyberface-download-btn-modal i {
+    flex-shrink: 0;
+    font-size: 18px;
+}
+
+.cyberface-download-disclaimer,
+.cyberface-no-download {
+    margin: 13px 0 0 !important;
+
+    color: #92929b !important;
+
+    font-size: 11px !important;
+    line-height: 1.7 !important;
 }
 
 /* =========================
    FULLSCREEN IMAGE
 ========================= */
 
-.fullscreen-roster {
+.fullscreen-cyberface {
     position: fixed;
     inset: 0;
     z-index: 100000;
@@ -411,7 +588,6 @@
     justify-content: center;
 
     width: 100vw;
-    height: 100vh;
     height: 100dvh;
     padding: 30px;
 
@@ -419,50 +595,21 @@
     cursor: zoom-out;
 }
 
-.fullscreen-roster-image {
+.fullscreen-cyberface-image {
     display: block;
 
     max-width: 95vw;
-    max-height: 92vh;
+    max-height: 92dvh;
 
     width: auto;
     height: auto;
 
     object-fit: contain;
+
     border-radius: 8px;
-
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+
     cursor: default;
-}
-
-.fullscreen-close {
-    position: absolute;
-    top: 22px;
-    right: 25px;
-    z-index: 10;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 45px;
-    height: 45px;
-
-    border: 1px solid #263044;
-    border-radius: 50%;
-
-    background: #111827;
-    color: #fff;
-
-    font-size: 20px;
-    cursor: pointer;
-    transition: 0.2s ease;
-}
-
-.fullscreen-close:hover {
-    background: #ff3b3b;
-    border-color: #ff3b3b;
-    transform: scale(1.05);
 }
 
 /* =========================
@@ -470,33 +617,18 @@
 ========================= */
 
 @media screen and (max-width: 768px) {
-    .roster-modal {
+    .cyberface-modal {
         padding: 16px;
     }
 
-    .modal-container {
-        max-width: 650px;
+    .cyberface-modal-container {
         max-height: calc(100dvh - 32px);
         padding: 22px;
         border-radius: 16px;
     }
 
-    .slider-roster {
+    .slider-cyberface {
         height: clamp(210px, 45vw, 320px);
-    }
-
-    .slide-btn {
-        width: 42px;
-        height: 42px;
-        font-size: 19px;
-    }
-
-    .modal-info p {
-        font-size: 14px;
-    }
-
-    .roster-installation-list li {
-        font-size: 13px;
     }
 }
 
@@ -505,125 +637,97 @@
 ========================= */
 
 @media screen and (max-width: 550px) {
-    .roster-modal {
+    .cyberface-modal {
         padding: 10px;
-        height: 100dvh;
     }
 
-    .modal-container {
-        height: 1200px !important;
+    .cyberface-modal-container {
+        max-height: calc(100dvh - 20px);
         padding: 18px 15px;
         border-radius: 14px;
     }
 
-    .close-btn {
+    .cyberface-modal .close-btn {
         top: 10px;
         right: 10px;
+
         width: 35px;
         height: 35px;
+
         font-size: 16px;
     }
 
-    .slider-roster {
+    .slider-cyberface,
+    .cyberface-no-image {
         height: clamp(190px, 58vw, 270px);
-        margin-top: 30px;
+        margin-top: 25px;
         border-radius: 9px;
     }
 
-    .slide-btn {
+    .cyberface-modal .slide-btn {
         width: 36px;
         height: 36px;
         font-size: 16px;
     }
 
-    .slide-btn.prev {
+    .cyberface-modal .slide-btn.prev {
         left: 8px;
     }
 
-    .slide-btn.next {
+    .cyberface-modal .slide-btn.next {
         right: 8px;
     }
 
-    .slide-indicators {
+    .cyberface-modal .slide-indicators {
         gap: 8px;
-        margin: 15px auto 20px;
+        margin: 14px auto 20px;
     }
 
-    .indicator {
-        width: 8px;
-        height: 8px;
-    }
-
-    .modal-info .modal-title {
+    .cyberface-modal-title {
         font-size: 19px;
     }
 
-    .modal-divider-roster {
-        margin: 12px 0 15px;
+    .cyberface-modal-description {
+        font-size: 13px !important;
     }
 
-    .modal-info h4 {
-        margin-top: 18px;
+    .cyberface-detail-section h4,
+    .cyberface-download-section h4 {
         font-size: 14px;
     }
 
-    .modal-info p {
+    .cyberface-content-list li,
+    .cyberface-installation-list li {
         font-size: 13px;
-        line-height: 1.7;
     }
 
-    .modal-info .installation {
-        font-size: 16px;
+    .cyberface-metadata {
+        grid-template-columns: 1fr;
     }
 
-    .roster-installation-list {
-        padding-left: 19px;
+    .cyberface-detail-value {
+        font-size: 11px;
     }
 
-    .roster-installation-list li {
-        font-size: 12px;
-        margin-bottom: 9px;
-    }
-
-    .court-watch-btn {
-        width: 100%;
-        min-height: 44px;
-        margin-right: -25rem !important;
-        
-    }
-
-    .button-credits {
-        gap: 8px;
-        margin-top: 2rem !important;
-        flex-direction: row;
-        margin-left: -12rem !   important;
-    }
-
-    .button-credits span {
+    .cyberface-download-btn-modal {
         font-size: 12px;
     }
 
-    .additional-info{
-        flex-direction: row !important;
-        margin-left: 1.8rem !   important;
-        margin-top: 1rem !important;
-    }
-
-    .fullscreen-roster {
+    .fullscreen-cyberface {
         padding: 15px;
     }
 
-    .fullscreen-roster-image {
+    .fullscreen-cyberface-image {
         max-width: 100%;
         max-height: 85dvh;
     }
 
-    .fullscreen-close {
+    .cyberface-modal .fullscreen-close {
         top: 12px;
         right: 12px;
+
         width: 38px;
         height: 38px;
-        font-size: 17px;
     }
 }
 
@@ -632,49 +736,137 @@
 ========================= */
 
 @media screen and (max-width: 360px) {
-    .roster-modal {
+    .cyberface-modal {
         padding: 6px;
     }
 
-    .modal-container {
+    .cyberface-modal-container {
         max-height: calc(100dvh - 12px);
         padding: 14px 11px;
     }
 
-    .slider-roster {
+    .slider-cyberface,
+    .cyberface-no-image {
         height: 190px;
     }
 
-    .modal-info .modal-title {
+    .cyberface-modal-title {
         font-size: 17px;
     }
 
-    .modal-info p,
-    .roster-installation-list li {
+    .cyberface-content-list li,
+    .cyberface-installation-list li {
         font-size: 12px;
     }
 
-    .slide-btn {
+    .cyberface-modal .slide-btn {
         width: 32px;
         height: 32px;
         font-size: 14px;
     }
+}
+/* =====================================
+   CYBERFACE FREQUENTLY ASKED QUESTIONS
+===================================== */
 
-    .court-watch-btn {
-        font-size: 13px;
-    }
+.cyberface-faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 15px;
 }
 
+.cyberface-faq-item {
+    background: #1b1b1b;
+    border: 1px solid #303030;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: border-color 0.2s ease;
+}
+
+.cyberface-faq-item:hover {
+    border-color: #ff3b3b;
+}
+
+.cyberface-faq-item summary {
+    position: relative;
+    padding: 15px 42px 15px 16px;
+    color: #f1f1f1;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+    cursor: pointer;
+    list-style: none;
+}
+
+.cyberface-faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.cyberface-faq-item summary::after {
+    content: "+";
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #ff3b3b;
+    font-size: 21px;
+    font-weight: 400;
+}
+
+.cyberface-faq-item[open] summary::after {
+    content: "−";
+}
+
+.cyberface-faq-item p {
+    margin: 0;
+    padding: 0 16px 16px;
+    color: #bdbdbd;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* Keyboard accessibility */
+.cyberface-faq-item summary:focus-visible {
+    outline: 2px solid #ff3b3b;
+    outline-offset: -3px;
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .cyberface-faq-item summary {
+        padding: 13px 36px 13px 12px;
+        font-size: 13px;
+    }
+
+    .cyberface-faq-item p {
+        padding: 0 12px 13px;
+        font-size: 12px;
+    }
+}
 /* =========================
    SHORT VIEWPORTS
 ========================= */
 
 @media screen and (max-height: 600px) {
-    .modal-container {
+    .cyberface-modal-container {
         max-height: calc(100dvh - 24px);
     }
 
-    .slider-roster {
+    .slider-cyberface {
         height: 200px;
+    }
+}
+
+/* =========================
+   ACCESSIBILITY
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .cyberface-modal *,
+    .cyberface-modal *::before,
+    .cyberface-modal *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
     }
 }

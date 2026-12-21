@@ -2,13 +2,26 @@
 import React, { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import "./roster-style/roster-modal.css";
-import { Link } from "react-router-dom";
 
 const RosterModal = ({ roster, closeModal }) => {
     const [currentSlide, setCurrentSlide] = useState(0);
     const [fullscreenImage, setFullscreenImage] = useState(null);
 
     const slides = roster?.slides || [];
+    const downloads = (roster?.downloadUrl || []).filter(
+        (file) => file?.url
+    );
+
+    const features = roster?.features || [];
+    const requirements = roster?.requirements || [];
+    const installation = roster?.installation || [];
+    const importantNotes = roster?.importantNotes || [];
+    const faqs = roster?.faqs || [];
+
+    const contributors = [
+        roster?.credits,
+        roster?.creditsTwo
+    ].filter(Boolean);
 
     useEffect(() => {
         setCurrentSlide(0);
@@ -29,6 +42,8 @@ const RosterModal = ({ roster, closeModal }) => {
 
     // Keyboard controls
     useEffect(() => {
+        if (!roster) return;
+
         const handleKeyDown = (event) => {
             if (event.key === "Escape") {
                 if (fullscreenImage) {
@@ -38,16 +53,19 @@ const RosterModal = ({ roster, closeModal }) => {
                 }
             }
 
-            if (!fullscreenImage && slides.length > 1) {
+            if (
+                !fullscreenImage &&
+                slides.length > 1
+            ) {
                 if (event.key === "ArrowRight") {
                     setCurrentSlide((prev) =>
-                        prev === slides.length - 1 ? 0 : prev + 1
+                        (prev + 1) % slides.length
                     );
                 }
 
                 if (event.key === "ArrowLeft") {
                     setCurrentSlide((prev) =>
-                        prev === 0 ? slides.length - 1 : prev - 1
+                        (prev - 1 + slides.length) % slides.length
                     );
                 }
             }
@@ -58,7 +76,7 @@ const RosterModal = ({ roster, closeModal }) => {
         return () => {
             document.removeEventListener("keydown", handleKeyDown);
         };
-    }, [fullscreenImage, slides.length, closeModal]);
+    }, [roster, fullscreenImage, slides.length, closeModal]);
 
     if (!roster) return null;
 
@@ -66,7 +84,7 @@ const RosterModal = ({ roster, closeModal }) => {
         if (slides.length <= 1) return;
 
         setCurrentSlide((prev) =>
-            prev === slides.length - 1 ? 0 : prev + 1
+            (prev + 1) % slides.length
         );
     };
 
@@ -74,7 +92,7 @@ const RosterModal = ({ roster, closeModal }) => {
         if (slides.length <= 1) return;
 
         setCurrentSlide((prev) =>
-            prev === 0 ? slides.length - 1 : prev - 1
+            (prev - 1 + slides.length) % slides.length
         );
     };
 
@@ -94,6 +112,8 @@ const RosterModal = ({ roster, closeModal }) => {
                     aria-labelledby="roster-modal-title"
                 >
 
+                    {/* CLOSE BUTTON */}
+
                     <button
                         type="button"
                         className="close-btn"
@@ -109,30 +129,22 @@ const RosterModal = ({ roster, closeModal }) => {
                         <>
                             <div className="slider-roster">
 
-                                <div
+                                <button
+                                    type="button"
                                     className="roster-image-clickable"
                                     onClick={() =>
-                                        setFullscreenImage(slides[currentSlide])
+                                        setFullscreenImage(
+                                            slides[currentSlide]
+                                        )
                                     }
-                                    role="button"
-                                    tabIndex={0}
                                     aria-label="View image fullscreen"
-                                    onKeyDown={(event) => {
-                                        if (
-                                            event.key === "Enter" ||
-                                            event.key === " "
-                                        ) {
-                                            event.preventDefault();
-                                            setFullscreenImage(slides[currentSlide]);
-                                        }
-                                    }}
                                 >
                                     <img
                                         className="modal-image-roster"
                                         src={slides[currentSlide]}
-                                        alt={`${roster.title} image ${currentSlide + 1}`}
+                                        alt={`${roster.title} preview ${currentSlide + 1}`}
                                     />
-                                </div>
+                                </button>
 
                                 {slides.length > 1 && (
                                     <>
@@ -171,7 +183,9 @@ const RosterModal = ({ roster, closeModal }) => {
                                                     ? "indicator active"
                                                     : "indicator"
                                             }
-                                            onClick={() => setCurrentSlide(index)}
+                                            onClick={() =>
+                                                setCurrentSlide(index)
+                                            }
                                             aria-label={`Go to image ${index + 1}`}
                                             aria-current={
                                                 currentSlide === index
@@ -185,117 +199,317 @@ const RosterModal = ({ roster, closeModal }) => {
                         </>
                     )}
 
-                    {/* ROSTER INFORMATION */}
+                    {/* MAIN INFORMATION */}
 
                     <div className="modal-info">
 
-                        <h2
-                            className="modal-title"
-                            id="roster-modal-title"
-                        >
-                            {roster.title}
-                        </h2>
+                        <div className="roster-modal-heading">
 
+                            <span className="roster-modal-category">
+                                <i className="bx bx-basketball"></i>
+                                {roster.category || "NBA 2K14 Roster"}
+                            </span>
+
+                            <h2
+                                className="modal-title"
+                                id="roster-modal-title"
+                            >
+                                {roster.title}
+                            </h2>
+
+                            <p className="roster-modal-description">
+                                {roster.descriptionModal ||
+                                    roster.description ||
+                                    "No detailed description is currently available for this roster."}
+                            </p>
+
+                        </div>
 
                         <hr className="modal-divider-roster" />
 
-                        <h4 className="modal-description">
-                            Description
-                        </h4>
+                        {/* FEATURES */}
 
-                        <p>
-                            {roster.descriptionModal}
-                        </p>
+                        {features.length > 0 && (
+                            <section className="roster-detail-section">
 
-                        <div className="inclusion">
+                                <h4>
+                                    <i className="bx bx-list-check"></i>
+                                    What's Included?
+                                </h4>
 
-                         <h4 >  What's Included? </h4>
+                                <ul className="inclusion-list">
+                                    {features.map((feature, index) => (
+                                        <li key={index}>
+                                            {feature}
+                                        </li>
+                                    ))}
+                                </ul>
 
-                            <ul className="inclusion-list">
-                                <li> Exhibition roster </li>
-                                <li>MyCAREER roster</li>
-                                <li>Association roster</li>
-                                <li>Draft classes</li>
-                            </ul>
+                            </section>
+                        )}
 
-                        </div>
-                        
-                        <div className="requirements">
+                        {/* COMPATIBILITY */}
+
+                        {roster.compatibility && (
+                            <section className="roster-detail-section">
+
+                                <h4>
+                                    <i className="bx bx-desktop"></i>
+                                    Compatibility
+                                </h4>
+
+                                <div className="roster-compatibility">
+
+                                    {roster.compatibility.game && (
+                                        <div>
+                                            <span>Game</span>
+                                            <strong>
+                                                {roster.compatibility.game}
+                                            </strong>
+                                        </div>
+                                    )}
+
+                                    {roster.compatibility.platform && (
+                                        <div>
+                                            <span>Platform</span>
+                                            <strong>
+                                                {roster.compatibility.platform}
+                                            </strong>
+                                        </div>
+                                    )}
+
+                                    {roster.compatibility.version && (
+                                        <div>
+                                            <span>Game Version</span>
+                                            <strong>
+                                                {roster.compatibility.version}
+                                            </strong>
+                                        </div>
+                                    )}
+
+                                </div>
+
+                            </section>
+                        )}
+
+                        {/* REQUIREMENTS */}
+
+                        {requirements.length > 0 && (
+                            <section className="roster-detail-section">
+
+                                <h4>
+                                    <i className="bx bx-check-shield"></i>
+                                    Requirements
+                                </h4>
+
+                                <ul className="req-list">
+                                    {requirements.map((item, index) => (
+                                        <li key={index}>
+                                            {item}
+                                        </li>
+                                    ))}
+                                </ul>
+
+                            </section>
+                        )}
+
+                        {/* INSTALLATION */}
+
+                        {installation.length > 0 && (
+                            <section className="roster-detail-section">
+
+                                <h4>
+                                    <i className="bx bx-wrench"></i>
+                                    Installation Guide
+                                </h4>
+
+                                <ol className="roster-installation-list">
+                                    {installation.map((step, index) => (
+                                        <li key={index}>
+                                            <span className="installation-number">
+                                                {index + 1}
+                                            </span>
+
+                                            <span>{step}</span>
+                                        </li>
+                                    ))}
+                                </ol>
+
+                            </section>
+                        )}
+
+                        {/* IMPORTANT NOTES */}
+
+                        {importantNotes.length > 0 && (
+                            <section className="roster-detail-section roster-notes">
+
+                                <h4>
+                                    <i className="bx bx-info-circle"></i>
+                                    Important Notes
+                                </h4>
+
+                                <ul>
+                                    {importantNotes.map((note, index) => (
+                                        <li key={index}>
+                                            {note}
+                                        </li>
+                                    ))}
+                                </ul>
+
+                            </section>
+                        )}
+
+                        {/* FAQ */}
+
+                        {faqs.length > 0 && (
+                            <section className="roster-detail-section">
+
+                                <h4>
+                                    <i className="bx bx-help-circle"></i>
+                                    Frequently Asked Questions
+                                </h4>
+
+                                <div className="roster-faq-list">
+
+                                    {faqs.map((faq, index) => (
+                                        <details
+                                            className="roster-faq-item"
+                                            key={index}
+                                        >
+                                            <summary>
+                                                {faq.question}
+                                            </summary>
+
+                                            <p>{faq.answer}</p>
+                                        </details>
+                                    ))}
+
+                                </div>
+
+                            </section>
+                        )}
+
+                        {/* CREDITS */}
+
+                        {(roster.author || contributors.length > 0) && (
+                            <section className="roster-detail-section">
+
+                                <h4>
+                                    <i className="bx bx-user-check"></i>
+                                    Credits & Contributors
+                                </h4>
+
+                                <div className="roster-credits">
+
+                                    {roster.author && (
+                                        <div>
+                                            <span>Uploaded / Maintained by</span>
+                                            <strong>{roster.author}</strong>
+                                        </div>
+                                    )}
+
+                                    {contributors.length > 0 && (
+                                        <div>
+                                            <span>Credits / Contributors</span>
+                                            <strong>
+                                                {contributors.join(", ")}
+                                            </strong>
+                                        </div>
+                                    )}
+
+                                </div>
+
+                            </section>
+                        )}
+
+                        {/* FILE INFORMATION */}
+
+                        <section className="roster-detail-section">
+
                             <h4>
-                                Requirements:
+                                <i className="bx bx-file"></i>
+                                File Information
                             </h4>
 
-                            <ul className="req-list">
-                                <li>
-                                    NBA 2K14 PC installation
-                                </li>
-                                <li>
-                                    Backup of original game files
-                                </li>
+                            <div className="additional-info">
 
-                            </ul>
-                        </div>
+                                {roster.version && (
+                                    <>
+                                        <p>Version</p>
+                                        <span>{roster.version}</span>
+                                    </>
+                                )}
 
-                        <h4 className="installation">
-                            Installation Guide:
-                        </h4>
+                                {roster.date && (
+                                    <>
+                                        <p>Release Date</p>
+                                        <span>{roster.date}</span>
+                                    </>
+                                )}
 
-                        <ul className="roster-installation-list">
-                            <li>
-                                Download and extract the ZIP file.
-                            </li>
+                                {roster.category && (
+                                    <>
+                                        <p>Category</p>
+                                        <span>{roster.category}</span>
+                                    </>
+                                )}
 
-                            <li>
-                                Back up your original roster files.
-                            </li>
+                                {roster.fileFormat && (
+                                    <>
+                                        <p>File Format</p>
+                                        <span>{roster.fileFormat}</span>
+                                    </>
+                                )}
 
-                            <li>
-                                Follow the included installation instructions.
-                            </li>
+                            </div>
 
-                            <li>
-                                Launch NBA 2K14 and check the roster.
-                            </li>
-                        </ul>
+                        </section>
 
-                    
+                        {/* DOWNLOADS */}
+
+                        <section className="roster-detail-section roster-download-section">
+
+                            <h4>
+                                <i className="bx bx-download"></i>
+                                Download Files
+                            </h4>
+
+                            {downloads.length > 0 ? (
+                                <div className="roster-download-list">
+
+                                    {downloads.map((file, index) => (
+                                        <a
+                                            key={index}
+                                            href={file.url}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="roster-download-btn-modal"
+                                        >
+                                            <i className="bx bx-cloud-download"></i>
+
+                                            {file.name ||
+                                                `Download File ${index + 1}`}
+
+                                            <i className="bx bx-link-external"></i>
+                                        </a>
+                                    ))}
+
+                                </div>
+                            ) : (
+                                <p className="roster-no-download">
+                                    No download files are currently available.
+                                </p>
+                            )}
+
+                            <p className="roster-download-disclaimer">
+                                Check the installation instructions and
+                                compatibility details before installing.
+                                Back up your existing game files first.
+                            </p>
+
+                        </section>
 
                     </div>
-
-                    <button
-                        className="roster-download-btn-modal"
-                                onClick={() => {
-                                    roster.downloadUrl?.forEach((file) => {
-                                        window.open(
-                                            file.url,
-                                            "_blank",
-                                            "noopener,noreferrer"
-                                        );
-                                    });
-                                }}
-                                disabled={!roster.downloadUrl?.length}
-                            >
-                                Download 
-                     </button>
-
-                   
-                            
-
-                    
-
-                    <div className="additional-info">
-
-                         <p>Version:</p> 
-                         <span>{roster.version}</span>
-
-                         <p>Category:</p> 
-                         <span>{roster.category}</span>
-
-                         <p>File Format:</p> 
-                         <span>{roster.fileFormat}</span>
-                    </div>
-
-
 
                 </div>
 
@@ -320,7 +534,7 @@ const RosterModal = ({ roster, closeModal }) => {
 
                     <img
                         src={fullscreenImage}
-                        alt={`${roster.title} fullscreen`}
+                        alt={`${roster.title} fullscreen preview`}
                         className="fullscreen-roster-image"
                         onClick={(event) => event.stopPropagation()}
                     />
