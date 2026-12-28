@@ -35,7 +35,7 @@ const cyberfaceData = [
         fileFormat: "ZIP",
 
         installation: [
-            "Download the Core Court package using the download link below.",
+            "Download the cyberface package using the download link below.",
             "Locate the downloaded ZIP archive on your computer.",
             "Extract the archive using 7-Zip, WinRAR, or another extraction utility.",
             "Read any README file or installation instructions included in the package.",
@@ -44,7 +44,6 @@ const cyberfaceData = [
             "Launch NBA 2K14 and check the courts in-game."
         ],
         
-            date: "July 2026",
             credits: "Community Contributors",
             image: imageCard1,
             slides: [
@@ -84,7 +83,6 @@ const cyberfaceData = [
         ],
         category: "Cyberface",
         fileFormat: "ZIP",
-            date: "July 2026",
             credits: "Community Contributors",
             image: imageCard1,
             slides: [
@@ -94,7 +92,7 @@ const cyberfaceData = [
                 ],
 
                 installation: [
-            "Download the Core Court package using the download link below.",
+            "Download the cyberface package using the download link below.",
             "Locate the downloaded ZIP archive on your computer.",
             "Extract the archive using 7-Zip, WinRAR, or another extraction utility.",
             "Read any README file or installation instructions included in the package.",
@@ -129,7 +127,6 @@ const cyberfaceData = [
         ],
         category: "Cyberface",
         fileFormat: "ZIP",
-            date: "July 2026",
             credits: "Community Contributors",
             image: imageCard1,
             slides: [
@@ -138,7 +135,7 @@ const cyberfaceData = [
                 
                 ],
         installation: [
-            "Download the Core Court package using the download link below.",
+            "Download the cyberface package using the download link below.",
             "Locate the downloaded ZIP archive on your computer.",
             "Extract the archive using 7-Zip, WinRAR, or another extraction utility.",
             "Read any README file or installation instructions included in the package.",
@@ -173,7 +170,6 @@ const cyberfaceData = [
         ],
         category: "Cyberface",
         fileFormat: "ZIP",
-            date: "July 2026",
             credits: "Community Contributors",
             image: imageCard1,
             slides: [
@@ -182,7 +178,7 @@ const cyberfaceData = [
                 
                 ],
         installation: [
-            "Download the Core Court package using the download link below.",
+            "Download the cyberface package using the download link below.",
             "Locate the downloaded ZIP archive on your computer.",
             "Extract the archive using 7-Zip, WinRAR, or another extraction utility.",
             "Read any README file or installation instructions included in the package.",

@@ -1,5 +1,5 @@
 
-import React, { useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import players from "./data/cyberface";
 import "./cyberface.css";
 import Credits from "../components/credits/credit";

@@ -1,5 +1,5 @@
 
-import React, { useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { tutorials } from "./data/tutorial.js";
 import ViewModal from "../TutorialPage/modal.jsx";
 import Credits from "../../components/credits/credit.jsx";

@@ -1,5 +1,5 @@
 
-import React, { useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import rosterData from "./data/roster";
 import "./roster-style/roster.css";
 import RosterModal from "./roster-modal";

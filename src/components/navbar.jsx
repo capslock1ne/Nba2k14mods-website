@@ -1,5 +1,5 @@
 
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { FiMenu, FiX, FiChevronDown } from "react-icons/fi";
 import "./navbar.css";
@@ -112,16 +112,16 @@ const Navbar = () => {
                                 </Link>
 
 
-                                <Link to="/Jersey" onClick={closeMenu}>
+                                <Link to="/jersey" onClick={closeMenu}>
                                     Jersey
                                 </Link>
 
 
-                                <Link to="/ScoreBoard" onClick={closeMenu}>
+                                <Link to="/scoreboard" onClick={closeMenu}>
                                     ScoreBoard
                                 </Link>
 
-                                <Link to="/Shoes" onClick={closeMenu}>
+                                <Link to="/shoes" onClick={closeMenu}>
                                     Shoes
                                 </Link>
 

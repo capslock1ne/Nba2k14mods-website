@@ -206,6 +206,7 @@ export const tutorials = [
     slug: "nba-2k27-mini-update-part-2",
 
     title: "NBA 2K27 Mini Update - Part 2",
+    watchUrl: "https://www.youtube.com/watch?v=NvJ-EVuB3mc&t=46s",
 
     image: thumbnailFour,
     mod: "2K27 Update",
@@ -291,7 +292,7 @@ export const tutorials = [
     slug: "nba-2k27-signature-animations",
 
     title: "NBA 2K27 Signature Animations for NBA 2K14",
-
+     watchUrl: "https://www.youtube.com/watch?v=Fo3CcG827l4&t=389s",
     image: thumbnailTwo,
     mod: "2K27 Signature Animations",
     category: "Animations",
@@ -383,7 +384,7 @@ export const tutorials = [
     slug: "nba-2k14-mycareer-crash-fix",
 
     title: "How to Fix NBA 2K14 MyCAREER Crashes",
-
+     watchUrl: "https://www.youtube.com/watch?v=-TBI4yPNTX4",
     image: thumbnailFive,
     mod: "MyCAREER Troubleshooting",
     category: "Troubleshooting",

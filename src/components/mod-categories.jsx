@@ -8,7 +8,7 @@ import {
     FiZap,
     FiBookOpen,
     FiArrowRight,
-    FiGrid,
+    
 } from "react-icons/fi";
 
 import { Link } from "react-router-dom";
@@ -20,50 +20,50 @@ const categories = [
         icon: <FiUsers />,
         title: "Rosters",
         mods: "Team and player updates",
-        link: "/Roster",
+        link: "/roster",
     },
     
      {
         icon: <FiEye />,
         title: "Cyberfaces",
         mods: "Player face collections",
-        link: "/Cyberface",
+        link: "/cyberface",
     },
     {
         icon: <FiGlobe />,
         title: "Courts",
         mods: "Arena and floor updates",
-        link: "/Court",
+        link: "/court",
     },
     {
         icon: <FiShield />,
         title: "Jerseys",
         mods: "Uniform collections",
-        link: "/Jersey",
+        link: "/jersey",
     },
     {
         icon: <FiAward />,
         title: "Scoreboards",
         mods: "Broadcast-style graphics",
-        link: "/ScoreBoard",
+        link: "/scoreboard",
     },
     {
         icon: <FiZap />,
         title: "Shoes",
         mods: "Basketball footwear",
-        link: "/Shoes",
+        link: "/shoes",
     },
     {
         icon: <FiEye />,
         title: "Player Look-up",
         mods: "Search player cyberface IDs",
-        link: "/cyberfaceLookup",
+        link: "/cyberfacelookup",
     },
     {
         icon: <FiBookOpen />,
         title: "Tutorials",
         mods: "Installation and troubleshooting",
-        link: "/Tutorials",
+        link: "/tutorials",
     },
   
 ];

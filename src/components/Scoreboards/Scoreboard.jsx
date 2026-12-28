@@ -1,5 +1,5 @@
 
-import React, { useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import "../Scoreboards/data/scoreboard.css";
 import ScoreboardData from "./data/scoreboard";
 import ScoreBoardModal from "./Scoreboard-Modal";

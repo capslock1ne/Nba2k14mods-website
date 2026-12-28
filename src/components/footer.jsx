@@ -1,5 +1,4 @@
 
-import React from "react";
 import './footer-style/footer.css';
 
 import { Link } from "react-router-dom";
@@ -7,17 +6,16 @@ import twoKlogo from '../assets/images/2k14-logo.png';
 
 const footerLinks = {
     mods: [
-        { title: "Rosters", link: "/Roster" },
-        { title: "Cyberfaces", link: "/CyberFace" },
-        { title: "Courts", link: "/Court" },
-        { title: "Jerseys", link: "/Jersey" },
-        { title: "Scoreboards", link: "/ScoreBoard" },
+        { title: "Rosters", link: "/roster" },
+        { title: "Cyberfaces", link: "/cyberface" },
+        { title: "Courts", link: "/court" },
+        { title: "Jerseys", link: "/jersey" },
+        { title: "Scoreboards", link: "/scoreboard" },
     ],
 
     help: [
-        { title: "How to Install Mods", link: "/Tutorials" },
-        { title: "Cyberface Install", link: "/Tutorials" },
-        { title: "Scoreboard Install", link: "/Tutorials" },
+        { title: "How to Install Mods", link: "/tutorials" },
+      
     ],
 
     site: [

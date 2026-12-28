@@ -1,5 +1,5 @@
 
-import React, { useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import cyberfaceData from "./data/cyberface";
 import "./style/cyberface.css";
 import CyberfaceModal from "./CyberfaceModal";

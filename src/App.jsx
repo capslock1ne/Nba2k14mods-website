@@ -20,6 +20,7 @@ import Community from "./pages/Community/community";
 import Download2K14 from "./components/DownloadNba2k14/download";
 
 import "./main.css";
+import { ModLinks, ModPage } from "./pages/Mods/mods";
 
 // Scroll to the top when navigating between pages.
 function ScrollToTop() {
@@ -35,97 +36,26 @@ function ScrollToTop() {
   return null;
 }
 
+import { SITE, setTag } from "./seo";
+import { pageData } from "./page-data";
+
 // Update the page title and meta description based on the current route.
 function PageMetadata() {
   const { pathname } = useLocation();
 
-  const pageData = {
-    "/": {
-      title: "NBA 2K14 Mods | 2K14MODS Community",
-      description:
-        "Explore NBA 2K14 PC mods, including rosters, cyberfaces, courts, jerseys, shoes, scoreboards, and modding tutorials.",
-    },
 
-    "/download": {
-      title: "NBA 2K14 Setup | 2K14MODS",
-      description:
-        "Learn how to prepare your NBA 2K14 PC game before installing community modifications.",
-    },
-
-    "/roster": {
-      title: "NBA 2K14 Rosters | 2K14MODS",
-      description:
-        "Browse community-created NBA 2K14 roster updates and player collections.",
-    },
-
-    "/cyberface": {
-      title: "NBA 2K14 Cyberfaces | 2K14MODS",
-      description:
-        "Explore NBA 2K14 player cyberfaces and community-created appearance modifications.",
-    },
-
-    "/court": {
-      title: "NBA 2K14 Courts | 2K14MODS",
-      description:
-        "Browse NBA 2K14 custom courts and arena graphics modifications.",
-    },
-
-    "/jersey": {
-      title: "NBA 2K14 Jerseys | 2K14MODS",
-      description:
-        "Explore community-created NBA 2K14 jersey and uniform modifications.",
-    },
-
-    "/shoes": {
-      title: "NBA 2K14 Shoes | 2K14MODS",
-      description:
-        "Browse custom basketball footwear modifications for NBA 2K14.",
-    },
-
-    "/scoreboard": {
-      title: "NBA 2K14 Scoreboards | 2K14MODS",
-      description:
-        "Explore custom NBA 2K14 scoreboard and broadcast graphics modifications.",
-    },
-
-    "/tutorials": {
-      title: "NBA 2K14 Modding Tutorials | 2K14MODS",
-      description:
-        "Find NBA 2K14 mod installation guides, tutorials, and troubleshooting resources.",
-    },
-
-    "/about": {
-      title: "About 2K14MODS",
-      description:
-        "Learn about the 2K14MODS community and its NBA 2K14 modding resources.",
-    },
-
-    "/community": {
-      title: "NBA 2K14 Modding Community | 2K14MODS",
-      description:
-        "Discover the 2K14MODS community and connect with NBA 2K14 modding enthusiasts.",
-    },
-
-    "/cyberfacelookup": {
-      title: "NBA 2K14 Cyberface Lookup | 2K14MODS",
-      description:
-        "Search NBA 2K14 player cyberface IDs using the player lookup resource.",
-    },
-
-    "/categories": {
-      title: "NBA 2K14 Mod Categories | 2K14MODS",
-      description:
-        "Browse NBA 2K14 mod categories, including rosters, cyberfaces, courts, jerseys, shoes, and more.",
-    },
-  };
-
-  const currentPage = pageData[pathname.toLowerCase()] || {
+  const currentPage = pageData[pathname.toLowerCase().replace(/(.)\/$/, "$1")] || {
     title: "Page Not Found | 2K14MODS",
     description:
       "The requested page could not be found. Explore NBA 2K14 mods and tutorials.",
   };
 
   useEffect(() => {
+    const path = pathname.toLowerCase().replace(/(.)\/$/, "$1");
+    setTag("link", "rel", "canonical", "href", `${SITE}${path}`);
+    // Mod pages set their own title and description.
+    if (path.startsWith("/mods/")) return;
+    setTag("meta", "name", "robots", "content", pageData[path] ? "index, follow" : "noindex");
     document.title = currentPage.title;
 
     let description = document.querySelector(
@@ -139,7 +69,7 @@ function PageMetadata() {
     }
 
     description.setAttribute("content", currentPage.description);
-  }, [currentPage.title, currentPage.description]);
+  }, [pathname, currentPage.title, currentPage.description]);
 
   return null;
 }
@@ -180,15 +110,15 @@ function App() {
 
         <Route path="/Tutorials" element={<TutorialsGuide />} />
 
-        <Route path="/Roster" element={<Roster />} />
+        <Route path="/Roster" element={<><Roster /><ModLinks category="rosters" /></>} />
 
-        <Route path="/Court" element={<Court />} />
+        <Route path="/Court" element={<><Court /><ModLinks category="courts" /></>} />
 
-        <Route path="/Jersey" element={<Jersey />} />
+        <Route path="/Jersey" element={<><Jersey /><ModLinks category="jerseys" /></>} />
 
-        <Route path="/Shoes" element={<Shoes />} />
+        <Route path="/Shoes" element={<><Shoes /><ModLinks category="shoes" /></>} />
 
-        <Route path="/ScoreBoard" element={<ScoreBoard />} />
+        <Route path="/ScoreBoard" element={<><ScoreBoard /><ModLinks category="scoreboards" /></>} />
 
         <Route path="/categories" element={<Categories />} />
 
@@ -197,11 +127,13 @@ function App() {
           element={<CyberfaceLookUp />}
         />
 
-        <Route path="/cyberface" element={<Cyberface />} />
+        <Route path="/cyberface" element={<><Cyberface /><ModLinks category="cyberfaces" /></>} />
 
         <Route path="/community" element={<Community />} />
 
         <Route path="/about" element={<About />} />
+
+        <Route path="/mods/:category/:id" element={<ModPage />} />
 
         <Route path="*" element={<NotFound />} />
       </Routes>

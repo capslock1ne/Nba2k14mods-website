@@ -1,5 +1,5 @@
 
-import React, { useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import "./court.css";
 import courtData from "./data/court";
 import Courtmodal from "./court-modal";

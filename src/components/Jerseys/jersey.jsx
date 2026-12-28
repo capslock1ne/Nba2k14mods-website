@@ -1,5 +1,5 @@
 
-import React, { useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import "./jersey.css";
 import JerseyData from "./data/jerseys";
 import JerseyModal from "./jersey-modal";

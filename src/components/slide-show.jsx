@@ -1,54 +1,15 @@
-import React from "react";
 import { useState, useEffect } from "react";
 
+const SlideImage = ({ slides }) => {
+  const [currentSlide, setCurrentSlide] = useState(0);
 
-import modalData from './modal';
+ 
+  useEffect(() => {
+    const timer = setInterval(() => setCurrentSlide((i) => (i + 1) % slides.length), 5000);
+    return () => clearInterval(timer);
+  }, [slides.length]);
 
-
-
-
-
-            const SlideImage = ({slides}) => {
-
-                const [currentSlide, setCurrentSlide] = useState(0);
-
-                  useEffect(() => {
-
-                    const interval = setInterval(() => {
-                      
-                         setCurrentSlide((prev) => {
-
-                           if( prev === slides.length -1) {
-                              return 0;
-                           }else {
-
-                             return prev + 1;
-                           }
-
-
-                         }, 5000)
-
-                         return () => clearInterval(interval);
-                    })
-
-
-
-                  }, [slides])
-                 
-                   return (
-
-                       <img
-                         src={slides[currentSlide]}
-                         alt="Tutorial"
-                         />
-                   )
-                     
-
-
-
-            }
-
-
-
+  return <img src={slides[currentSlide]} alt="Tutorial" />;
+};
 
 export default SlideImage;
