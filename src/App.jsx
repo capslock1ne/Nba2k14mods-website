@@ -20,9 +20,8 @@ import Community from "./pages/Community/community";
 import Download2K14 from "./components/DownloadNba2k14/download";
 
 import "./main.css";
-import { ModLinks, ModPage } from "./pages/Mods/mods";
 
-// Scroll to the top when navigating between pages.
+
 function ScrollToTop() {
   const { pathname } = useLocation();
 
@@ -110,15 +109,15 @@ function App() {
 
         <Route path="/Tutorials" element={<TutorialsGuide />} />
 
-        <Route path="/Roster" element={<><Roster /><ModLinks category="rosters" /></>} />
+        <Route path="/Roster" element={<><Roster category="rosters" /></>} />
 
-        <Route path="/Court" element={<><Court /><ModLinks category="courts" /></>} />
+        <Route path="/Court" element={<><Court  category="courts" /></>} />
 
-        <Route path="/Jersey" element={<><Jersey /><ModLinks category="jerseys" /></>} />
+        <Route path="/Jersey" element={<><Jersey category="jerseys" /></>} />
 
-        <Route path="/Shoes" element={<><Shoes /><ModLinks category="shoes" /></>} />
+        <Route path="/Shoes" element={<><Shoes category="shoes" /></>} />
 
-        <Route path="/ScoreBoard" element={<><ScoreBoard /><ModLinks category="scoreboards" /></>} />
+        <Route path="/ScoreBoard" element={<><ScoreBoard category="scoreboards" /></>} />
 
         <Route path="/categories" element={<Categories />} />
 
@@ -127,13 +126,13 @@ function App() {
           element={<CyberfaceLookUp />}
         />
 
-        <Route path="/cyberface" element={<><Cyberface /><ModLinks category="cyberfaces" /></>} />
+        <Route path="/cyberface" element={<><Cyberface  category="cyberfaces" /></>} />
 
         <Route path="/community" element={<Community />} />
 
         <Route path="/about" element={<About />} />
 
-        <Route path="/mods/:category/:id" element={<ModPage />} />
+       
 
         <Route path="*" element={<NotFound />} />
       </Routes>
