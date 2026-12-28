@@ -1,5 +1,4 @@
 
-import React from "react";
 import { FiDownload, FiEye } from "react-icons/fi";
 import Categories from "../components/mod-categories";
 import LatestUpload from "../components/latest-upload";
